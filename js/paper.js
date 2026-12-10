@@ -26,7 +26,7 @@ const PAPERS={
     date:'Pattoo · Syyskuu · Juhlanumero',
     kicker:'Pattoon kosket',
     head:'Kosket vapaina – kukaan ei muista vastustaneensa',
-    lead:`Pato on purettu, ja järvitaimen nousee taas Jukoveteen. Koskijuhlissa ei löytynyt ketään, joka olisi koskaan vastustanut hanketta. ${hn()} kiittää kalastaja Eeroa, biologia ja kaikkia, jotka allekirjoittivat adressin.`,
+    lead:`Pato on purettu, ja järvitaimen nousee taas Jukoveteen. Koskijuhlissa ei löytynyt ketään, joka olisi koskaan vastustanut hanketta. ${hn()} kiittää kalastaja Eeroa, biologia ja kaikkia, jotka uskalsivat kysyä, mistä osingot oikeasti tulevat.`,
     body:[
       '– Minä olen aina sanonut, että kosket ovat maakunnan aarre, totesi juhlissa moni, joka ei ollut sanonut.',
       'Ennen patoa koskijakso oli taimenen tärkeä lisääntymisalue. Nyt vesi virtaa taas yhdeksän kosken läpi kuuden ja puolen kilometrin matkalla.',

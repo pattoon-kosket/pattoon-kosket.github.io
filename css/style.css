@@ -1,0 +1,122 @@
+html,body{margin:0;height:100%;background:#0b1a24;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f3efe4;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas#game{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+.panel{background:rgba(12,24,32,.85);border:1px solid rgba(255,220,150,.28);border-radius:10px;padding:8px 11px;font-size:14px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#hud{position:fixed;top:8px;left:8px;right:8px;display:none;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#goal{max-width:64%}
+#goal b{color:#ffd36b;display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+#inv{font-size:20px;letter-spacing:2px;min-height:24px}
+#inv:empty{display:none}
+#hudR{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:34%}
+#fund{display:none;font-size:14px;text-align:right}
+#fund b{color:#ffd36b;display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+#fundText{white-space:nowrap}
+#support{display:none;min-width:118px;text-align:right}
+#support b{color:#ffd36b;display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+#support .bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin:4px 0 2px}
+#support .bar i{display:block;height:100%;width:0;background:#6cc26a;transition:width .6s}
+
+/* Karjalan Kaiku -etusivu */
+#paper{display:none;background:rgba(5,12,18,.92);align-items:flex-start;padding:18px 0;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+.paper{background:#f3eddc;color:#1d1b17;width:calc(100% - 24px);max-width:680px;margin:auto;padding:16px 20px 20px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;box-shadow:0 10px 30px rgba(0,0,0,.55);transform:rotate(-.5deg)}
+.masthead{font-family:"Old English Text MT","UnifrakturMaguntia",Georgia,serif;font-size:46px;font-weight:700;text-align:center;line-height:1.05;border-bottom:4px double #1d1b17;padding-bottom:4px}
+.dateline{font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border-bottom:1px solid #1d1b17;padding:4px 0;margin-bottom:10px}
+.kicker{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a2b1e}
+.paper h2{font-size:30px;line-height:1.1;margin:2px 0 10px}
+#pPic{width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid #1d1b17;filter:sepia(.35) contrast(1.05)}
+.lead{font-weight:700;font-size:15px;line-height:1.4;margin:10px 0}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px;font-size:14px;line-height:1.45}
+#pBody p{margin:0 0 8px;text-align:justify;hyphens:auto}
+#pSide{border-left:1px solid #1d1b17;padding-left:12px}
+#pSide h3{font-size:16px;line-height:1.2;margin:0 0 4px}
+#pSide p{margin:0 0 12px}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ads div{border:1px dashed #1d1b17;padding:6px 8px;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;text-align:center}
+.pnext{text-align:center}
+@media (max-width:560px){
+  .masthead{font-size:34px}.paper h2{font-size:24px}
+  .cols,.ads{grid-template-columns:1fr}
+  #pSide{border-left:0;border-top:1px solid #1d1b17;padding:8px 0 0}
+}
+#dchoices{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#dchoices:empty{display:none}
+.choice{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,220,150,.3);border-radius:8px;color:inherit;font:inherit;font-size:15px;padding:9px 12px;cursor:pointer}
+.choice.sel{background:rgba(255,210,63,.22);border-color:#ffd36b}
+.choice:disabled{opacity:.4;cursor:default}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:none;font-weight:600;color:#ffe9a8;pointer-events:none;white-space:nowrap}
+#dialog{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(640px,calc(100vw - 20px));display:none;z-index:5}
+#dialog .panel{padding:14px 16px;font-size:16px;min-height:60px}
+#dname{color:#ffd36b;font-weight:700;margin-bottom:5px}
+#dnext{text-align:right;font-size:12px;opacity:.65;margin-top:8px}
+#controls{position:fixed;left:0;right:0;bottom:0;height:190px;display:none;pointer-events:none;z-index:3}
+.pad{position:absolute;left:18px;bottom:22px;width:150px;height:150px;pointer-events:auto}
+.pad button,.abtn{position:absolute;width:52px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(20,35,45,.6);color:#fff;font-size:22px;touch-action:none}
+.pad .u{left:49px;top:0}.pad .d{left:49px;bottom:0}.pad .l{left:0;top:49px}.pad .r{right:0;top:49px}
+.abtn{right:24px;bottom:50px;width:78px;height:78px;border-radius:50%;font-weight:700;font-size:20px;background:rgba(190,140,40,.7);pointer-events:auto}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d3b4d,#0b1a24);z-index:10;overflow:auto}
+.box{text-align:center;padding:22px;max-width:680px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;color:#ffd36b;letter-spacing:.02em}
+.sub{opacity:.8;margin-bottom:22px}
+.cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,220,150,.3);border-radius:14px;padding:14px;width:200px;cursor:pointer;color:inherit;font:inherit}
+.card:hover,.card:focus{background:rgba(255,220,150,.14);outline:none}
+.card canvas{width:96px;height:96px;display:block;margin:0 auto 6px}
+.card h3{margin:4px 0;color:#ffd36b}
+.card p{margin:0;font-size:13px;opacity:.85}
+.btn{margin-top:18px;background:#c9952e;color:#1a1208;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.alt{background:transparent;color:#f3efe4;border:1px solid rgba(255,255,255,.35);margin-left:8px}
+.help{font-size:12px;opacity:.6;margin-top:18px}
+#endScreen{display:none;background:rgba(8,20,28,.88)}
+#endScreen h1{font-size:34px}
+
+/* Maakuntakartta */
+#map{display:none;background:rgba(5,12,18,.9);align-items:flex-start;padding:14px 0;touch-action:pan-y}
+.mapbox{background:#efe5c8;color:#2a2418;width:calc(100% - 20px);max-width:520px;margin:auto;padding:12px 14px 16px;box-sizing:border-box;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center}
+.mapbox h2{font-family:Georgia,serif;font-size:24px;margin:0 0 8px}
+.mapwrap{position:relative;width:100%;aspect-ratio:1}
+#mapCv{width:100%;height:100%;display:block;border:1px solid #8a7a50}
+.town{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:2px;cursor:pointer;color:#2a2418;font:700 12px system-ui,sans-serif}
+.town i{width:14px;height:14px;border-radius:50%;border:2px solid #2a2418;box-sizing:border-box}
+.town span{background:rgba(239,229,200,.85);padding:0 3px;border-radius:3px;white-space:nowrap}
+.town.sel i{box-shadow:0 0 0 3px #ffd36b}
+.town.here span{text-decoration:underline}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font:12px system-ui,sans-serif;margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#townInfo{border-top:1px solid #8a7a50;padding-top:8px}
+#townInfo h3{font-family:Georgia,serif;font-size:20px;margin:0 0 4px}
+#tStance{display:inline-block;color:#fff;font:700 11px system-ui,sans-serif;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.06em}
+#tDesc{font-family:Georgia,serif;font-size:14px;margin:8px 0 0}
+#tGo:disabled{background:#b9ad8c;color:#5a5240;cursor:default}
+#mapClose{color:#2a2418;border-color:#8a7a50}
+
+/* Minipelit (esim. valtuuston kokous) */
+#mg{display:none;background:rgba(5,12,18,.92);align-items:flex-start;padding:14px 0;touch-action:pan-y}
+.mgbox{background:#1b2a33;border:1px solid rgba(255,220,150,.3);width:calc(100% - 20px);max-width:600px;margin:auto;padding:14px 16px 16px;box-sizing:border-box;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.mgbox h2{font-family:Georgia,serif;color:#ffd36b;font-size:22px;margin:0 0 2px;text-align:center}
+#mgStatus{text-align:center;font-size:13px;opacity:.85;margin-bottom:8px}
+#mgCv{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:6px}
+.mgSay{background:rgba(255,255,255,.06);border-radius:8px;padding:10px 12px;margin:10px 0 6px}
+.mgSay b{color:#ffd36b}
+.mgSay p{margin:4px 0 0;line-height:1.4}
+#mgHint{font-size:12px;opacity:.7;margin:6px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+#mgOpts{display:flex;flex-direction:column;gap:6px}
+#mgFeedback{display:none;margin:10px 0 0;padding:9px 12px;border-radius:8px;line-height:1.4}
+#mgFeedback.ok{background:rgba(108,194,106,.18);border:1px solid #6cc26a}
+#mgFeedback.bad{background:rgba(214,80,58,.16);border:1px solid #d6503a}
+#mgNext{display:none}
+.mgSkip{margin-top:12px;background:none;border:0;color:#f3efe4;opacity:.55;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+
+/* Mutalampi-kalatie */
+#ml{display:none;background:rgba(5,12,18,.94);align-items:flex-start;padding:10px 0}
+.mlbox{width:min(520px,94vw);margin:auto;text-align:center}
+.mlbox h2{font-family:Georgia,serif;color:#ffd36b;font-size:22px;margin:0 0 6px}
+.mlBanner{background:#f3eddc;color:#1d1b17;font-family:Georgia,serif;font-weight:700;font-size:14px;padding:6px 10px;border-radius:4px;margin-bottom:6px}
+#mlCv{width:100%;aspect-ratio:1;display:block;border-radius:8px;touch-action:none;background:#5b4a2c}
+.mlHud{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:13px}
+.mlHud .bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.mlHud .bar i{display:block;height:100%;width:100%}
+#mlHelp{font-size:12px;opacity:.65;margin-bottom:4px}
+#mlResult{display:none;background:#1b2a33;border:1px solid rgba(255,220,150,.3);border-radius:8px;padding:10px 12px;margin-top:6px}
+#mlResult p{margin:0;line-height:1.4}
+
+/* Fiktiomaininta alkuruudulla */
+.fiction{font-size:11px;opacity:.6;max-width:420px;margin:14px auto 0;line-height:1.4}

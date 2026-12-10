@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pattoon kosket – seikkailu Jukosella</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="goal" class="panel"><b>Tehtävä</b><span id="goalText"></span></div>
+  <div id="hudR">
+    <div id="support" class="panel"><b>Kansan kannatus</b><div class="bar"><i id="supBar"></i></div><span id="supText"></span></div>
+    <div id="fund" class="panel"><b>Koskirahasto</b><span id="fundText"></span></div>
+    <div id="inv" class="panel"></div>
+  </div>
+</div>
+<div id="toast" class="panel"></div>
+
+<div id="dialog"><div class="panel"><div id="dname"></div><div id="dtext"></div><div id="dchoices"></div><div id="dnext">▶ jatka</div></div></div>
+
+<div id="controls">
+  <div class="pad">
+    <button class="u" data-dir="up">▲</button>
+    <button class="l" data-dir="left">◀</button>
+    <button class="r" data-dir="right">▶</button>
+    <button class="d" data-dir="down">▼</button>
+  </div>
+  <button class="abtn" id="abtn">A</button>
+</div>
+
+<div id="title" class="overlay">
+  <div class="box">
+    <h1>Pattoon kosket</h1>
+    <div class="sub">Seikkailu Jukosella. Valitse sankarisi.</div>
+    <div class="cards">
+      <button class="card" data-hero="munkki"><canvas id="pv-munkki" width="96" height="96"></canvas><h3>Veli Paavali</h3><p>Valumon munkki. Vahva: jaksaa vierittää kiviä.</p></button>
+      <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
+    </div>
+    <div id="contWrap"></div>
+    <div class="help">Liiku: nuolet / WASD · Toiminto: välilyönti tai E<br>Puhelimessa: ruudun nuolinäppäimet ja A-nappi</div>
+    <p class="fiction">Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden kanssa ovat sattumaa.</p>
+  </div>
+</div>
+
+<div id="paper" class="overlay">
+  <article class="paper">
+    <div class="masthead">Karjalan Kaiku</div>
+    <div class="dateline" id="pDate"></div>
+    <div class="kicker" id="pKicker"></div>
+    <h2 id="pHead"></h2>
+    <canvas id="pPic" width="320" height="140"></canvas>
+    <p class="lead" id="pLead"></p>
+    <div class="cols"><div id="pBody"></div><aside id="pSide"></aside></div>
+    <div class="ads" id="pAds"></div>
+    <div class="pnext"><button class="btn" id="pBtn">Jatka ▶</button></div>
+  </article>
+</div>
+
+<div id="map" class="overlay">
+  <div class="mapbox">
+    <h2>Pihi-Karjala</h2>
+    <div class="mapwrap"><canvas id="mapCv" width="480" height="480"></canvas><div id="mapTowns"></div></div>
+    <div class="legend"><span><i style="background:#3f9a4a"></i>kannattaa myyntiä</span><span><i style="background:#c0392b"></i>vastustaa</span><span><i style="background:#8a8a8a"></i>ei ota kantaa</span></div>
+    <div id="townInfo"><h3 id="tName"></h3><span id="tStance"></span><p id="tDesc"></p><button class="btn" id="tGo"></button></div>
+    <button class="btn alt" id="mapClose">Sulje kartta</button>
+  </div>
+</div>
+
+<div id="mg" class="overlay">
+  <div class="mgbox">
+    <h2 id="mgTitle"></h2>
+    <div id="mgStatus"></div>
+    <canvas id="mgCv" width="320" height="120"></canvas>
+    <div class="mgSay"><b id="mgSpeaker"></b><p id="mgText"></p></div>
+    <div id="mgHint"></div>
+    <div id="mgOpts"></div>
+    <p id="mgFeedback"></p>
+    <button class="btn" id="mgNext"></button>
+    <div><button class="mgSkip" id="mgSkip">Ohita minipeli</button></div>
+  </div>
+</div>
+
+<div id="ml" class="overlay">
+  <div class="mlbox">
+    <h2>Mutalampi-kalatie</h2>
+    <div class="mlBanner">📢 ”Kalatie toimii erinomaisesti.” – PKV:n tiedote</div>
+    <canvas id="mlCv"></canvas>
+    <div class="mlHud"><span>Happi</span><div class="bar"><i id="mlOxy"></i></div><span id="mlTries"></span></div>
+    <div id="mlHelp">Ui ylös Jukoseen. Ohjaa nuolilla tai WASD:llä, tai pidä sormea ruudulla siellä, minne taimenen pitää uida.</div>
+    <div id="mlResult"><p id="mlResText"></p><button class="btn" id="mlBtn"></button></div>
+    <button class="mgSkip" id="mlSkip">Ohita minipeli</button>
+  </div>
+</div>
+
+<div id="endScreen" class="overlay">
+  <div class="box">
+    <h1>Pato on purettu!</h1>
+    <p id="endText"></p>
+    <button class="btn" id="btnExplore">Jatka tutkimista</button>
+    <button class="btn alt" id="btnRestart">Uusi peli</button>
+  </div>
+</div>
+
+<script src="js/world.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/minigames/core.js"></script>
+<script src="js/minigames/pieleksa.js"></script>
+<script src="js/minigames/mutalampi.js"></script>
+<script src="js/minigames/vaittely.js"></script>
+<script src="js/areas/pieleksa.js"></script>
+<script src="js/map.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

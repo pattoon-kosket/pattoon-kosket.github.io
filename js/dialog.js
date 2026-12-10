@@ -14,6 +14,7 @@ function choose(name,text,choices){
 function onChoicePage(){return !!(dlg&&dlg.choices&&dlg.i===dlg.pages.length-1);}
 
 function showDlg(){
+  if(dlg.i===0)sfx.talk();
   const p=dlg.pages[dlg.i];
   const [n,t]=Array.isArray(p)?p:[dlg.name,p];
   $('dname').textContent=n;$('dtext').textContent=t;$('dialog').style.display='block';$('controls').style.opacity='0.25';
@@ -47,6 +48,7 @@ function pickChoice(i){
 }
 function moveChoice(d){
   if(!onChoicePage())return;
+  sfx.tick();
   const n=dlg.choices.length;let s=dlg.sel;
   for(let k=0;k<n;k++){s=(s+d+n)%n;if(!dlg.choices[s].disabled)break;}
   dlg.sel=s;showDlg();
@@ -54,7 +56,7 @@ function moveChoice(d){
 
 /* ---------------- Ilmoitukset ja HUD ---------------- */
 let toastT=0;
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';toastT=2.6;}
+function toast(t){toastSound(t);$('toast').textContent=t;$('toast').style.display='block';toastT=2.6;}
 function updateHud(){
   if(!S)return;
   $('goalText').textContent=objective().t;

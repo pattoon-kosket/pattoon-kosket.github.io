@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pattoon kosket – seikkailu Jukosella</title>
+<title>Pattoon kosket – seikkailu Jukovedellä</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
 <div id="hud">
   <div id="goal" class="panel"><b>Tehtävä</b><span id="goalText"></span></div>
   <div id="hudR">
+    <button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button>
     <div id="support" class="panel"><b>Kansan kannatus</b><div class="bar"><i id="supBar"></i></div><span id="supText"></span></div>
     <div id="fund" class="panel"><b>Koskirahasto</b><span id="fundText"></span></div>
     <div id="inv" class="panel"></div>
@@ -34,7 +35,7 @@
 <div id="title" class="overlay">
   <div class="box">
     <h1>Pattoon kosket</h1>
-    <div class="sub">Seikkailu Jukosella. Valitse sankarisi.</div>
+    <div class="sub">Seikkailu Jukovedellä. Valitse sankarisi.</div>
     <div class="cards">
       <button class="card" data-hero="munkki"><canvas id="pv-munkki" width="96" height="96"></canvas><h3>Veli Paavali</h3><p>Valumon munkki. Vahva: jaksaa vierittää kiviä.</p></button>
       <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
@@ -89,7 +90,7 @@
     <div class="mlBanner">📢 ”Kalatie toimii erinomaisesti.” – PKV:n tiedote</div>
     <canvas id="mlCv"></canvas>
     <div class="mlHud"><span>Happi</span><div class="bar"><i id="mlOxy"></i></div><span id="mlTries"></span></div>
-    <div id="mlHelp">Ui ylös Jukoseen. Ohjaa nuolilla tai WASD:llä, tai pidä sormea ruudulla siellä, minne taimenen pitää uida.</div>
+    <div id="mlHelp">Ui ylös Jukoveteen. Ohjaa nuolilla tai WASD:llä, tai pidä sormea ruudulla siellä, minne taimenen pitää uida.</div>
     <div id="mlResult"><p id="mlResText"></p><button class="btn" id="mlBtn"></button></div>
     <button class="mgSkip" id="mlSkip">Ohita minipeli</button>
   </div>
@@ -106,6 +107,7 @@
 
 <script src="js/world.js"></script>
 <script src="js/state.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/render.js"></script>
 <script src="js/dialog.js"></script>
 <script src="js/shop.js"></script>

@@ -26,7 +26,7 @@ const PAPERS={
     date:'Pattoo · Syyskuu · Juhlanumero',
     kicker:'Pattoon kosket',
     head:'Kosket vapaina – kukaan ei muista vastustaneensa',
-    lead:`Pato on purettu, ja järvitaimen nousee taas Jukoseen. Koskijuhlissa ei löytynyt ketään, joka olisi koskaan vastustanut hanketta. ${hn()} kiittää kalastaja Eeroa, biologia ja kaikkia, jotka allekirjoittivat adressin.`,
+    lead:`Pato on purettu, ja järvitaimen nousee taas Jukoveteen. Koskijuhlissa ei löytynyt ketään, joka olisi koskaan vastustanut hanketta. ${hn()} kiittää kalastaja Eeroa, biologia ja kaikkia, jotka allekirjoittivat adressin.`,
     body:[
       '– Minä olen aina sanonut, että kosket ovat maakunnan aarre, totesi juhlissa moni, joka ei ollut sanonut.',
       'Ennen patoa koskijakso oli taimenen tärkeä lisääntymisalue. Nyt vesi virtaa taas yhdeksän kosken läpi kuuden ja puolen kilometrin matkalla.',
@@ -48,6 +48,7 @@ const PAPER_PICS={};   // kuntien ja minipelien omat etusivukuvat: PAPER_PICS[ni
 let paperOpen=false, paperDone=null;
 function showPaper(id,onClose){
   if(!S||paperOpen)return;
+  sfx.paper();
   const p=PAPERS[id]();
   S.f['paper_'+id]=true;paperOpen=true;paperDone=onClose||null;
   $('pDate').textContent=p.date;$('pKicker').textContent=p.kicker;$('pHead').textContent=p.head;$('pLead').textContent=p.lead;

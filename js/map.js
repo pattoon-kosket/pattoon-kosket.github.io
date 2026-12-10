@@ -7,8 +7,8 @@ const BUS_FARE=10;   // meno-paluulippu Koskirahastosta, euroina
 
 // x ja y ovat prosentteja kartan leveydestä ja korkeudesta.
 const TOWNS={
-  pattoo:      {name:'Pattoo',      x:17,y:76,stance:'kylla',area:'jukonen', desc:'Koti: Jukonen, Valumon ja Tuikkulan luostarit sekä Pattoon pato.'},
-  jokisuu:     {name:'Jokisuu',     x:50,y:57,stance:'kylla',desc:'Maakunnan keskus. Kannattaa myyntiä ja lukee yhtiön päätöksistä tiedotteesta.'},
+  pattoo:      {name:'Pattoo',      x:17,y:76,stance:'kylla',area:'jukonen', desc:'Koti: Jukovesi, Valumon ja Tuikkulan luostarit sekä Pattoon pato.'},
+  jokipera:    {name:'Jokiperä',     x:50,y:57,stance:'kylla',desc:'Maakunnan keskus. Kannattaa myyntiä ja lukee yhtiön päätöksistä tiedotteesta.'},
   pieleksa:    {name:'Pieleksa',    x:72,y:22,stance:'ei',area:'pieleksa',desc:'”Osinkomme! Puoli miljoonaa vuodessa!” Täällä kaikki menee pieleen.'},
   nurinmes:    {name:'Nurinmes',    x:44,y:10,stance:'ei',desc:'”Hinta on liian alhainen!” Nurisee ja kääntää asiat nurin.'},
   juuttuka:    {name:'Juuttuka',    x:40,y:32,stance:'ei',desc:'”Meitä painostetaan!” Juuttunut paikalleen.'},
@@ -22,8 +22,8 @@ const STANCES={
   ei:   {text:'vastustaa myyntiä',color:'#c0392b'},
   eos:  {text:'ei ota kantaa',    color:'#8a8a8a'},
 };
-const ROADS=[['pattoo','jokisuu'],['jokisuu','pieleksa'],['jokisuu','juuttuka'],['juuttuka','nurinmes'],['nurinmes','pieleksa'],
-  ['juuttuka','kaavake'],['jokisuu','ilottomantsi'],['jokisuu','tohinajarvi'],['jokisuu','raakyyla'],['raakyyla','tohinajarvi'],['pattoo','raakyyla']];
+const ROADS=[['pattoo','jokipera'],['jokipera','pieleksa'],['jokipera','juuttuka'],['juuttuka','nurinmes'],['nurinmes','pieleksa'],
+  ['juuttuka','kaavake'],['jokipera','ilottomantsi'],['jokipera','tohinajarvi'],['jokipera','raakyyla'],['raakyyla','tohinajarvi'],['pattoo','raakyyla']];
 
 const townStance=id=>S.turned[id]?'kylla':TOWNS[id].stance;
 const currentTown=()=>Object.keys(TOWNS).find(k=>TOWNS[k].area===AREA.id);
@@ -77,7 +77,7 @@ function travel(id){
   toast(fare?`🚌 ${t.name} · −${fare} € Koskirahastosta`:`🚌 Takaisin Pattoossa`);
 }
 function goToArea(id){
-  S.area=id;setArea(id);fishes.length=0;particles.length=0;
+  S.area=id;setArea(id);fishes.length=0;particles.length=0;canoes.length=0;
   const f=feet('bussi');P.x=f.x-22;P.y=f.y;P.dir='down';P.onWater=false;P.walk=0;
   save();updateHud();
   if(AREA.arrive&&!S.f['visit_'+id]){S.f['visit_'+id]=true;setTimeout(AREA.arrive,350);}
@@ -97,7 +97,7 @@ function drawMap(){
   c.fillStyle='#9cc0d6';
   [[60,25,5,19,-0.45],[47,64,9,4,0.3],[20,70,8,4,0],[29,86,9,3,-0.3],[63,72,5,3,0.4],[80,35,4,3,0]].forEach(([x,y,rx,ry,r])=>{
     c.beginPath();c.ellipse(x*k,y*k,rx*k,ry*k,r,0,7);c.fill();});
-  c.fillStyle='#4f7389';c.font=`italic ${2.6*k}px Georgia,serif`;c.textAlign='center';c.fillText('Jukonen',20*k,69*k+1);
+  c.fillStyle='#4f7389';c.font=`italic ${2.6*k}px Georgia,serif`;c.textAlign='center';c.fillText('Jukovesi',20*k,69*k+1);
   // tiet
   c.strokeStyle='#9a7a4a';c.lineWidth=2;c.setLineDash([6,5]);
   ROADS.forEach(([a,b])=>{c.beginPath();c.moveTo(TOWNS[a].x*k,TOWNS[a].y*k);c.lineTo(TOWNS[b].x*k,TOWNS[b].y*k);c.stroke();});

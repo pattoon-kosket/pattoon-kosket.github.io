@@ -179,6 +179,45 @@ function spawnFish(){
   fishes.push({x:tx*T,y:riverY(Math.floor(tx))+(Math.random()-.5)*20,t:0,dur:0.9,h:18+Math.random()*14,dx:(S.f.damDown?-1:-1)*(16+Math.random()*16)});
 }
 
+/* ---------------- Kanoottimelojat ----------------
+   Kun pato on purettu, kanootit laskevat vapaata koskea alas järvestä itään. */
+const canoes=[];let canoeTimer=1.5;
+const CANOE_COLS=['#d6503a','#e0b43a','#3f9a4a','#3a7ac0','#e07a2a'];
+const HELMETS=['#f3efe4','#ffd36b','#d6503a','#3a7ac0'];
+const riverYc=px=>(20+(px/T-50)*0.3)*T+T/2;          // kosken keskilinja pikseleinä
+function spawnCanoe(){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  canoes.push({x:46*T,sp:55+Math.random()*45,col:pick(CANOE_COLS),two:Math.random()<0.6,
+    ph:Math.random()*6,off:(Math.random()-.5)*14,helm:[pick(HELMETS),pick(HELMETS)]});
+}
+function updateCanoes(dt){
+  if(AREA.id!=='jukonen'||!S.f.damDown){canoes.length=0;return;}
+  if(damAnim&&damAnim.t<4.2)return;                 // ensin kalat, sitten kanootit
+  canoeTimer-=dt;
+  if(canoeTimer<=0){canoeTimer=4+Math.random()*5;spawnCanoe();}
+  for(let i=canoes.length-1;i>=0;i--){
+    const c=canoes[i],fast=c.x>56*T;                 // koskessa vauhti kiihtyy
+    c.x+=c.sp*(fast?1.6:1)*dt;c.ph+=dt*(fast?9:6);
+    if(fast&&Math.random()<dt*6)burst(c.x+18,riverYc(c.x)+c.off,'#e8f4ff',2);
+    if(c.x>W*T+40)canoes.splice(i,1);
+  }
+}
+function drawCanoe(ctx,c,time){
+  const y=riverYc(c.x)+c.off+Math.sin(time*5+c.ph)*1.5,a=Math.atan(0.3),ca=Math.cos(a),sa=Math.sin(a);
+  ctx.save();ctx.translate(c.x,y);ctx.rotate(a+Math.sin(time*4+c.ph)*0.06);
+  ctx.fillStyle=c.col;ctx.beginPath();ctx.ellipse(0,0,21,5.5,0,0,7);ctx.fill();          // runko
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,-0.5,17,3,0,0,7);ctx.fill();
+  ctx.restore();
+  (c.two?[-8,8]:[0]).forEach((s,i)=>{
+    const px=c.x+s*ca,py=y+s*sa,sw=Math.sin(c.ph+i*Math.PI)*5;
+    ctx.strokeStyle='#8a6239';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(px-9,py-4+sw);ctx.lineTo(px+9,py-4-sw);ctx.stroke();   // mela
+    ctx.fillStyle='#5a3a1a';ctx.fillRect(px-11,py-6+sw,3,4);ctx.fillRect(px+8,py-6-sw,3,4);
+    ctx.fillStyle='#e05a2a';ctx.fillRect(px-3,py-9,6,7);                                    // pelastusliivi
+    ctx.fillStyle='#f0c8a0';ctx.beginPath();ctx.arc(px,py-12,3,0,7);ctx.fill();
+    ctx.fillStyle=c.helm[i];ctx.beginPath();ctx.arc(px,py-13,3.2,Math.PI,0);ctx.fill();     // kypärä
+  });
+}
+
 /* ---------------- Piirto ---------------- */
 const cv=$('game'), ctx=cv.getContext('2d');
 let vw=0,vh=0,dpr=1,zoom=1;
@@ -228,6 +267,7 @@ function render(time){
   fishes.forEach(f=>{const k=f.t/f.dur,x=f.x+f.dx*k,y=f.y-Math.sin(k*Math.PI)*f.h;
     ctx.save();ctx.translate(x,y);ctx.rotate((k-.5)*1.6*Math.sign(f.dx));ctx.fillStyle='#c9d3dc';ctx.beginPath();ctx.ellipse(0,0,7,3,0,0,7);ctx.fill();
     ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(11,-3);ctx.lineTo(11,3);ctx.fill();ctx.fillStyle='#d65a4a';ctx.fillRect(-2,-1,1.5,1.5);ctx.fillRect(1,0,1.5,1.5);ctx.restore();});
+  canoes.forEach(c=>drawCanoe(ctx,c,time));
   particles.forEach(p=>{ctx.globalAlpha=Math.min(1,p.life);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.s,p.s);});ctx.globalAlpha=1;
   // nimet ja merkit
   STATIONS.forEach(st=>{const f=feet(st.id);drawLabel(ctx,st.owner===S.hero?st.label:st.shopLabel,f.x,f.y-34);});

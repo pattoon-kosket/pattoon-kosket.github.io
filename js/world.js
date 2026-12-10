@@ -6,7 +6,7 @@ let W = 64, H = 48;                         // nykyisen alueen leveys/korkeus la
 const G=0, WA=1, SA=2, RO=3, TR=4, BU=5, RK=6, DA=7, DO=8, FL=9; // laattatyypit
 
 /* ---------------- Alueet ----------------
-   Jokainen alue (Jukonen, Pieleksa, ...) on oma karttansa. Alue rekisteröidään AREAS-olioon,
+   Jokainen alue (Jukovesi, Pieleksa, ...) on oma karttansa. Alue rekisteröidään AREAS-olioon,
    ja setArea vaihtaa nykyisen alueen. Muu koodi käyttää aina nykyisen alueen tietoja. */
 const AREAS={};
 let AREA=null, BUILDINGS=[], SPOTS={}, NPCS=[], ITEMS=[], STATIONS=[];
@@ -18,7 +18,7 @@ function setArea(id){
   world=a.build();if(a.apply)a.apply();
 }
 
-/* ---------------- Jukonen ja Pattoo ---------------- */
+/* ---------------- Jukovesi ja Pattoo ---------------- */
 // ==WORLD-START==
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hash(x,y){let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;}
@@ -53,7 +53,7 @@ function buildJukonen(){
   const set=(x,y,v)=>{if(inb(x,y))m[y][x]=v;};
   const inE=(x,y,e,k=1)=>((x-e[0])/(e[2]*k))**2+((y-e[1])/(e[3]*k))**2<=1;
 
-  // Jukonen: kolmen ellipsin yhdistelmä
+  // Jukovesi: kolmen ellipsin yhdistelmä
   const lake=[[30,15,22,11],[14,20,9,6],[44,20,10,6]];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const wob=1+0.06*Math.sin(x*0.9+y*0.5)+0.05*Math.cos(y*1.3-x*0.2);

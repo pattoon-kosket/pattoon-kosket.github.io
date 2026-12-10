@@ -120,3 +120,6 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 
 /* Fiktiomaininta alkuruudulla */
 .fiction{font-size:11px;opacity:.6;max-width:420px;margin:14px auto 0;line-height:1.4}
+
+/* Äänipainike HUDissa */
+#muteBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}

@@ -1,7 +1,7 @@
 'use strict';
 /* Mutalampi-kalatie: "Ole taimen".
    PKV:n "kompromissi": kalatie kiertää voimalan lämpimän, hapettoman ja virrattoman metsälammen kautta.
-   Pelaaja ui taimenena alhaalta ylös Jukoseen. Happi loppuu, vesikasvit hidastavat, uppotukit ovat tiellä,
+   Pelaaja ui taimenena alhaalta ylös Jukoveteen. Happi loppuu, vesikasvit hidastavat, uppotukit ovat tiellä,
    hauki vaanii kaislikossa ja välillä taimen ei tiedä, mihin suuntaan uida.
    Läpipääsy, kolme epäonnistumista tai ohitus antaa faktakortin "Kalat eivät lue tiedotteita". */
 
@@ -43,6 +43,7 @@ function mlResult(text,btn,action){
   $('mlResult').style.display='block';$('mlSkip').style.display='none';
 }
 function mlFail(text){
+  sfx.fail();
   ML.fails++;
   if(ML.fails>=3)return mlResult(`${text} Kolmas taimen luovutti. Tämä riittää todisteeksi.`,'Jatka ▶',()=>mlEnd('fail'));
   mlResult(text,'Uusi taimen ▶',mlReset);
@@ -92,13 +93,13 @@ function mlUpdate(dt){
   if(sp>4)f.a=Math.atan2(f.vy,f.vx);
   f.x+=f.vx*dt;f.y+=f.vy*dt;
   if(weed&&ML.msgT<=0){ML.msg='Taimen jäi kiinni vesikasveihin.';ML.msgT=1.4;}
-  // rannat; yläreunassa on aukko Jukoseen
+  // rannat; yläreunassa on aukko Jukoveteen
   const R=7;
   f.x=Math.max(ML_SHORE+R,Math.min(ML_N-ML_SHORE-R,f.x));
   f.y=Math.min(ML_N-ML_SHORE-R,f.y);
   const inExit=f.x>ML_EXIT.x+R&&f.x<ML_EXIT.x+ML_EXIT.w-R;
   if(!inExit)f.y=Math.max(ML_SHORE+R,f.y);
-  if(f.y<6)return mlResult('Taimen pääsi Mutalammen läpi! Lämmin, hapeton ja virraton lampi – mutta läpi. Viisaampi taimen ei olisi edes yrittänyt.','Jatka ▶',()=>mlEnd('win'));
+  if(f.y<6){sfx.win();return mlResult('Taimen pääsi Mutalammen läpi! Lämmin, hapeton ja virraton lampi – mutta läpi. Viisaampi taimen ei olisi edes yrittänyt.','Jatka ▶',()=>mlEnd('win'));}
   // uppotukit
   for(const [lx,ly,lw,lh] of ML_LOGS){
     const cx=Math.max(lx,Math.min(lx+lw,f.x)),cy=Math.max(ly,Math.min(ly+lh,f.y)),dx=f.x-cx,dy=f.y-cy,d=Math.hypot(dx,dy);
@@ -109,16 +110,17 @@ function mlUpdate(dt){
   }
   // happi
   ML.oxy-=dt*(weed?6:3.6);
+  if(ML.oxy<25){SND.beepT-=dt;if(SND.beepT<=0){SND.beepT=0.9;sfx.beep();}}   // happi vähissä
   if(ML.oxy<=0){mlHud();return mlFail('Vesi on lämmintä ja hapetonta. Taimen väsähti liejuun.');}
   // hauki vaanii kaislikossa
   p.t+=dt;
   const toFish=Math.hypot(f.x-p.x,f.y-p.y);
-  if(p.state==='wait'&&p.t>1.2&&Math.hypot(f.x-ML_PIKE_HOME.x,f.y-ML_PIKE_HOME.y)<115){p.state='dash';p.t=0;p.tx=f.x;p.ty=f.y;ML.msg='Hauki!';ML.msgT=1;}
+  if(p.state==='wait'&&p.t>1.2&&Math.hypot(f.x-ML_PIKE_HOME.x,f.y-ML_PIKE_HOME.y)<115){p.state='dash';p.t=0;p.tx=f.x;p.ty=f.y;sfx.pike();ML.msg='Hauki!';ML.msgT=1;}
   const moveTo=(tx,ty,speed)=>{const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);if(d>1){p.x+=dx/d*Math.min(d,speed*dt);p.y+=dy/d*Math.min(d,speed*dt);p.a=Math.atan2(dy,dx);}return d;};
   if(p.state==='dash'){if(moveTo(p.tx,p.ty,175)<3||p.t>1.3){p.state='back';p.t=0;}if(toFish<13)return mlFail('Hauki odotti kaislikossa. ”Kiitos kalatiestä”, se sanoo.');}
   else if(p.state==='back'){if(moveTo(ML_PIKE_HOME.x,ML_PIKE_HOME.y,55)<2){p.state='wait';p.t=0;}}
   // kuplat ja viestit
-  if(Math.random()<dt*3)ML.bubbles.push({x:f.x,y:f.y,r:1+Math.random()*2,life:1.2});
+  if(Math.random()<dt*3){ML.bubbles.push({x:f.x,y:f.y,r:1+Math.random()*2,life:1.2});if(Math.random()<0.25)sfx.bubble();}
   ML.bubbles.forEach(b=>{b.y-=dt*14;b.life-=dt;});ML.bubbles=ML.bubbles.filter(b=>b.life>0);
   if(ML.msgT>0)ML.msgT-=dt;
   mlHud();
@@ -133,13 +135,13 @@ function mlDraw(time){
   [[90,330,40],[260,300,30],[180,210,45],[330,240,25],[70,140,30],[240,90,35]].forEach(([x,y,r])=>{c.beginPath();c.ellipse(x,y,r,r*0.6,0,0,7);c.fill();});
   c.strokeStyle='rgba(255,240,200,.06)';c.lineWidth=1;
   for(let i=0;i<14;i++){const y=(i*29+time*3)%ML_N;c.beginPath();c.moveTo(40+(i*53)%300,y);c.lineTo(70+(i*53)%300,y);c.stroke();}
-  // rahkasammalrannat ja aukko Jukoseen
+  // rahkasammalrannat ja aukko Jukoveteen
   c.fillStyle='#7a8a4a';
   c.fillRect(0,0,ML_EXIT.x,ML_SHORE);c.fillRect(ML_EXIT.x+ML_EXIT.w,0,ML_N,ML_SHORE);
   c.fillRect(0,ML_N-ML_SHORE,ML_N,ML_SHORE);c.fillRect(0,0,ML_SHORE,ML_N);c.fillRect(ML_N-ML_SHORE,0,ML_SHORE,ML_N);
   c.fillStyle='#9aa85a';for(let i=0;i<60;i++){const a=(i*97)%ML_N,b=(i*61)%ML_SHORE;c.fillRect(a,b,3,2);c.fillRect(a,ML_N-ML_SHORE+b,3,2);c.fillRect(b,a,2,3);c.fillRect(ML_N-ML_SHORE+b,a,2,3);}
   c.fillStyle='#3f7fa8';c.fillRect(ML_EXIT.x,0,ML_EXIT.w,ML_SHORE);
-  c.fillStyle='#f3efe4';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('↑ Jukoseen',ML_EXIT.x+ML_EXIT.w/2,15);
+  c.fillStyle='#f3efe4';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('↑ Jukoveteen',ML_EXIT.x+ML_EXIT.w/2,15);
   c.fillText('Voimalan alakanava',200,ML_N-8);
   // kelohongat rannoilla
   c.strokeStyle='#b8b2a4';c.lineWidth=3;

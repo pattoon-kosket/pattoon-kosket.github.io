@@ -35,6 +35,7 @@ function uiBlocked(){return paperOpen||mapOpen||MG.open||ML.open;}
 const keys={}, touchDir={};
 addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();keys[k]=true;
+  if(k==='m'&&!e.repeat)return setSound(!SND.on);   // M mykistää äänet
   if(mapOpen){if(k==='escape')closeMap();return;}
   if(MG.open){if(/^[1-9]$/.test(k))mgPick(+k-1);else if(k===' '||k==='enter'){e.preventDefault();mgContinue();}return;}
   if(ML.open){if(k.startsWith('arrow')||k===' ')e.preventDefault();return;}
@@ -61,6 +62,7 @@ function update(dt){
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.display='none';}
   if(!S)return;
   S.time+=dt;
+  soundUpdate(dt);
   // liike
   let mx=0,my=0;
   if(!dlg&&!damAnim&&!endShown&&!uiBlocked()){
@@ -88,6 +90,7 @@ function update(dt){
     if(damAnim.t>5.2){damAnim=null;shake=0;showPaper('loppu',showEnd);}
   }
   // kalat
+  updateCanoes(dt);
   if(AREA.id==='jukonen'){fishTimer-=dt;if(fishTimer<=0){fishTimer=S.f.damDown?0.7:2.2;spawnFish();}}
   for(let i=fishes.length-1;i>=0;i--){const f=fishes[i];f.t+=dt;if(f.t>f.dur){fishes.splice(i,1);if(!S.f.damDown)burst(f.x+f.dx,f.y,'#cfe8ff',3);}}
   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;if(p.life<=0)particles.splice(i,1);}
@@ -111,15 +114,17 @@ function startGame(state){
   P={x:S.px,y:S.py,dir:'down',walk:0,onWater:false};
   $('title').style.display='none';$('hud').style.display='flex';
   if(isTouch)$('controls').style.display='block';
-  endShown=false;particles.length=0;fishes.length=0;damAnim=null;
+  endShown=false;particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
   updateHud();save();
+  if(S.time<1){sfx.bells();}
   if(S.time<1)setTimeout(()=>say(hn(),[S.hero==='munkki'
     ?'Valumon kellot soivat. Igumeni kutsui minut luokseen. Jotain tärkeää on tekeillä.'
     :'Tuikkulan kellot soivat. Igumenia kutsui minut luokseen. Jotain tärkeää on tekeillä.']),400);
 }
 function showEnd(){
+  sfx.bells();sfx.win();
   endShown=true;const m=Math.floor(S.time/60),s=Math.floor(S.time%60);
-  $('endText').textContent=`${hn()} sai Pattoon padon purettua! Järvitaimen pääsee taas nousemaan virrasta Jukoseen. Aikaa kului ${m} min ${s} s.`;
+  $('endText').textContent=`${hn()} sai Pattoon padon purettua! Järvitaimen pääsee taas nousemaan virrasta Jukoveteen, ja koskea lasketaan taas kanooteilla. Aikaa kului ${m} min ${s} s.`;
   $('endScreen').style.display='flex';
 }
 $('btnExplore').onclick=()=>{$('endScreen').style.display='none';endShown=false;};

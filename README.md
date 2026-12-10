@@ -1,7 +1,7 @@
 # Pattoon kosket
 
 Satiirinen 2D-seikkailupeli selaimessa. Valumon munkit ja Tuikkulan nunnat yrittävät vapauttaa
-Jukosen järven Pattoon kosket. Vastassa ovat ahne sähköyhtiö, Apilapuolue ja nurkkakuntaiset
+Jukoveden Pattoon kosket. Vastassa ovat ahne sähköyhtiö, Apilapuolue ja nurkkakuntaiset
 kunnanvaltuustot.
 
 **Pelaa:** https://pattoon-kosket.github.io/

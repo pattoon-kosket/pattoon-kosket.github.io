@@ -6,7 +6,7 @@ function objective(){
   const f=S.f;
   // kunnalla voi olla oma tehtävänsä, kun pelaaja on siellä
   if(AREA&&AREA.objective){const o=AREA.objective();if(o)return o;}
-  if(f.damDown)return{t:'Pato on purettu! Tutki vapaata Jukosta.',g:null};
+  if(f.damDown)return{t:'Pato on purettu! Tutki vapaata Jukovettä.',g:null};
   if(!f.intro&&!f.verkkoQuest&&!f.verkko)return{t:S.hero==='munkki'?'Puhu Valumon igumenille':'Puhu Tuikkulan igumenialle',g:S.hero==='munkki'?'igumeni':'igumenia'};
   if(!f.airot){
     if(f.verkko)return{t:'Vie verkko kalastaja Eerolle Pattoon laiturille',g:'eero'};
@@ -55,7 +55,7 @@ function abbotTalk(id){
   if(!f.intro&&!f.verkkoQuest){
     say(NAMES[id],[
       own?`Rauha kanssasi, ${hn()}. Sinua minä odotinkin.`:`Rauha kanssasi, ${hn()}. Tervetuloa vieraaksi.`,
-      'Pattoon pato on katkaissut järvitaimenen vaellustien. Kalat eivät pääse nousemaan virrasta Jukoseen kutemaan.',
+      'Pattoon pato on katkaissut järvitaimenen vaellustien. Kalat eivät pääse nousemaan virrasta Jukoveteen kutemaan.',
       'Kunta on valmis harkitsemaan padon purkua, jos joku hoitaa asian alusta loppuun.',
       [hn(),'Minä hoidan sen. Mistä aloitan?'],
       'Aloita Pattoon laiturilta. Kalastaja Eero tuntee nämä vedet paremmin kuin kukaan.',
@@ -79,7 +79,7 @@ const J_NPCS=[
       f.verkkoQuest?'Siinähän se on! Kiitos.':'Hei, tuohan on minun verkkoni! Mistä sen löysit?',
       'Patoa purkamaan, sanot? Sitä olen odottanut koko ikäni.',
       'Tässä airot. Vene on laiturissa. Astu laiturin päästä veteen, niin pääset soutamaan.',
-      'Jukosen saarella asuu vanha erakko. Hänellä kuulemma on vanhat uittokartat, joissa näkyy virran alkuperäiset kutupaikat.',
+      'Jukoveden saarella asuu vanha erakko. Hänellä kuulemma on vanhat uittokartat, joissa näkyy virran alkuperäiset kutupaikat.',
     ],()=>{f.airot=true;f.intro=true;toast('🛶 Sait airot! Voit nyt soutaa.');});
     if(!f.verkkoQuest)return say(NAMES.eero,[
       'Päivää! Luostarista tulet, näkyy.',
@@ -132,7 +132,7 @@ const J_NPCS=[
     say(NAMES.johtaja,['Padon purku? Ei se noin vain käy. Tarvitsen tutkimustietoa, ennen kuin vien asian valtuustolle.']);
   }},
   {id:'hilja',important:()=>S.f.adressi&&!S.f.lupa&&!S.names.includes('hilja'),talk:()=>{
-    if(sign('hilja',['Taimen takaisin Jukoseen? Totta kai minä allekirjoitan!','Isäni kalasti Pattoon koskilla ennen patoa. Hän olisi ylpeä.']))return;
+    if(sign('hilja',['Taimen takaisin Jukoveteen? Totta kai minä allekirjoitan!','Isäni kalasti Pattoon koskilla ennen patoa. Hän olisi ylpeä.']))return;
     sellTalk('hilja');
   }},
   {id:'matti',important:()=>S.f.adressi&&!S.f.lupa&&!S.names.includes('matti'),talk:()=>{
@@ -185,7 +185,7 @@ function rockTalk(){
   else say(hn(),['Kivi on aivan liian painava minulle. Ehkä lähistön metsuri osaisi auttaa?']);
 }
 
-function startDamRemoval(){S.f.damDown=true;damAnim={t:0,done:0};save();updateHud();}
+function startDamRemoval(){sfx.crash();S.f.damDown=true;damAnim={t:0,done:0};save();updateHud();}
 function applyWorldState(){
   if(S.f.rockMoved)world[SPOTS.rock[1]][SPOTS.rock[0]]=RO;
   if(S.f.damDown)world.damOrig.forEach(([x,y,o])=>world[y][x]=o);

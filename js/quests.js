@@ -19,6 +19,7 @@ function objective(){
   if(!f.lupa){
     // kuntakierros: käännä Pieleksa, todista kalatie turhaksi ja voita väittely
     if(!S.turned.pieleksa)return{t:'Matkusta maakuntabussilla Pieleksaan',g:'bussi'};
+    const r=raunoObjective();if(r)return r;   // Raju-Rauno ja dynamiitti (js/rauno.js)
     if(!hasCard('tiedote'))return{t:'Toimitusjohtaja Osinkonen odottaa voimalaitoksella',g:'osinkonen'};
     return{t:'Haasta PKV:n hallitus väittelyyn. Puhu Osinkoselle.',g:'osinkonen'};
   }

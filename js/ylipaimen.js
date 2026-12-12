@@ -93,7 +93,9 @@ PAPERS.act2=()=>({
   ],
   side:{title:'Hallitus hyväksyi kaupan',
     text:'Pihi-Karjalan Voima myy Pattoon voimalan valtiolle, ja pato puretaan. Insinööri odottaa enää työkaluja.'},
-  brief:{title:`Kannatus nyt ${S.support} %`,
+  brief:S.f.rauno?{title:'Räjähdys vältettiin maistajaisilla',
+    text:'Paikallinen Raju-Rauno aikoi nopeuttaa padon purkua dynamiitilla. Valumon veljet tarjosivat hänelle Koskenkuohu 12 v:tä, ja Rauno nukkui yön dynamiittilaatikon päällä. Laatikko on nyt turvassa.'}
+   :{title:`Kannatus nyt ${S.support} %`,
     text:'Apilapuolueen piiripomo Kanto-Kustaa kertoo, ettei ole koskaan lukenut yhtään kirjettä. – Näin on aina tehty.'},
   ads:['VALUMON SINGLE MALT – ei mikään sekoitus.','TUIKKULAN TUOHUKSET – riittävät pienenkin präntin lukemiseen.'],
   pic:'kirje',

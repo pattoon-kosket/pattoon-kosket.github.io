@@ -90,7 +90,7 @@ Koskijuhlissa on aina aurinko.
 
 ## 5. Valumon viski on aina single malt
 
-> **Tila: toteutettu** (`js/shop.js`). Pattoon Kohina korvaa entisen Valumon viskin. Koskenkuohu 12 v haetaan kellarista pullo kerrallaan. Patokellari on myynnissä padon purun jälkeen, 12 numeroitua pulloa. Raju-Raunon nukuttaminen odottaa, kunnes Raju-Rauno lisätään peliin.
+> **Tila: toteutettu** (`js/shop.js`). Pattoon Kohina korvaa entisen Valumon viskin. Koskenkuohu 12 v haetaan kellarista pullo kerrallaan. Patokellari on myynnissä padon purun jälkeen, 12 numeroitua pulloa. Raju-Raunon nukuttaminen on toteutettu (`js/rauno.js`).
 
 Kaikkien pullojen etuliite on Valumo.
 
@@ -100,6 +100,16 @@ Kaikkien pullojen etuliite on Valumo.
 - **Valumon Single Malt – Patokellari**: rajoitettu erä padon purun kunniaksi.
 
 Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
+
+## 5b. Raju-Rauno
+
+> **Tila: toteutettu** (`js/rauno.js`).
+
+- Kun Pieleksa on kääntynyt, Raju-Rauno ilmestyy padolle dynamiittilaatikon kanssa. Hän aikoo räjäyttää padon, koska kokoukset ja kirjeet kestävät hänen mielestään liian kauan.
+- Räjähdys tappaisi taimenet ja kaataisi koko hankkeen, joten munkit estävät sen viskillä.
+- Munkki hakee Valumon kellarista Koskenkuohu 12 v:n ja järjestää maistajaiset. Nunna hakee avuksi Valumon veli Ilarionin, joka tuo juhlapullon.
+- Rauno nukahtaa dynamiittilaatikon päälle, ja insinööri vie dynamiitit turvaan. Kannatus nousee 3 prosenttiyksikköä.
+- Karjalan Kaiun näytöksen 2 etusivulla on juttu "Räjähdys vältettiin maistajaisilla".
 
 ## 6. Epilogi: "Vuodet kuluvat"
 

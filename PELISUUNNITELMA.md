@@ -1,0 +1,129 @@
+# Pattoon kosket – pelisuunnitelma
+
+Tämä tiedosto kokoaa suunnitellut lisäykset, joita ei ole vielä koodattu. Nimet ovat samat kuin pelin
+koodissa: Valumon munkit, Tuikkulan nunnat, Jukovesi, Pattoo, Pihi-Karjalan Voima Oy, Apilapuolue,
+Karjalan Kaiku, Ilottomantsi, Nurinmes ja muut maakunnan kunnat.
+
+Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.
+
+---
+
+## 1. Kosketusohjaus ja pikasiirtyminen
+
+### Napauta ja liiku
+- Napautus kartalla: hahmo kävelee paikkaan ja väistää esteet reitinhaulla (A*).
+- Napautus henkilöön tai esineeseen: hahmo kävelee viereen ja toimii automaattisesti (puhuu, poimii, käyttää).
+- Napautus tehtäväruutuun: hahmo lähtee kävelemään kohti nykyistä tavoitetta.
+- Nuolinäppäimet, WASD ja ruudun ohjainnapit jäävät vaihtoehdoksi.
+
+### Pikasiirtyminen
+- Karttanappi näytön kulmassa. Kartalla näkyvät paikat, joissa pelaaja on jo käynyt, ja niitä voi napauttaa.
+  Paikka aukeaa vasta, kun siellä on käyty.
+- **Munkki (Valumo): "Rukouspolku".** Luostarin kellot soivat, ja munkki ilmestyy kohteeseen.
+- **Nunna (Tuikkula): "Tuohuksen valo".** Savuefekti, ja nunna ilmestyy paikkaan, jossa hän on sytyttänyt tuohuksen.
+- **Kaikille: paikallinen linja-auto kuntiin.** Linjan nimi mukailee Pihi-Karjalan Voima Oy:n nimeä (lopullinen nimi
+  päätetään erikseen). Auto kulkee kerran päivässä ja on aina myöhässä. Rakennetaan nykyisten bussimatkojen
+  (`js/map.js`) päälle.
+
+## 2. Ylipaimen ja myllykirje
+
+- **Ylipaimen** on Apilapuolueen kansanedustaja, kotoisin Ilottomantsista. Hän esittelee itsensä aina:
+  "kansanedustaja Ylipaimen, Ilottomantsista".
+- Vitsi: Ilottomantsin valtuusto "ei ota kantaa", mutta sen oma kansanedustaja lähettää myllykirjeitä muiden
+  kuntien puoluetovereille.
+- **Myllykirje** on luettava esine: pergamenttiruutu, kolmiapilaleima ja parodiateksti:
+  > "Rakkaat apilaveljet ja -sisaret. Te päätätte omasta päästänne, kunhan päätätte niin kuin tässä lukee."
+  >
+  > – Ylipaimen, kansanedustaja
+
+  Oikeaa kirjettä ei lainata.
+- Myllykirje on loppuväittelyn (`js/minigames/vaittely.js`) vahvin vastakortti argumenttiin
+  "Meitä painostetaan!": **"Kuka tässä painosti ketä?"**
+- Karjalan Kaiun etusivu näytöksen 2 jälkeen: **"Paimenkirje paljastui – lauma eksyi"**.
+- **Linja:** Ylipaimenen teot perustuvat julkisesti uutisoituun (kirje, kantelu), ja niitä liioitellaan selvästi
+  vitsiksi. Uusia tekoja, jotka voisi luulla todeksi, ei keksitä.
+
+## 3. Mökkiläiset
+
+Sivurooleja, kaikki padon purun puolella. Mökit ovat Jukoveden rannoilla.
+
+- Mökkiläinen vilkuttaa ohi kulkevalle tai soutavalle munkille tai nunnalle, ja puhekupla tervehtii.
+  Tervehdys on eri munkille ja nunnalle, savolais-karjalaista murretta.
+- Napautus: lyhyt repliikki, joka muuttuu juonen edetessä.
+- Valinnainen saavutus **"Kylän tuttu"**: kaikilta kymmeneltä on saatu vilkutus (10/10).
+
+| Mökkiläinen | Kuvaus |
+|---|---|
+| Putti | Saarimökki avomiehen kanssa. |
+| Saappo Hullonen | Pikkusaaren pikkumökki. Kalastaa ja ajelee paljon veneellä, joten hänet tavataan myös järvellä. |
+| Huiska | Verkkokalastaja, vihreä vene. |
+| Joutsen | Lammen rantamökki. Soittaa sähkökitaraa, ja riffi kuuluu. |
+| Savolainen | Metsästää lintuja pystykorvan kanssa ja kalastaa. |
+| Marski | Mökkeilee joka viikonloppu. Kiivas padon purun puolustaja, lipputangossa "VAPAAT KOSKET" -banderolli. |
+| Luhuvaiset | Pariskunta, sukeltavat ja kalastavat. |
+| Jussi Ulappa | Eläkeläinen. Tekee metsähommia (moottorisaha ja halkopino pihalla) ja uistelee hitaasti järvellä. Tervehdys: "Päevee! Taimenta en oo uistimeen saanu vuosikymmeniin, mutta kun pato lähtee…" Koskijuhlissa hän uistelee koskien alapuolella ja saa ensimmäisen taimenen. |
+| Tikari | Tavallinen ystävällinen mökkiläinen. |
+| Outilainen | Tavallinen ystävällinen mökkiläinen. |
+
+## 4. Sää
+
+Sää vaihtuu muutaman minuutin välein.
+
+| Sää | Vaikutus |
+|---|---|
+| Aurinko | Mökkiläiset ovat laitureilla, Joutsen soittaa. |
+| Sade | Kalat syövät, Huiska ja Saappo ovat innoissaan. |
+| Sumu | Soutaessa eksyy helposti. Nunnan tuohus näyttää tien. |
+| Tuuli | Soutu hidastuu, ja myllykirjeet voivat lentää tuulessa. |
+| Ukkonen | Salama katkaisee Pattoon voimalan sähköt, eikä mitään tapahdu. Faktakortti "Huoltovarmuus?". |
+| Ilta-aurinko | Saunat lämpiävät, piipuista nousee savua. |
+
+Koskijuhlissa on aina aurinko.
+
+## 5. Valumon viski on aina single malt
+
+Kaikkien pullojen etuliite on Valumo.
+
+- **Valumon Single Malt – Pattoon Kohina**: perusviski (nykyinen kaupan "Valumon viski", `js/shop.js`).
+- **Valumon Single Malt – Koskenkuohu 12 v**: juhlapullo tärkeisiin maistajaisiin, muun muassa Raju-Raunon
+  nukuttamiseen.
+- **Valumon Single Malt – Patokellari**: rajoitettu erä padon purun kunniaksi.
+
+Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
+
+## 6. Epilogi: "Vuodet kuluvat"
+
+### Aikahypyt
+Padon purun jälkeen aika hyppää eteenpäin, ja kartta muuttuu.
+
+- **1 vuosi:** kosket kuohuvat, ensimmäiset taimenet, melojat.
+- **3 vuotta:** kalastusmatkailijat, kanoottivuokraamo, kahvila.
+- **5 vuotta:** majatalo, koskikeskus, festivaalit, Valumon viskibaari, Tuikkulan yrttipuoti ja kynttiläpaja.
+
+### Maakunnan kassa
+- Mittarissa eurot juoksevat: kalastusluvat, majoitus, ruoka, tuohukset.
+- Rinnalla on viiva "Pihi-Karjalan Voima Oy:n osinko kunnille", joka ei liiku.
+- Huipennuksessa matkailutulot ohittavat menetetyt osingot.
+- Rahaa kilahtaa myös vastustaneille kunnille.
+
+### "Kaikki olivat aina puolesta" -jälkinäytös
+- Ylipaimen leikkaa koskijuhlien nauhan: "Olen aina ollut koskien puolella." Tuuli lennättää hänen vanhan
+  myllykirjeensä ilmaan.
+- Nurinmesin valtuusto vaatii osuutta turistituloista.
+- Ilottomantsi: "Kannatamme jo päätettyjä asioita."
+- Pihi-Karjalan Voima Oy mainostaa olevansa "koskien ystävä".
+- Karjalan Kaiku: **"Kosket vapaina – kukaan ei muista vastustaneensa."**
+
+### Koskijuhlat
+- Joutsen soittaa sähkökitaraa.
+- Marski heiluttaa banderollia.
+- Luhuvaiset sukeltavat koskeen.
+- Saappo ajaa veneellä kunniakierroksen.
+- Jussi Ulappa saa ensimmäisen taimenen uistimeen.
+- Savolaisen pystykorva haukkuu hyppiville taimenille kuin metsolle.
+
+### Valinnainen sivutehtävä
+Pelaaja voi perustaa koskikylään yrityksen: kalastusopas, koskivene tai luostarin majatalo.
+
+### Loppuruutu
+Pelaajan "perintö": kaloja, turisteja, työpaikkoja ja euroja maakunnalle.

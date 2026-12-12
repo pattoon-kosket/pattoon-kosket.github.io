@@ -248,6 +248,7 @@ function render(time){
   if(SPOTS.bussi)drawBusStop(ctx);
   if(AREA.draw)AREA.draw(ctx,time);
   drawCandles(ctx,time);
+  drawPiers(ctx);
   drawNavMark(ctx);
   // esineet
   ITEMS.forEach(it=>{if(!it.active())return;const f=feet(it.id),bob=Math.sin(time*3)*2;
@@ -273,6 +274,7 @@ function render(time){
     ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(11,-3);ctx.lineTo(11,3);ctx.fill();ctx.fillStyle='#d65a4a';ctx.fillRect(-2,-1,1.5,1.5);ctx.fillRect(1,0,1.5,1.5);ctx.restore();});
   canoes.forEach(c=>drawCanoe(ctx,c,time));
   particles.forEach(p=>{ctx.globalAlpha=Math.min(1,p.life);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.s,p.s);});ctx.globalAlpha=1;
+  drawWeather(ctx,time);
   // nimet ja merkit
   STATIONS.forEach(st=>{const f=feet(st.id);drawLabel(ctx,st.owner===S.hero?st.label:st.shopLabel,f.x,f.y-34);});
   BUILDINGS.forEach(b=>{if(b.label){const hh=b.h*T,roofH=hh-Math.max(14,hh*0.4);drawLabel(ctx,b.label,(b.x+b.w/2)*T,b.y*T+roofH-4);}});
@@ -294,4 +296,5 @@ function render(time){
       ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-11);ctx.lineTo(-4,0);ctx.lineTo(-10,11);ctx.closePath();ctx.fill();ctx.stroke();
     }
   }
+  drawFlash(ctx);
 }

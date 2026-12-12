@@ -19,7 +19,8 @@ MINIGAMES.vaittely={
      }},
     {speaker:NAMES.osinkonen,
      text:'Huoltovarmuus! Suomen kilpailukyky! Jokainen kilowatti on kansakunnan selkäranka!',
-     answerCard:'teho',
+     answerCard:['teho','huolto'],
+     winBy:{huolto:'– Voimala oli pimeänä koko ukkosillan, eikä kukaan huomannut mitään, hallituksen nuorin jäsen sanoo. – Ei se huoltovarmuus tähän kaadu.'},
      win:'– Reilusti alle promille Suomen sähköstä, hallituksen nuorin jäsen laskee. – Ei se huoltovarmuus tähän kaadu.',
      wrong:{
        siirto:'– Osingoista puhuttiin jo. Nyt puhutaan huoltovarmuudesta! Osinkonen pyyhkii otsaansa.',

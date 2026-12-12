@@ -42,7 +42,7 @@ function showRound(){
   // Vaihtoehdot: joko kierroksen omat tai pelaajan faktakortit
   MG.opts=r.answerCard
     ?S.cards.map(c=>{const ok=[].concat(r.answerCard).includes(c);  // answerCard voi olla yksi kortti tai lista
-      return{label:`🃏 ${CARDS[c].title}`,ok,reply:ok?r.win:(r.wrong&&r.wrong[c])||MG.game.wrongCard};})
+      return{label:`🃏 ${CARDS[c].title}`,ok,reply:ok?((r.winBy&&r.winBy[c])||r.win):(r.wrong&&r.wrong[c])||MG.game.wrongCard};})
     :(typeof r.options==='function'?r.options():r.options);
   const box=$('mgOpts');box.textContent='';
   MG.opts.forEach((o,i)=>{

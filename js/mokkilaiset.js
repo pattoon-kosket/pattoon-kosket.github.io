@@ -161,14 +161,15 @@ function mokkiUpdate(dt){
   });
   // Joutsen soittaa välillä, kun pelaaja on lammen lähellä
   const j=feet('joutsen');
-  if(Math.hypot(j.x-P.x,j.y-P.y)<8*T){mokkiRiffT-=dt;if(mokkiRiffT<=0){mokkiRiffT=9+Math.random()*6;sfx.riff();}}
+  if(Math.hypot(j.x-P.x,j.y-P.y)<8*T){mokkiRiffT-=dt;if(mokkiRiffT<=0){mokkiRiffT=(weather()==='aurinko'?5:12)+Math.random()*5;sfx.riff();}}
 }
 let mokkiRiffT=2;
 
 function mokkiTalk(id){
   const n=NPCS.find(n=>n.id===id);if(n){n.waveT=0;n.bubble=null;}
   if(id==='joutsen')sfx.riff();
-  say(NAMES[id],[MOKKI[id].lines[mokkiStage()]]);
+  const wl=WEATHER_LINES[weather()];
+  say(NAMES[id],[(wl&&wl[id])||MOKKI[id].lines[mokkiStage()]]);
 }
 
 /* ---------------- Piirto ---------------- */

@@ -73,6 +73,8 @@ Sivurooleja, kaikki padon purun puolella. Mökit ovat Jukoveden rannoilla.
 
 ## 4. Sää
 
+> **Tila: toteutettu** (`js/weather.js`). Sääkuvake on oikeassa yläkulmassa. Ukkosen faktakortti "Huoltovarmuus?" kelpaa myös väittelyn huoltovarmuuskierrokselle. Mökkiläisillä on omia sääkommentteja. Koskijuhlien aurinko kytketään epilogissa (`weatherForce`).
+
 Sää vaihtuu muutaman minuutin välein.
 
 | Sää | Vaikutus |

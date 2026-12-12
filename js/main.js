@@ -84,7 +84,9 @@ function update(dt){
   else cancelNav();
   const onWater=tileAt(Math.floor(P.x/T),Math.floor((P.y-2)/T))===WA;
   if(mx||my){
-    const len=Math.hypot(mx,my),sp=Math.min(maxStep,(onWater?95:HERO().speed)*dt);
+    // sumussa vene ajelehtii (paitsi nunnalla), ja tuulessa soutu hidastuu
+    if(onWater){const a=fogDrift(S.time);if(a){const c=Math.cos(a),s=Math.sin(a);[mx,my]=[mx*c-my*s,mx*s+my*c];}}
+    const len=Math.hypot(mx,my),sp=Math.min(maxStep,(onWater?95*rowFactor():HERO().speed)*dt);
     const nx=P.x+mx/len*sp, ny=P.y+my/len*sp;
     if(free(nx,P.y))P.x=nx;
     if(free(P.x,ny))P.y=ny;
@@ -106,6 +108,7 @@ function update(dt){
   for(let i=fishes.length-1;i>=0;i--){const f=fishes[i];f.t+=dt;if(f.t>f.dur){fishes.splice(i,1);if(!S.f.damDown)burst(f.x+f.dx,f.y,'#cfe8ff',3);}}
   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt;if(p.life<=0)particles.splice(i,1);}
   if(!damAnim&&!endShown)travelUpdate(dt);
+  weatherUpdate(dt);
   if(AREA.update)AREA.update(dt);
   saveTimer+=dt;if(saveTimer>5){saveTimer=0;save();}
 }

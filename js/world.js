@@ -85,7 +85,7 @@ function buildJukonen(){
   // Raivaa paikat
   const clear=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y)&&(m[y][x]===TR||m[y][x]===FL))m[y][x]=G;};
   J_BUILDINGS.forEach(b=>clear(b.x-1,b.y-1,b.x+b.w,b.y+b.h));
-  Object.entries(J_SPOTS).forEach(([k,[x,y]])=>{if(k!=='rock')clear(x-1,y-1,x+1,y+1);});
+  Object.entries(J_SPOTS).forEach(([k,[x,y]])=>{x=Math.floor(x);y=Math.floor(y);if(k!=='rock')clear(x-1,y-1,x+1,y+1);});   // veneiden paikat voivat olla desimaalilukuja
   // Varaston aitaus (metsävyö), sisään vain kiven kohdalta
   for(let y=37;y<=46;y++)for(let x=1;x<=9;x++)m[y][x]=G;
   for(let y=36;y<=46;y++)m[y][10]=TR;

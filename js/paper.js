@@ -25,7 +25,7 @@ const PAPERS={
   loppu:()=>({
     date:'Pattoo · Syyskuu · Juhlanumero',
     kicker:'Pattoon kosket',
-    head:'Kosket vapaina – kukaan ei muista vastustaneensa',
+    head:'Pato on purettu – taimen nousee taas Jukoveteen',
     lead:`Pato on purettu, ja järvitaimen nousee taas Jukoveteen. Koskijuhlissa ei löytynyt ketään, joka olisi koskaan vastustanut hanketta. ${hn()} kiittää kalastaja Eeroa, biologia ja kaikkia, jotka uskalsivat kysyä, mistä osingot oikeasti tulevat.`,
     body:[
       '– Minä olen aina sanonut, että kosket ovat maakunnan aarre, totesi juhlissa moni, joka ei ollut sanonut.',

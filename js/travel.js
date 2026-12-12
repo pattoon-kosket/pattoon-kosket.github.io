@@ -31,6 +31,7 @@ const PLACES={
     {id:'ranta',     name:'Läntinen hiekkaranta',x:22,y:28},
     {id:'varasto',   name:'Vanha varasto',     x:5, y:43},
     {id:'erakko',    name:'Erakon maja',       x:30,y:13},
+    {id:'koskikyla', name:'Koskikylä',         x:58,y:19},
   ],
   pieleksa:[
     {id:'bussi',     name:'Bussipysäkki',      x:17,y:21},

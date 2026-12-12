@@ -122,7 +122,7 @@ function pierFor(id){
   return PIERS[id]=best;
 }
 function sunSpots(sunny){
-  if(typeof MOKKI==='undefined')return;
+  if(typeof MOKKI==='undefined'||(typeof festOn==='function'&&festOn()))return;
   MOKKI_IDS.forEach(id=>{
     if(BOATS[id])return;
     HOME_SPOT[id]??=J_SPOTS[id].slice();

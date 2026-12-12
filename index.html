@@ -91,6 +91,20 @@
   </article>
 </div>
 
+<div id="epi" class="overlay">
+  <div class="mapbox epibox">
+    <h2 id="epiTitle"></h2>
+    <ul id="epiList"></ul>
+    <h3>Maakunnan kassa</h3>
+    <div class="epiSum"><b id="epiSum"></b><span id="epiParts"></span></div>
+    <div class="epiLegend"><span><i class="lg1"></i>Matkailutulot maakuntaan</span><span><i class="lg2"></i>PKV:n osinko kunnille Pattoon voimalasta</span></div>
+    <canvas id="epiCv" width="480" height="220"></canvas>
+    <p id="epiNote"></p>
+    <div id="epiTowns"></div>
+    <button class="btn" id="epiBtn">Jatka ▶</button>
+  </div>
+</div>
+
 <div id="mg" class="overlay">
   <div class="mgbox">
     <h2 id="mgTitle"></h2>
@@ -119,8 +133,9 @@
 
 <div id="endScreen" class="overlay">
   <div class="box">
-    <h1>Pato on purettu!</h1>
+    <h1 id="endTitle">Pato on purettu!</h1>
     <p id="endText"></p>
+    <div id="endLegacy"></div>
     <button class="btn" id="btnExplore">Jatka tutkimista</button>
     <button class="btn alt" id="btnRestart">Uusi peli</button>
   </div>
@@ -144,6 +159,7 @@
 <script src="js/map.js"></script>
 <script src="js/travel.js"></script>
 <script src="js/weather.js"></script>
+<script src="js/epilogi.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

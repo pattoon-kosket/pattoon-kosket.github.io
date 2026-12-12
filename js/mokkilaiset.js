@@ -115,8 +115,10 @@ function boatInit(id){
   BOAT[id]={mode:'home',home,t:Math.random()*b.homeFor,seg:0,k:0,x:home[0],y:home[1],dir:'down'};
 }
 function boatUpdate(id,dt){
-  const st=BOAT[id],b=BOATS[id],n=NPCS.find(n=>n.id===id);
-  st.t+=dt;
+  const st=BOAT[id],n=NPCS.find(n=>n.id===id),fest=typeof festOn==='function'&&festOn()&&BOATS[id].fest;
+  const b=fest?{...BOATS[id],...BOATS[id].fest,lakeFor:1e9}:BOATS[id];
+  st.t+=dt;st.seg%=b.path.length;
+  if(fest&&st.mode!=='lake'){st.mode='lake';st.t=0;st.seg=0;st.k=0;[st.x,st.y]=b.path[0];}
   const far=(x,y)=>Math.hypot((x+.5)*T-P.x,(y+.5)*T-P.y)>11*T;
   // tila vaihtuu vain, kun pelaaja ei näe vaihtoa
   if(st.mode==='home'&&st.t>b.homeFor&&far(st.x,st.y)&&far(b.path[st.seg][0],b.path[st.seg][1])){
@@ -169,7 +171,10 @@ function mokkiTalk(id){
   const n=NPCS.find(n=>n.id===id);if(n){n.waveT=0;n.bubble=null;}
   if(id==='joutsen')sfx.riff();
   const wl=WEATHER_LINES[weather()];
-  say(NAMES[id],[(wl&&wl[id])||MOKKI[id].lines[mokkiStage()]]);
+  const fest=typeof festOn==='function'&&festOn()?FEST_LINES[id]:null;
+  const epi=S.epi&&EPI_LINES[S.epi]?EPI_LINES[S.epi][id]:null;
+  if(id==='jussi'&&typeof festOn==='function'&&festOn())return say(NAMES[id],[S.f.taimen?'TAIMEN! Ensimmäinen vuosikymmeniin! Tämän kokoinen! No, vähän pienempi. Mutta taimen!':'Uistin on koskien alapuolella. Tänään se nappaa, minä tunnen sen.']);
+  say(NAMES[id],[fest||epi||(wl&&wl[id])||MOKKI[id].lines[mokkiStage()]]);
 }
 
 /* ---------------- Piirto ---------------- */
@@ -187,6 +192,7 @@ function drawMokki(c,n,f,time){
     } else { c.fillStyle='#333';c.fillRect(n.dir==='left'?f.x+14:n.dir==='right'?f.x-18:f.x-2,f.y-8,4,6); }   // perämoottori
     c.save();c.beginPath();c.rect(f.x-20,f.y-40,40,34);c.clip();drawPerson(c,f.x,f.y-4,n.look,n.dir,0);c.restore();
   } else {
+    if(n.id==='luhuvaiset'&&typeof festOn==='function'&&festOn())return;   // juhlissa Luhuvaiset sukeltavat koskessa
     drawPerson(c,f.x,f.y,n.look,n.dir,0);
     if(n.id==='luhuvaiset')drawPerson(c,f.x+16,f.y+2,{robe:'#1a2a3a',hat:'helmet',hatC:'#e0b43a'},n.dir,0);   // pariskunnan toinen
   }

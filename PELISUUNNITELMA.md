@@ -103,6 +103,8 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
 
 ## 6. Epilogi: "Vuodet kuluvat"
 
+> **Tila: toteutettu** (`js/epilogi.js`). Koskijuhlat alkavat heti padon purun jälkeen. Aikahypyt käynnistyvät oman luostarin johtajalta. Vuonna 1 koskien yli tulee silta, ja vuosina 3 ja 5 pohjoisrannalle nousee koskikylä. Padon purkupäivän lehden otsikko on nyt "Pato on purettu – taimen nousee taas Jukoveteen", ja otsikko "Kosket vapaina – kukaan ei muista vastustaneensa" siirtyi viiden vuoden lehteen. Maakunnan kassan luvut ovat pelin omia, kuvitteellisia lukuja.
+
 ### Aikahypyt
 Padon purun jälkeen aika hyppää eteenpäin, ja kartta muuttuu.
 

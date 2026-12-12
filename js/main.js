@@ -33,7 +33,7 @@ function interact(o){
 }
 
 // Onko jokin koko ruudun näkymä auki (lehti, kartta tai minipeli)? Silloin hahmo ei liiku.
-function uiBlocked(){return paperOpen||mapOpen||ftOpen||letterOpen||MG.open||ML.open;}
+function uiBlocked(){return paperOpen||mapOpen||ftOpen||letterOpen||epiOpen||MG.open||ML.open;}
 
 /* ---------------- Syöte ---------------- */
 const keys={}, touchDir={};
@@ -100,7 +100,7 @@ function update(dt){
     const want=Math.min(world.damOrig.length,Math.floor(damAnim.t/0.28));
     while(damAnim.done<want){const [x,y,o]=world.damOrig[damAnim.done++];world[y][x]=o;burst((x+.5)*T,(y+.5)*T,'#9aa0a6',10);burst((x+.5)*T,(y+.5)*T,'#cfe8ff',8);}
     if(damAnim.t>3.4&&!damAnim.fish){damAnim.fish=true;for(let i=0;i<8;i++)setTimeout(spawnFish,i*180);}
-    if(damAnim.t>5.2){damAnim=null;shake=0;showPaper('loppu',showEnd);}
+    if(damAnim.t>5.2){damAnim=null;shake=0;showPaper('loppu',startFestival);}
   }
   // kalat
   updateCanoes(dt);
@@ -125,8 +125,10 @@ function startGame(state){
   S=state;
   S.fund??=0;S.stock??={};S.brew??={};S.cust??={};S.support??=80;S.area??='jukonen';S.turned??={};S.cards??=[];S.visited??={};
   if(S.f.tutkimus){giveCard('taimen',true);giveCard('teho',true);}   // vanhat tallennukset
+  syncEpiBuildings();applyEpiSpots();weatherForce(festOn()?'aurinko':null);
   setArea(S.area);
   if(S.f.tutkimus&&!S.f.paper_act1)setTimeout(()=>showPaper('act1',busNews),600);
+  if(S.f.damDown&&!S.f.juhlat)setTimeout(startFestival,800);   // vanhat tallennukset: juhlat alkavat
   P={x:S.px,y:S.py,dir:'down',walk:0,onWater:false};
   $('title').style.display='none';$('hud').style.display='flex';
   if(isTouch)$('controls').style.display='block';

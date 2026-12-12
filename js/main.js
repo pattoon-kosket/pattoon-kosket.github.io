@@ -20,7 +20,11 @@ function action(){
   if(uiBlocked())return;
   if(dlg)return advance();
   if(damAnim)return;
-  const o=nearest();if(!o)return;
+  const o=nearest();if(o)interact(o);
+}
+// Toiminto kohteelle: puhu, ota, valmista tai osta. Käytetään myös napauta ja liiku -ohjauksessa.
+function interact(o){
+  if(!S||dlg||damAnim||endShown||uiBlocked())return;
   if(o.kind==='npc'){const n=o.ref;n.dir=Math.abs(P.x-o.x)>Math.abs(P.y-o.y)?(P.x<o.x?'left':'right'):(P.y<o.y?'up':'down');n.talk();}
   else if(o.kind==='item'){o.ref.pick();save();updateHud();}
   else if(o.kind==='rock')rockTalk();
@@ -29,7 +33,7 @@ function action(){
 }
 
 // Onko jokin koko ruudun näkymä auki (lehti, kartta tai minipeli)? Silloin hahmo ei liiku.
-function uiBlocked(){return paperOpen||mapOpen||MG.open||ML.open;}
+function uiBlocked(){return paperOpen||mapOpen||ftOpen||MG.open||ML.open;}
 
 /* ---------------- Syöte ---------------- */
 const keys={}, touchDir={};
@@ -37,6 +41,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();keys[k]=true;
   if(k==='m'&&!e.repeat)return setSound(!SND.on);   // M mykistää äänet
   if(mapOpen){if(k==='escape')closeMap();return;}
+  if(ftOpen){if(k==='escape')closeFastTravel();return;}
   if(MG.open){if(/^[1-9]$/.test(k))mgPick(+k-1);else if(k===' '||k==='enter'){e.preventDefault();mgContinue();}return;}
   if(ML.open){if(k.startsWith('arrow')||k===' ')e.preventDefault();return;}
   // valintadialogissa nuolet ja numerot valitsevat vaihtoehdon
@@ -71,9 +76,14 @@ function update(dt){
     if(keys.arrowup||keys.w||touchDir.up)my-=1;
     if(keys.arrowdown||keys.s||touchDir.down)my+=1;
   }
+  // näppäimet ja ohjainnapit keskeyttävät napauta ja liiku -reitin
+  let maxStep=Infinity;
+  if(mx||my)cancelNav();
+  else if(!dlg&&!damAnim&&!endShown&&!uiBlocked()){const n=navStep(dt);if(n){[mx,my,maxStep]=n;}}
+  else cancelNav();
   const onWater=tileAt(Math.floor(P.x/T),Math.floor((P.y-2)/T))===WA;
   if(mx||my){
-    const len=Math.hypot(mx,my),sp=(onWater?95:HERO().speed)*dt;
+    const len=Math.hypot(mx,my),sp=Math.min(maxStep,(onWater?95:HERO().speed)*dt);
     const nx=P.x+mx/len*sp, ny=P.y+my/len*sp;
     if(free(nx,P.y))P.x=nx;
     if(free(P.x,ny))P.y=ny;
@@ -93,7 +103,8 @@ function update(dt){
   updateCanoes(dt);
   if(AREA.id==='jukonen'){fishTimer-=dt;if(fishTimer<=0){fishTimer=S.f.damDown?0.7:2.2;spawnFish();}}
   for(let i=fishes.length-1;i>=0;i--){const f=fishes[i];f.t+=dt;if(f.t>f.dur){fishes.splice(i,1);if(!S.f.damDown)burst(f.x+f.dx,f.y,'#cfe8ff',3);}}
-  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;if(p.life<=0)particles.splice(i,1);}
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt;if(p.life<=0)particles.splice(i,1);}
+  if(!damAnim&&!endShown)travelUpdate(dt);
   saveTimer+=dt;if(saveTimer>5){saveTimer=0;save();}
 }
 function free(x,y){
@@ -107,14 +118,14 @@ function free(x,y){
 
 function startGame(state){
   S=state;
-  S.fund??=0;S.stock??={};S.brew??={};S.cust??={};S.support??=80;S.area??='jukonen';S.turned??={};S.cards??=[];
+  S.fund??=0;S.stock??={};S.brew??={};S.cust??={};S.support??=80;S.area??='jukonen';S.turned??={};S.cards??=[];S.visited??={};
   if(S.f.tutkimus){giveCard('taimen',true);giveCard('teho',true);}   // vanhat tallennukset
   setArea(S.area);
   if(S.f.tutkimus&&!S.f.paper_act1)setTimeout(()=>showPaper('act1',busNews),600);
   P={x:S.px,y:S.py,dir:'down',walk:0,onWater:false};
   $('title').style.display='none';$('hud').style.display='flex';
   if(isTouch)$('controls').style.display='block';
-  endShown=false;particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
+  endShown=false;cancelNav();particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
   updateHud();save();
   if(S.time<1){sfx.bells();}
   if(S.time<1)setTimeout(()=>say(hn(),[S.hero==='munkki'

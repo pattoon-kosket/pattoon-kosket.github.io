@@ -12,7 +12,7 @@
 <div id="hud">
   <div id="goal" class="panel"><b>Tehtävä</b><span id="goalText"></span></div>
   <div id="hudR">
-    <button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button>
+    <div id="hudBtns"><button id="ftBtn" class="panel" aria-label="Pikasiirtyminen" title="Pikasiirtyminen">🗺️</button><button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button></div>
     <div id="support" class="panel"><b>Kansan kannatus</b><div class="bar"><i id="supBar"></i></div><span id="supText"></span></div>
     <div id="fund" class="panel"><b>Koskirahasto</b><span id="fundText"></span></div>
     <div id="inv" class="panel"></div>
@@ -41,7 +41,7 @@
       <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
     </div>
     <div id="contWrap"></div>
-    <div class="help">Liiku: nuolet / WASD · Toiminto: välilyönti tai E<br>Puhelimessa: ruudun nuolinäppäimet ja A-nappi</div>
+    <div class="help">Napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä, niin hahmo menee juttelemaan.<br>Tehtäväruudun napautus vie kohti tavoitetta, 🗺️ avaa pikasiirtymisen.<br>Myös: nuolet / WASD ja välilyönti tai E · puhelimessa ruudun nuolet ja A-nappi</div>
     <p class="fiction">Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden kanssa ovat sattumaa.</p>
   </div>
 </div>
@@ -67,6 +67,17 @@
     <div class="legend"><span><i style="background:#3f9a4a"></i>kannattaa myyntiä</span><span><i style="background:#c0392b"></i>vastustaa</span><span><i style="background:#8a8a8a"></i>ei ota kantaa</span></div>
     <div id="townInfo"><h3 id="tName"></h3><span id="tStance"></span><p id="tDesc"></p><button class="btn" id="tGo"></button></div>
     <button class="btn alt" id="mapClose">Sulje kartta</button>
+  </div>
+</div>
+
+<div id="ft" class="overlay">
+  <div class="mapbox">
+    <h2 id="ftTitle"></h2>
+    <p class="ftSub" id="ftSub"></p>
+    <div class="ftwrap"><canvas id="ftCv"></canvas><div id="ftPlaces"></div></div>
+    <p class="ftSub" id="ftCount"></p>
+    <p class="ftSub" id="ftBus"></p>
+    <button class="btn alt" id="ftClose">Sulje</button>
   </div>
 </div>
 
@@ -119,6 +130,7 @@
 <script src="js/minigames/vaittely.js"></script>
 <script src="js/areas/pieleksa.js"></script>
 <script src="js/map.js"></script>
+<script src="js/travel.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

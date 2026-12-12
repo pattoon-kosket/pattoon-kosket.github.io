@@ -10,6 +10,8 @@ Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.
 
 ## 1. Kosketusohjaus ja pikasiirtyminen
 
+> **Tila: toteutettu** (`js/travel.js`). Linja-autona toimii nykyinen maakuntabussi; linjan oma nimi päätetään myöhemmin.
+
 ### Napauta ja liiku
 - Napautus kartalla: hahmo kävelee paikkaan ja väistää esteet reitinhaulla (A*).
 - Napautus henkilöön tai esineeseen: hahmo kävelee viereen ja toimii automaattisesti (puhuu, poimii, käyttää).

@@ -11,7 +11,11 @@ kanssa ovat sattumaa.
 
 ## Ohjaus
 
-- **Tietokone:** nuolinäppäimet tai WASD liikkuu, välilyönti tai E toimii.
-- **Puhelin:** ruudun ohjainnapit.
+- **Napauta ja liiku:** napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä tai esinettä, niin hahmo
+  menee viereen ja toimii. Tehtäväruudun napautus vie kohti tavoitetta.
+- **Pikasiirtyminen:** 🗺️-nappi avaa kartan, jossa käydyt paikat ovat napautettavina. Munkki kulkee
+  Rukouspolkua, nunna Tuohuksen valolla.
+- **Tietokone:** myös nuolinäppäimet tai WASD liikkuu, välilyönti tai E toimii.
+- **Puhelin:** myös ruudun ohjainnapit.
 
 Peli on tavallisia HTML-, CSS- ja JavaScript-tiedostoja. Grafiikka piirretään koodilla.

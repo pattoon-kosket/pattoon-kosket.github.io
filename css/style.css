@@ -122,4 +122,18 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 .fiction{font-size:11px;opacity:.6;max-width:420px;margin:14px auto 0;line-height:1.4}
 
 /* Äänipainike HUDissa */
-#muteBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
+#hudBtns{display:flex;gap:6px}
+#muteBtn,#ftBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
+#ftBtn{font-size:22px;padding:6px 10px}
+
+/* Tehtäväruutua voi napauttaa: hahmo lähtee kohti tavoitetta */
+#goal{pointer-events:auto;cursor:pointer}
+
+/* Pikasiirtyminen */
+#ft{display:none;background:rgba(5,12,18,.9);align-items:flex-start;padding:14px 0;touch-action:pan-y}
+.ftSub{font:13px Georgia,serif;margin:0 0 8px}
+.ftwrap{position:relative;width:100%}
+#ftCv{width:100%;height:auto;display:block;border:1px solid #8a7a50;image-rendering:pixelated}
+.town.locked{cursor:default}
+.town.locked span{opacity:.6}
+#ftClose{color:#2a2418;border-color:#8a7a50;margin-left:0}

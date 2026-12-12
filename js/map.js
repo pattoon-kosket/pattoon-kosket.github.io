@@ -31,7 +31,7 @@ let mapOpen=false, mapSel=null;
 
 function busNews(){toast('🚌 Maakuntabussi kulkee nyt Pattoon pysäkiltä');}
 function busTalk(){
-  if(!S.f.paper_act1)return say(hn(),['Maakuntabussin pysäkki. Minulla ei ole vielä asiaa maakuntaan.']);
+  if(!S.f.paper_act1)return say(hn(),['Maakuntabussin pysäkki. Aikataulun mukaan bussi kulkee kerran päivässä. Alla joku on kirjoittanut kynällä: ”aina myöhässä”.','Minulla ei ole vielä asiaa maakuntaan.']);
   openMap();
 }
 
@@ -77,7 +77,7 @@ function travel(id){
   toast(fare?`🚌 ${t.name} · −${fare} € Koskirahastosta`:`🚌 Takaisin Pattoossa`);
 }
 function goToArea(id){
-  S.area=id;setArea(id);fishes.length=0;particles.length=0;canoes.length=0;
+  S.area=id;setArea(id);cancelNav();fishes.length=0;particles.length=0;canoes.length=0;
   const f=feet('bussi');P.x=f.x-22;P.y=f.y;P.dir='down';P.onWater=false;P.walk=0;
   save();updateHud();
   if(AREA.arrive&&!S.f['visit_'+id]){S.f['visit_'+id]=true;setTimeout(AREA.arrive,350);}

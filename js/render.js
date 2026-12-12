@@ -221,6 +221,7 @@ function drawCanoe(ctx,c,time){
 /* ---------------- Piirto ---------------- */
 const cv=$('game'), ctx=cv.getContext('2d');
 let vw=0,vh=0,dpr=1,zoom=1;
+const CAM={x:0,y:0};   // kameran vasen yläkulma maailmassa (napauta ja liiku -ohjaus tarvitsee)
 function resize(){
   dpr=Math.min(window.devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;
   cv.width=vw*dpr;cv.height=vh*dpr;
@@ -234,6 +235,7 @@ function render(time){
   if(!S)return;
   const sw=vw/zoom, sh=vh/zoom;
   let camX=Math.max(0,Math.min(W*T-sw,P.x-sw/2)), camY=Math.max(0,Math.min(H*T-sh,P.y-sh/2));
+  CAM.x=camX;CAM.y=camY;
   if(shake){camX+=(Math.random()-.5)*shake;camY+=(Math.random()-.5)*shake;}
   ctx.setTransform(dpr*zoom,0,0,dpr*zoom,-camX*dpr*zoom,-camY*dpr*zoom);
   const x0=Math.max(0,Math.floor(camX/T)-1),y0=Math.max(0,Math.floor(camY/T)-1);
@@ -245,6 +247,8 @@ function render(time){
   STATIONS.forEach(st=>drawStation(ctx,st,time));
   if(SPOTS.bussi)drawBusStop(ctx);
   if(AREA.draw)AREA.draw(ctx,time);
+  drawCandles(ctx,time);
+  drawNavMark(ctx);
   // esineet
   ITEMS.forEach(it=>{if(!it.active())return;const f=feet(it.id),bob=Math.sin(time*3)*2;
     ctx.fillStyle='rgba(255,230,120,.25)';ctx.beginPath();ctx.arc(f.x,f.y-8,14+Math.sin(time*4)*2,0,7);ctx.fill();

@@ -151,7 +151,6 @@ function mokkiUpdate(dt){
     const f=feet(n.id),d=Math.hypot(f.x-P.x,f.y-P.y);
     if(d<5*T&&d>1.2*T&&!(n.cool>0)&&!dlg&&!uiBlocked()){
       n.waveT=3.2;n.cool=30;n.bubble=MOKKI[n.id].g[S.hero==='munkki'?0:1];
-      if(n.id==='joutsen')sfx.riff();
       if(!S.waved[n.id]){
         S.waved[n.id]=true;
         const k=MOKKI_IDS.filter(i=>S.waved[i]).length;
@@ -161,15 +160,25 @@ function mokkiUpdate(dt){
       }
     }
   });
-  // Joutsen soittaa välillä, kun pelaaja on lammen lähellä
-  const j=feet('joutsen');
-  if(Math.hypot(j.x-P.x,j.y-P.y)<8*T){mokkiRiffT-=dt;if(mokkiRiffT<=0){mokkiRiffT=(weather()==='aurinko'?5:12)+Math.random()*5;sfx.riff();}}
+  // Joutsen soittaa pihallaan, kun pelaaja on lähellä. Ääni hiljenee etäisyyden mukaan.
+  // Ukkosella hän pitää tauon: sähkökitara ja salamat eivät sovi yhteen.
+  const j=feet('joutsen'),jd=Math.hypot(j.x-P.x,j.y-P.y),jn=NPCS.find(n=>n.id==='joutsen');
+  const talking=dlg&&dlg.name===NAMES.joutsen;
+  const plays=jd<11*T&&weather()!=='ukkonen'&&!talking;
+  if(jn)jn.playing=plays;
+  mokkiRiffT-=dt;
+  if(plays&&mokkiRiffT<=0){
+    const vol=Math.min(1,1.25-jd/(11*T));
+    const len=gtrPhrase(GTR_PHRASES[GTR_SONG[mokkiSong++%GTR_SONG.length]],vol);
+    mokkiRiffT=len+(weather()==='aurinko'?0.4:1.2)+Math.random()*0.8;
+  }
 }
-let mokkiRiffT=2;
+let mokkiRiffT=0.5,mokkiSong=0;
+const GTR_SONG=[0,0,1,0,2,3,1,2];
 
 function mokkiTalk(id){
   const n=NPCS.find(n=>n.id===id);if(n){n.waveT=0;n.bubble=null;}
-  if(id==='joutsen')sfx.riff();
+  if(id==='joutsen'){sfx.riff();mokkiRiffT=3;}
   const wl=WEATHER_LINES[weather()];
   const fest=typeof festOn==='function'&&festOn()?FEST_LINES[id]:null;
   const epi=S.epi&&EPI_LINES[S.epi]?EPI_LINES[S.epi][id]:null;
@@ -194,6 +203,7 @@ function drawMokki(c,n,f,time){
   } else {
     if(n.id==='luhuvaiset'&&typeof festOn==='function'&&festOn())return;   // juhlissa Luhuvaiset sukeltavat koskessa
     drawPerson(c,f.x,f.y,n.look,n.dir,0);
+    if(n.id==='joutsen')drawGuitar(c,n,f,time);
     if(n.id==='luhuvaiset')drawPerson(c,f.x+16,f.y+2,{robe:'#1a2a3a',hat:'helmet',hatC:'#e0b43a'},n.dir,0);   // pariskunnan toinen
   }
   if(n.waveT>0){                                                   // vilkuttava käsi
@@ -201,6 +211,28 @@ function drawMokki(c,n,f,time){
     c.strokeStyle=n.look.robe;c.lineWidth=3;c.beginPath();c.moveTo(f.x+7,y0-14);c.lineTo(f.x+11+sw,y0-26);c.stroke();
     c.fillStyle='#f0c8a0';c.beginPath();c.arc(f.x+11+sw,y0-27,2.4,0,7);c.fill();
   }
+}
+
+// Joutsenen punainen sähkökitara, johto vahvistimeen ja näppäilevä käsi
+function drawGuitar(c,n,f,time){
+  const back=n.dir==='up',fest=typeof festOn==='function'&&festOn();
+  const ax=fest?f.x+18:53.6*T+6,ay=fest?f.y-3:42*T+17;          // vahvistimen liitin
+  const bx=f.x-2,by=f.y-8;                                         // kitaran kaikukoppa
+  c.strokeStyle='#111';c.lineWidth=1.2;c.beginPath();c.moveTo(bx-4,by+2);c.quadraticCurveTo((bx+ax)/2,Math.max(by,ay)+8,ax,ay);c.stroke();
+  if(back)return;                                                  // selkä päin kitara jää vartalon taakse
+  const rock=n.playing?Math.sin(time*6)*0.08:0;
+  c.save();c.translate(bx,by);c.rotate(-0.45+rock);
+  c.fillStyle='#5a3a1a';c.fillRect(2,-1.5,15,3);                   // kaula
+  c.fillStyle='#e0d8c8';for(let i=4;i<16;i+=3)c.fillRect(i,-1.5,0.8,3);   // nauhat
+  c.fillStyle='#2a2a2a';c.fillRect(16,-2.5,5,5);                   // lapa
+  c.fillStyle='#c0262a';c.beginPath();c.ellipse(-2,0,6,4.6,0,0,7);c.fill();c.beginPath();c.ellipse(2,0,3.6,3.4,0,0,7);c.fill();
+  c.fillStyle='#f3efe4';c.fillRect(-3,-2.5,1.6,5);                 // mikrofoni
+  c.fillStyle='#111';c.fillRect(-6,-1,1.4,2);
+  c.restore();
+  // näppäilevä käsi heiluu, kun Joutsen soittaa
+  const sw=n.playing?Math.sin(time*22)*2.2:0;
+  c.fillStyle='#f0c8a0';c.beginPath();c.arc(bx-1,by-1+sw,2.2,0,7);c.fill();
+  c.beginPath();c.arc(bx+11,by-6,2,0,7);c.fill();                  // otelauta-käsi
 }
 
 // Puhekupla vilkuttavan pään yläpuolella
@@ -244,7 +276,7 @@ function drawMokkiProps(c,time){
   x=53.6*T;y=42*T+20;
   c.fillStyle='#1a1a1a';c.fillRect(x,y-14,12,14);c.fillStyle='#555';c.fillRect(x+2,y-12,8,8);c.fillStyle='#e0b43a';c.fillRect(x+2,y-3,8,1.5);
   const jn=NPCS.find(n=>n.id==='joutsen');
-  if(jn&&(jn.waveT>0||Math.sin(time*2)>0.6)){c.fillStyle='#2a2a2a';c.font='bold 10px sans-serif';c.fillText('♪',x+16,y-18+Math.sin(time*6)*3);c.fillText('♫',x+22,y-26+Math.cos(time*5)*3);}
+  if(jn&&jn.playing){c.fillStyle='#2a2a2a';c.font='bold 10px sans-serif';c.fillText('♪',x+16,y-18+Math.sin(time*6)*3);c.fillText('♫',x+22,y-26+Math.cos(time*5)*3);}
   // Savolaisen pystykorva
   const sv=feet('savolainen'),dx=sv.x+16,dy=sv.y;
   c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(dx,dy,8,2.5,0,0,7);c.fill();

@@ -337,7 +337,7 @@ function drawEpi(c,time){
     c.fillStyle='#3a7ac0';c.font='bold 6px sans-serif';c.textAlign='center';c.fillText('VAPAAT KOSKET',m.x+33,m.y-32+wv*.3);
     // Joutsenen vahvistin juhlissa
     const j=feet('joutsen');c.fillStyle='#1a1a1a';c.fillRect(j.x+12,j.y-14,12,14);c.fillStyle='#555';c.fillRect(j.x+14,j.y-12,8,8);
-    c.fillStyle='#2a2a2a';c.font='bold 10px sans-serif';c.fillText('♪',j.x+28,j.y-20+Math.sin(time*6)*3);c.fillText('♫',j.x+34,j.y-28+Math.cos(time*5)*3);
+    const jn=NPCS.find(n=>n.id==='joutsen');if(jn&&jn.playing){c.fillStyle='#2a2a2a';c.font='bold 10px sans-serif';c.fillText('♪',j.x+28,j.y-20+Math.sin(time*6)*3);c.fillText('♫',j.x+34,j.y-28+Math.cos(time*5)*3);}
     // pystykorva haukkuu
     if(DOG.t>0){const s=feet('savolainen');drawBubble(c,'Hau! Hau!',s.x+20,s.y-18);}
   }

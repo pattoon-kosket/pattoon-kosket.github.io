@@ -111,6 +111,16 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
 - Rauno nukahtaa dynamiittilaatikon päälle, ja insinööri vie dynamiitit turvaan. Kannatus nousee 3 prosenttiyksikköä.
 - Karjalan Kaiun näytöksen 2 etusivulla on juttu "Räjähdys vältettiin maistajaisilla".
 
+## 5c. Perhokalastaja Kakkarainen
+
+> **Tila: toteutettu** (`js/kakkarainen.js`).
+
+- Kakkarainen myy itse sitomiaan huippuperhoja kojusta Koskikylässä. Koju on myös pikamatkan kohde.
+- Kojulle jonottaa ostajia ulkomailta asti: Norjasta, Japanista, Montanasta, Saksasta, Skotlannista, Islannista, Ranskasta ja Uudesta-Seelannista. Jono pitenee, kun pato on purettu ja kun epilogissa on kulunut 3 vuotta.
+- Jonon kärki saa perhonsa, kiittää omalla kielellään ja menee jonon perälle ostamaan toisen.
+- Jonottajien kanssa voi jutella. He puhuvat omaa kieltään, ja repliikin perässä on suomennos.
+- Koskien puolustajan ei tarvitse jonottaa: Kakkarainen antaa sankarille Koskikeiju-perhon (🪰, kannatus +1 %).
+
 ## 6. Epilogi: "Vuodet kuluvat"
 
 > **Tila: toteutettu** (`js/epilogi.js`). Koskijuhlat alkavat heti padon purun jälkeen. Aikahypyt käynnistyvät oman luostarin johtajalta. Vuonna 1 koskien yli tulee silta, ja vuosina 3 ja 5 pohjoisrannalle nousee koskikylä. Padon purkupäivän lehden otsikko on nyt "Pato on purettu – taimen nousee taas Jukoveteen", ja otsikko "Kosket vapaina – kukaan ei muista vastustaneensa" siirtyi viiden vuoden lehteen. Maakunnan kassan luvut ovat pelin omia, kuvitteellisia lukuja.

@@ -90,6 +90,8 @@ Koskijuhlissa on aina aurinko.
 
 ## 5. Valumon viski on aina single malt
 
+> **Tila: toteutettu** (`js/shop.js`). Pattoon Kohina korvaa entisen Valumon viskin. Koskenkuohu 12 v haetaan kellarista pullo kerrallaan. Patokellari on myynnissä padon purun jälkeen, 12 numeroitua pulloa. Raju-Raunon nukuttaminen odottaa, kunnes Raju-Rauno lisätään peliin.
+
 Kaikkien pullojen etuliite on Valumo.
 
 - **Valumon Single Malt – Pattoon Kohina**: perusviski (nykyinen kaupan "Valumon viski", `js/shop.js`).

@@ -95,7 +95,7 @@ PAPERS.act2=()=>({
     text:'Pihi-Karjalan Voima myy Pattoon voimalan valtiolle, ja pato puretaan. Insinööri odottaa enää työkaluja.'},
   brief:{title:`Kannatus nyt ${S.support} %`,
     text:'Apilapuolueen piiripomo Kanto-Kustaa kertoo, ettei ole koskaan lukenut yhtään kirjettä. – Näin on aina tehty.'},
-  ads:['VALUMON VISKI – ei mikään sekoitus.','TUIKKULAN TUOHUKSET – riittävät pienenkin präntin lukemiseen.'],
+  ads:['VALUMON SINGLE MALT – ei mikään sekoitus.','TUIKKULAN TUOHUKSET – riittävät pienenkin präntin lukemiseen.'],
   pic:'kirje',
 });
 // Kuva: kirje pöydällä kolmiapilaleimalla, ja lammaslauma lähtee väärään suuntaan

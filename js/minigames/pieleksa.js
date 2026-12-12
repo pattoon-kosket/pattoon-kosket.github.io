@@ -88,7 +88,7 @@ PAPERS.pieleksa=()=>({
     text:'Pieleksan kääntyminen nosti kansan kannatusta. Apilapuolueen piiripomo Kanto-Kustaa jakoi torilla kolmiapilapinssejä, mutta kukaan ei ottanut niitä.'},
   brief:{title:'Kahvinkeitin korjattu',
     text:'Kunnantalon kahvinkeitin saatiin vihdoin korjattua. Korjaus maksoi enemmän kuin uusi keitin.'},
-  ads:['VALUMON VISKI – nyt myös valtuustokokouksiin.','TUIKKULAN YRTTITEE – rauhoittaa kiivaankin kokouksen.'],
+  ads:['VALUMON SINGLE MALT – KOSKENKUOHU 12 V. Juhlapullo tärkeisiin maistajaisiin.','TUIKKULAN YRTTITEE – rauhoittaa kiivaankin kokouksen.'],
   pic:'pieleksa',
 });
 PAPER_PICS.pieleksa=(c,R)=>{

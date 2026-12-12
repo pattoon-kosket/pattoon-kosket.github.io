@@ -66,7 +66,8 @@ Object.assign(NAMES,{puheenjohtaja:'Valtuuston puheenjohtaja',raili:'Torimyyjä 
 CUSTOMERS.raili={wants:['viini','tee','tuohus'],greet:'Tervetuloa Pieleksan torille! Uusi kivetys meni pieleen jo kahdesti.'};
 
 const P_NPCS=[
-  {id:'puheenjohtaja',important:()=>!S.f.pieleksaMet||(hasCard('siirto')&&!S.turned.pieleksa),talk:()=>{
+  {id:'puheenjohtaja',important:()=>!S.f.pieleksaMet||(hasCard('siirto')&&!S.turned.pieleksa)||(S.turned.pieleksa&&!S.f.myllykirje),talk:()=>{
+    if(S.turned.pieleksa&&!S.f.myllykirje)return giveLetter();
     if(S.turned.pieleksa)return say(NAMES.puheenjohtaja,['Pieleksa kannattaa myyntiä. Tietysti. Minähän sanoin sen alusta asti.']);
     if(S.f.pieleksaMet&&!(hasCard('siirto')&&hasCard('v16')))return say(NAMES.puheenjohtaja,['Ilman todisteita en kutsu valtuustoa koolle. Karjalan Kaiun toimittaja pyörii torilla, kysy vaikka häneltä.']);
     if(S.f.pieleksaMet)return choose(NAMES.puheenjohtaja,'Valtuusto on koolla ja kahvit on keitetty. Aloitetaanko kokous?',[
@@ -106,7 +107,7 @@ P_NPCS.forEach(n=>{n.look=LOOKS[n.id];n.dir='down';});
 AREAS.pieleksa={id:'pieleksa',name:'Pieleksa',w:36,h:26,build:buildPieleksa,
   buildings:P_BUILDINGS,spots:P_SPOTS,npcs:P_NPCS,draw:drawPieleksa,
   objective:()=>{
-    if(S.turned.pieleksa)return null;
+    if(S.turned.pieleksa)return S.f.myllykirje?null:{t:'Valtuuston puheenjohtajalla on sinulle vielä asiaa',g:'puheenjohtaja'};
     if(!S.f.pieleksaMet)return{t:'Puhu Pieleksan valtuuston puheenjohtajalle',g:'puheenjohtaja'};
     if(!hasCard('siirto'))return{t:'Mistä osingot tulevat? Kysy Karjalan Kaiun toimittajalta torilla',g:'toimittaja'};
     return{t:'Vie faktat valtuuston kokoukseen',g:'puheenjohtaja'};

@@ -33,7 +33,7 @@ function interact(o){
 }
 
 // Onko jokin koko ruudun näkymä auki (lehti, kartta tai minipeli)? Silloin hahmo ei liiku.
-function uiBlocked(){return paperOpen||mapOpen||ftOpen||MG.open||ML.open;}
+function uiBlocked(){return paperOpen||mapOpen||ftOpen||letterOpen||MG.open||ML.open;}
 
 /* ---------------- Syöte ---------------- */
 const keys={}, touchDir={};
@@ -42,6 +42,7 @@ addEventListener('keydown',e=>{
   if(k==='m'&&!e.repeat)return setSound(!SND.on);   // M mykistää äänet
   if(mapOpen){if(k==='escape')closeMap();return;}
   if(ftOpen){if(k==='escape')closeFastTravel();return;}
+  if(letterOpen){if(['escape',' ','enter','e'].includes(k)){e.preventDefault();closeLetter();}return;}
   if(MG.open){if(/^[1-9]$/.test(k))mgPick(+k-1);else if(k===' '||k==='enter'){e.preventDefault();mgContinue();}return;}
   if(ML.open){if(k.startsWith('arrow')||k===' ')e.preventDefault();return;}
   // valintadialogissa nuolet ja numerot valitsevat vaihtoehdon

@@ -29,6 +29,8 @@ Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.
 
 ## 2. Ylipaimen ja myllykirje
 
+> **Tila: toteutettu** (`js/ylipaimen.js`). Ylipaimen seisoo Pieleksan torilla. Myllykirjeen antaa Pieleksan valtuuston puheenjohtaja, kun kunta on kääntynyt. Kirjeen voi lukea uudelleen ✉️-kuvakkeesta.
+
 - **Ylipaimen** on Apilapuolueen kansanedustaja, kotoisin Ilottomantsista. Hän esittelee itsensä aina:
   "kansanedustaja Ylipaimen, Ilottomantsista".
 - Vitsi: Ilottomantsin valtuusto "ei ota kantaa", mutta sen oma kansanedustaja lähettää myllykirjeitä muiden

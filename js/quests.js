@@ -35,6 +35,7 @@ function inventory(){
   if(f.adressi&&!f.lupa)i.push('📜');
   if(f.lupa&&!f.damDown)i.push('📋');
   if(f.tyokalut&&!f.damDown)i.push('🔨');
+  if(f.myllykirje)i.push('✉️');
   if(S.cards.length)i.push(`🃏${S.cards.length}`);
   return i.join('');
 }

@@ -48,7 +48,7 @@ MINIGAMES.pieleksa={
     say(NAMES.puheenjohtaja,[
       result==='win'?'Valtuusto on äänestänyt. Pieleksa kannattaa voimalan myyntiä!':'No niin, äänestetään. Pieleksa kannattaa voimalan myyntiä! Kai.',
       'Ja jos joku kysyy, minä olen kannattanut sitä alusta asti.',
-    ],()=>{toast(msg);setTimeout(()=>showPaper('pieleksa'),900);});
+    ],()=>{toast(msg);setTimeout(()=>showPaper('pieleksa',giveLetter),900);});
   },
 };
 

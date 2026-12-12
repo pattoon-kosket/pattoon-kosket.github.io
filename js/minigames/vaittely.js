@@ -15,6 +15,7 @@ MINIGAMES.vaittely={
        taimen:'– Taimen ei omista osakkeita, Osinkonen naurahtaa.',
        teho:'– Pieni voimala, iso merkitys! Osinkonen huudahtaa. Hallitus nyökkää varmuuden vuoksi.',
        tiedote:'– Kalatie ei liity osinkoihin, Osinkonen sanoo. Ja tällä kertaa hän on oikeassa.',
+       myllykirje:'– Puoluepolitiikka ei kuulu hallitukseen, Osinkonen sanoo. – Osingoista puhutaan nyt. Säästä kirje myöhemmäksi.',
      }},
     {speaker:NAMES.osinkonen,
      text:'Huoltovarmuus! Suomen kilpailukyky! Jokainen kilowatti on kansakunnan selkäranka!',
@@ -23,6 +24,7 @@ MINIGAMES.vaittely={
      wrong:{
        siirto:'– Osingoista puhuttiin jo. Nyt puhutaan huoltovarmuudesta! Osinkonen pyyhkii otsaansa.',
        v16:'– Osingoista puhuttiin jo. Nyt puhutaan huoltovarmuudesta!',
+       myllykirje:'– Kirjeet eivät tuota sähköä, Osinkonen sanoo. Hallitus on samaa mieltä.',
      }},
     {speaker:NAMES.osinkonen,
      text:'Ja kaloista on huolehdittu! Meillähän on Mutalampi-kalatie. Tiedotteemme mukaan se toimii erinomaisesti.',
@@ -30,6 +32,7 @@ MINIGAMES.vaittely={
      win:'– Kalat eivät lue tiedotteita. Hallitus katsoo kuvia lammesta: lämmin, ruskea ja hapeton. Joku hallituksen jäsenistä yskäisee.',
      wrong:{
        taimen:'– Juuri siksi teimme kalatien! Osinkonen hymyilee. – Uhanalaiselle kalalle luksuslampi.',
+       myllykirje:'– Kalat eivät lue kirjeitäkään, Osinkonen sanoo. Tällä kertaa hän on oikeassa.',
      }},
     {speaker:'Hallituksen puheenjohtaja',
      text:'Toimitusjohtaja sanoo, että yhtiötä painostetaan ja ettei kukaan oikeasti halua padon purkua. Onko teillä näyttöä toisin?',
@@ -37,7 +40,8 @@ MINIGAMES.vaittely={
        {label:'Taimen haluaa',ok:false,reply:'– Taimenta ei ole kutsuttu tähän kokoukseen, puheenjohtaja sanoo kuivasti.'},
        {label:`Kansan kannatus on ${S.support} %, ja Pieleksa kääntyi`,ok:true,reply:'– Pieleksakin? Hallituksen puheenjohtaja kääntyy Osinkosen puoleen. – Sinähän sanoit, että omistajakunnat ovat meidän puolellamme.'},
        {label:'Luostarit rukoilevat asian puolesta',ok:false,reply:'– Rukoukset eivät näy tilinpäätöksessä, puheenjohtaja huomauttaa.'},
-     ]},
+     ].concat(hasCard('myllykirje')?[{label:'✉️ Näytä myllykirje: ”Kuka tässä painosti ketä?”',ok:true,strong:true,
+       reply:'Hallituksen puheenjohtaja lukee kirjeen ääneen: ”Te päätätte omasta päästänne, kunhan päätätte niin kuin tässä lukee. – Ylipaimen, kansanedustaja.” Hän laskee kirjeen pöydälle. – Kuka tässä painosti ketä? Osinkonen tutkii kattoa.'}]:[])},
     {speaker:NAMES.osinkonen,
      text:'Mutta voimalan arvo on yli 80 miljoonaa! Valtion 40 miljoonaa on pilkkahinta!',
      options:[
@@ -50,12 +54,12 @@ MINIGAMES.vaittely={
   onEnd(result){
     if(result==='fail')return say(NAMES.osinkonen,['Kahvit loppuivat, ja kokous on päättynyt. Huoltovarmuus voitti tänään!','Tervetuloa uudestaan, kun faktanne ovat paremmassa järjestyksessä.']);
     S.f.lupa=true;S.f.vaittely=true;
-    const gain=addSupport(result==='win'?5:2);
+    const gain=addSupport((result==='win'?5:2)+(S.f.kirjeHallitus?3:0));
     say('Hallituksen puheenjohtaja',[
       'Hallitus on äänestänyt. Pihi-Karjalan Voima myy Pattoon voimalan valtiolle, ja pato puretaan.',
       [NAMES.osinkonen,'Huoltovar… niin. Yhtiö on aina tukenut kalojen hyvinvointia. Laitan siitä tiedotteen.'],
       'Insinööri saa purkuluvan. Tarvitsette vielä työkalut.',
-    ],()=>toast(`📋 Hallitus hyväksyi kaupan! Purkulupa myönnetty · ${gain}`));
+    ],()=>{toast(`📋 Hallitus hyväksyi kaupan! Purkulupa myönnetty · ${gain}`);setTimeout(()=>showPaper('act2'),1200);});
   },
 };
 

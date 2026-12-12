@@ -59,6 +59,7 @@ function mgPick(i){
   MG.picked=o;
   [...$('mgOpts').children].forEach(b=>b.disabled=true);
   if(!o.ok){MG.cups--;MG.tried.push(i);sfx.cup();}else sfx.ok();
+  if(o.ok&&o.strong)S.f.kirjeHallitus=true;   // myllykirje luettiin hallitukselle
   const fb=$('mgFeedback');fb.textContent=o.reply;fb.className=o.ok?'ok':'bad';fb.style.display='block';
   $('mgStatus').textContent=`Kierros ${MG.round+1}/${MG.game.rounds.length} Kahvia: ${'☕'.repeat(MG.cups)}${'·'.repeat(MAX_CUPS-MG.cups)}`;
   const next=$('mgNext');next.style.display='inline-block';

@@ -137,3 +137,13 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 .town.locked{cursor:default}
 .town.locked span{opacity:.6}
 #ftClose{color:#2a2418;border-color:#8a7a50;margin-left:0}
+
+/* Myllykirje: pergamentti ja kolmiapilaleima */
+#letter{display:none;background:rgba(5,12,18,.9);padding:14px 0}
+.parchment{background:radial-gradient(ellipse at 30% 20%,#f6ecd0,#e6d3a6 70%,#d4bd88);color:#3a2a14;width:calc(100% - 32px);max-width:460px;margin:auto;padding:22px 26px 18px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;line-height:1.5;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 40px rgba(120,80,20,.25);transform:rotate(.6deg)}
+.lHead{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;border-bottom:1px solid #8a6a3a;padding-bottom:6px;margin-bottom:12px}
+.parchment p{margin:0 0 12px}
+.lSign{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px}
+.lSign span{font-family:"Brush Script MT","Segoe Script",cursive;font-size:22px}
+#lStamp{width:84px;height:84px}
+#inv{pointer-events:auto}

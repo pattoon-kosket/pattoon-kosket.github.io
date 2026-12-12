@@ -45,7 +45,7 @@ const placeVisited=p=>!!(S.visited&&S.visited[placeKey(p)]);
 /* ---------------- Reitinhaku (A*) ---------------- */
 function npcTiles(){
   const s=new Set();
-  activeNpcs().forEach(n=>{const [x,y]=SPOTS[n.id];s.add(y*W+x);});
+  activeNpcs().forEach(n=>{const [x,y]=SPOTS[n.id];s.add(Math.floor(y)*W+Math.floor(x));});
   return s;
 }
 // Palauttaa laattalistan [[x,y],...] lähtölaatasta maaliin (ilman lähtölaattaa).

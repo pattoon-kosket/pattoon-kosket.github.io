@@ -106,6 +106,7 @@ function update(dt){
   for(let i=fishes.length-1;i>=0;i--){const f=fishes[i];f.t+=dt;if(f.t>f.dur){fishes.splice(i,1);if(!S.f.damDown)burst(f.x+f.dx,f.y,'#cfe8ff',3);}}
   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt;if(p.life<=0)particles.splice(i,1);}
   if(!damAnim&&!endShown)travelUpdate(dt);
+  if(AREA.update)AREA.update(dt);
   saveTimer+=dt;if(saveTimer>5){saveTimer=0;save();}
 }
 function free(x,y){

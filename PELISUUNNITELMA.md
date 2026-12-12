@@ -49,6 +49,8 @@ Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.
 
 ## 3. Mökkiläiset
 
+> **Tila: toteutettu** (`js/mokkilaiset.js`). Putilla ja Saapolla on omat saaret, ja Joutsenella on lampi kaakossa. Saappo ja Jussi Ulappa liikkuvat välillä veneellä järvellä. Jussin ensimmäinen taimen jää koskijuhliin (epilogi).
+
 Sivurooleja, kaikki padon purun puolella. Mökit ovat Jukoveden rannoilla.
 
 - Mökkiläinen vilkuttaa ohi kulkevalle tai soutavalle munkille tai nunnalle, ja puhekupla tervehtii.

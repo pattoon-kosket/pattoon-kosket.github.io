@@ -86,6 +86,8 @@ const sfx={
   pike(){noiseBurst(0.45,{vol:0.35,type:'bandpass',f:900,f2:150,q:2});tone(90,0.3,{vol:0.25,to:45});},
   beep(){tone(660,0.12,{type:'triangle',vol:0.07});},
   crash(){noiseBurst(2.8,{vol:0.6,f:1600,f2:80});tone(55,2.5,{vol:0.4,to:30});noiseBurst(1.2,{vol:0.3,type:'highpass',f:2000,when:0.15});},
+  // Joutsenen sähkökitara: särötetty kvinttisointu ja lyhyt riffi
+  riff(){[[82.4,0,.16],[82.4,.18,.16],[98,.36,.16],[110,.54,.3],[82.4,.9,.5]].forEach(([f,w,d])=>{tone(f,d,{type:'sawtooth',vol:0.05,when:w});tone(f*1.5,d,{type:'sawtooth',vol:0.035,when:w});tone(f*2,d,{type:'square',vol:0.02,when:w});});},
   coo(){[[0,0.45],[0.55,0.25],[0.85,0.5]].forEach(([w,d])=>tone(430,d,{vol:0.06,when:w,to:360,attack:0.08}));},   // kyyhky: huu-hu-huu
 };
 

@@ -62,8 +62,11 @@ function buildJukonen(){
   // Pattoon kosket (virta) itään
   for(let x=50;x<W;x++){const cy=Math.floor(20+(x-50)*0.3);for(let y=cy-1;y<=cy+1;y++)set(x,y,WA);}
   // Saaret
-  const islands=[[30,12,3.6,2.6],[18,18,2.2,1.6],[40,9,1.6,1.2]];
+  // erakon saari, Ainon pikkusaari, Putin saari ja Saapon pikkusaari
+  const islands=[[30,12,3.6,2.6],[18,18,2.2,1.6],[41,9,3.2,2.1],[9,21,1.9,1.4]];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(islands.some(e=>inE(x,y,e)))m[y][x]=G;
+  // Joutsenen lampi kaakossa
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(inE(x,y,[57,42,2.6,1.7]))m[y][x]=WA;
   // Hiekkarannat
   const sand=[];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){

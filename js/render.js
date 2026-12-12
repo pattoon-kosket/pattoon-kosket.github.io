@@ -259,7 +259,7 @@ function render(time){
   // vene laiturissa
   if(AREA.id==='jukonen'&&!P.onWater){const bx=40.5*T,by=24*T;ctx.fillStyle='#7a4a24';ctx.beginPath();ctx.ellipse(bx,by,7,15,0,0,7);ctx.fill();ctx.fillStyle='#a8743c';ctx.beginPath();ctx.ellipse(bx,by,5,12,0,0,7);ctx.fill();}
   // hahmot y-järjestyksessä
-  const actors=activeNpcs().map(n=>({y:feet(n.id).y,draw:()=>{const f=feet(n.id);drawPerson(ctx,f.x,f.y,n.look,n.dir,0);}}));
+  const actors=activeNpcs().map(n=>({y:feet(n.id).y,draw:()=>{const f=feet(n.id);n.draw?n.draw(ctx,n,f,time):drawPerson(ctx,f.x,f.y,n.look,n.dir,0);}}));
   actors.push({y:P.y,draw:()=>{
     if(P.onWater){ctx.fillStyle='#7a4a24';ctx.beginPath();ctx.ellipse(P.x,P.y-4,16,8,0,0,7);ctx.fill();ctx.fillStyle='#a8743c';ctx.beginPath();ctx.ellipse(P.x,P.y-5,13,6,0,0,7);ctx.fill();
       ctx.save();ctx.beginPath();ctx.rect(P.x-20,P.y-40,40,34);ctx.clip();drawPerson(ctx,P.x,P.y-4,HERO().look,P.dir,0);ctx.restore();
@@ -279,6 +279,7 @@ function render(time){
   activeNpcs().forEach(n=>{const f=feet(n.id);
     if(n.important()){const by=f.y-44+Math.sin(time*4)*2;ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(f.x,by,7,0,7);ctx.fill();ctx.fillStyle='#3a2a00';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('!',f.x,by+4);}
   });
+  if(AREA.drawTop)AREA.drawTop(ctx,time);
   const o=(!dlg&&!damAnim&&!endShown&&!uiBlocked())?nearest():null;
   if(o){const txt=o.kind==='npc'?`${o.label}: ${NAMES[o.ref.id]}`:o.label;drawLabel(ctx,txt,o.x,o.y-(o.kind==='npc'?54:o.kind==='station'?48:28));}
   // nuoli tavoitteeseen

@@ -6,9 +6,9 @@
 
 const INTRO=[
   {title:'Jukovesi',scene:'jarvi',
-    text:()=>'Jukoveden rannalla on kaksi luostaria: Valumon munkit ja Tuikkulan nunnat. Ennen järveen laskevat kosket kuohuivat, ja järvitaimen nousi niitä pitkin kutemaan.'},
+    text:()=>'Valumon munkkien luostari on Jukoveden rannalla. Tuikkulan nunnien luostari on Jukovedestä laskevan kosken rannalla. Ennen koski kuohui, ja järvitaimen nousi sitä pitkin Jukoveteen kutemaan.'},
   {title:'Pattoon pato',scene:'pato',
-    text:()=>'Sitten koskeen rakennettiin Pattoon pato. Taimen ei enää pääse nousemaan virrasta Jukoveteen, ja kosket ovat hiljaa.'},
+    text:()=>'Sitten koskeen rakennettiin Pattoon pato. Taimen ei enää pääse nousemaan Jukoveteen, ja Tuikkulan rannalla koski on kuivunut.'},
   {title:'Pihi-Karjalan Voima Oy',scene:'yhtio',
     text:()=>'Padon voimala kuuluu Pihi-Karjalan Voima Oy:lle. Maakunnan kunnat saavat yhtiöltä osinkoja. Toimitusjohtaja Voitto Osinkonen vakuuttaa, että ilman voimalaa valot sammuvat, vaikka se tuottaa reilusti alle 0,1 % Suomen sähköstä.'},
   {title:'Sinun tehtäväsi',scene:'tehtava',
@@ -82,38 +82,44 @@ function iFoam(c,x,y,w,t){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<w/4;
 function iPerson(c,x,y,look,s=2.2,dir='down'){c.save();c.translate(x,y);c.scale(s,s);drawPerson(c,0,0,look,dir,0);c.restore();}
 function iLabel(c,txt,x,y,col='#2a2418'){c.font='bold 8px system-ui,sans-serif';c.textAlign='center';c.fillStyle=col;c.fillText(txt,x,y);}
 
+// Jukovesi vasemmalla, Valumo järven rannalla. Koski laskee järvestä oikealle, ja Tuikkula on kosken rannalla.
 function sceneLake(c,t,W,H){
   iSky(c,W,H,'#9fd0f0','#e8f4ff');
-  c.fillStyle='#ffe9a0';c.beginPath();c.arc(270,28,12,0,7);c.fill();
+  c.fillStyle='#ffe9a0';c.beginPath();c.arc(290,24,11,0,7);c.fill();
   iHills(c,W,70,'#6f9a5a');
-  c.fillStyle='#3f78a8';c.fillRect(0,78,W,H-78);
-  c.fillStyle='rgba(255,255,255,.3)';for(let i=0;i<9;i++)c.fillRect((i*41+t*8)%W,92+i%3*16,14,1.5);
-  c.fillStyle='#7aa05a';c.fillRect(0,68,W,12);
-  iChurch(c,60,76,'#3a6ab0');iLabel(c,'Valumo',60,90,'#f3efe4');
-  iChurch(c,190,76,'#3a9a6a');iLabel(c,'Tuikkula',190,90,'#f3efe4');
-  [20,100,120,150,230,250].forEach((x,i)=>iTree(c,x,74+(i%2)));
-  // kosket oikealla ja hyppivä taimen
-  c.fillStyle='#5a90c0';c.beginPath();c.moveTo(280,68);c.lineTo(320,58);c.lineTo(320,82);c.lineTo(276,82);c.fill();
-  iFoam(c,282,70,36,t);iFoam(c,280,78,40,t+0.5);
-  const k=(t*0.6)%1;if(k<0.5){const u=k/0.5;iTrout(c,250+u*30,84-Math.sin(u*Math.PI)*22,-0.6+u*1.2);}
+  c.fillStyle='#7aa05a';c.fillRect(0,66,W,H-66);
+  c.fillStyle='#3f78a8';c.beginPath();c.moveTo(0,80);c.lineTo(176,80);c.quadraticCurveTo(190,110,170,H);c.lineTo(0,H);c.fill();
+  c.fillStyle='rgba(255,255,255,.3)';for(let i=0;i<7;i++)c.fillRect((i*29+t*6)%150,92+i%3*16,12,1.5);
+  // koski lähtee järvestä ja laskee alas oikealle
+  c.fillStyle='#5a90c0';c.beginPath();c.moveTo(176,84);c.lineTo(W,104);c.lineTo(W,130);c.lineTo(178,114);c.fill();
+  c.fillStyle='rgba(255,255,255,.85)';
+  for(let r=0;r<4;r++)for(let x=184;x<W;x+=4){const y=88+(x-176)*0.14+r*6.5+Math.sin(x*0.4+t*7+r)*1.6,k=(t*2+x*0.13+r*0.3)%1;c.beginPath();c.arc(x,y,1+k*0.9,0,7);c.fill();}
+  iChurch(c,64,78,'#3a6ab0');iLabel(c,'Valumo',64,92,'#f3efe4');
+  iChurch(c,248,86,'#3a9a6a');iLabel(c,'Tuikkula',290,90,'#2a2418');
+  [16,110,134,156,210,306].forEach((x,i)=>iTree(c,x,74+(i%2)));
+  // taimen nousee koskea ylös kohti järveä
+  const k=(t*0.6)%1;if(k<0.5){const u=k/0.5;iTrout(c,236-u*30,112-Math.sin(u*Math.PI)*20,Math.PI+0.6-u*1.2);}
 }
 
+// Pato on järven luusuassa. Tuikkulan kohdalla koski on kuivunut, ja taimen kimpoaa padosta takaisin.
 function sceneDam(c,t,W,H){
   iSky(c,W,H,'#a8b8c8','#dde6ee');
   iHills(c,W,60,'#6a8a5a');
   c.fillStyle='#7aa05a';c.fillRect(0,58,W,10);
-  // tyyni allas vasemmalla, pato keskellä, kuiva uoma oikealla
   c.fillStyle='#3f6f98';c.fillRect(0,68,190,H-68);
+  c.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<6;i++)c.fillRect((i*37+t*3)%180,86+i%3*18,12,1.2);
+  // kuivunut uoma: kiviä ja pieni noro
   c.fillStyle='#8a7a5a';c.fillRect(214,68,W-214,H-68);
-  c.fillStyle='#6a8ab0';c.fillRect(214,108,W-214,14);
+  c.fillStyle='#a09070';[[228,84],[262,96],[300,80],[240,132],[290,140],[312,116]].forEach(([x,y])=>{c.beginPath();c.ellipse(x,y,6,3.5,0,0,7);c.fill();});
+  c.fillStyle='#6a8ab0';c.fillRect(214,110,W-214,10);
   c.fillStyle='#9a9a9a';c.fillRect(186,52,30,H-52);c.fillStyle='#7a7a7a';for(let y=58;y<H;y+=10)c.fillRect(186,y,30,1);
   c.fillStyle='#6a6a6a';c.fillRect(182,48,38,6);
   iLabel(c,'PATTOON PATO',201,44,'#2a2418');
-  // taimen yrittää hypätä padon yli ja kimpoaa takaisin
+  iChurch(c,282,66,'#3a9a6a');iLabel(c,'Tuikkula',282,78,'#f3efe4');
+  // taimen tulee alavirrasta, yrittää padon yli ja kimpoaa takaisin
   const k=(t*0.7)%1,u=Math.min(1,k/0.6);
-  if(k<0.6)iTrout(c,140+u*42,100-Math.sin(u*Math.PI*0.9)*34,-0.8+u*1.0);
-  else{const v=(k-0.6)/0.4;iTrout(c,182-v*24,72+v*30,2.4);c.fillStyle='#fff';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText('?',170,62);}
-  c.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<6;i++)c.fillRect((i*37+t*3)%180,86+i%3*18,12,1.2);
+  if(k<0.6)iTrout(c,262-u*42,114-Math.sin(u*Math.PI*0.9)*34,Math.PI+0.8-u*1.0);
+  else{const v=(k-0.6)/0.4;iTrout(c,220+v*24,84+v*30,0.7);c.fillStyle='#fff';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText('?',232,62);}
 }
 
 function sceneCompany(c,t,W,H){

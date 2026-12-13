@@ -302,8 +302,6 @@ function epiUpdate(dt){
   if(AREA.id!=='jukonen'||!S.f.juhlat)return;
   for(let i=FLY.length-1;i>=0;i--){const l=FLY[i];l.t+=dt;l.x+=70*dt;l.y-=(40-l.t*4)*dt;if(l.t>14)FLY.splice(i,1);}
   if(festOn()){
-    // Joutsen soittaa juhlissa tiheään
-    mokkiRiffT=Math.min(mokkiRiffT,5);
     DOG.nextT-=dt;DOG.t=Math.max(0,DOG.t-dt);
     if(DOG.nextT<=0){DOG.nextT=5+Math.random()*5;const f=feet('savolainen');
       fishes.push({x:f.x+40+Math.random()*30,y:f.y-50,t:0,dur:0.9,h:24,dx:-18});

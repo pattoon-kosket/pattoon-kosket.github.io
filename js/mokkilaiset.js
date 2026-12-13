@@ -63,11 +63,11 @@ const MOKKI={
     'Sateella kalat syö. Tai söisi, jos niitä olisi.',
     'Kuulin purkuluvasta. Paikkaan jo verkot valmiiksi.',
     'Eilen verkossa oli siikaa ja ahventa. Taimen ui verkon ohi ja näytti kieltä. Ei haittaa.']},
-  joutsen:{g:['Terve, veli! Kuuntele tätä riffiä!','Terve, sisar! Tämä biisi on koskille!'],lines:[
-    'Joutsen. Soitan sähkökitaraa lammen rannalla. Kosket on hiljaa, joten minä en ole.',
+  joutsen:{g:['Terve, veli! Kuuntele tätä bluesia!','Terve, sisar! Tämä biisi on koskille!'],lines:[
+    'Joutsen. Soitan bluesia lammen rannalla. Kosket on hiljaa, joten minä en ole.',
     'Tein biisin nimeltä Osinkoblues. Siinä on vain yksi sointu, eikä sitä ole korotettu kymmeneen vuoteen.',
     'Purkulupa! Viritän kitaran valmiiksi koskijuhliin.',
-    'Kuuletko? Koski soittaa nyt bassoa ja minä soolon.']},
+    'Kuuletko? Koski soittaa nyt bassoa ja minä soolon. Tein uuden biisin, Koskiblues. Siinä on kolme sointua, koska koskikin vaihtaa suuntaa.']},
   savolainen:{g:['Päevee, veli! Koera haukkuu, mutta ei pure.','Terve, sisar! Koera tykkää teistä.'],lines:[
     'Savolainen. Metsästän lintuja pystykorvan kanssa ja kalastan, kun koera nukkuu.',
     'Koera haukkui eilen Osinkosta kuin metsoa. Se tietää jotain.',
@@ -166,20 +166,14 @@ function mokkiUpdate(dt){
   const talking=dlg&&dlg.name===NAMES.joutsen;
   const plays=jd<14*T&&weather()!=='ukkonen'&&!talking;
   if(jn)jn.playing=plays;
-  if(plays&&!S.f.kitara){S.f.kitara=true;toast('🎸 Joutsen soittaa sähkökitaraa lammen rannalla');}
-  mokkiRiffT-=dt;
-  if(plays&&mokkiRiffT<=0){
-    const vol=Math.min(1,1.3-jd/(14*T));
-    const len=gtrPhrase(GTR_PHRASES[GTR_SONG[mokkiSong++%GTR_SONG.length]],vol);
-    mokkiRiffT=len+(weather()==='aurinko'?0.4:1.2)+Math.random()*0.8;
-  }
+  const song=S.f.damDown?'koski':'osinko';
+  if(plays&&!S.f['blues_'+song]){S.f['blues_'+song]=true;toast(`🎸 Joutsen soittaa ${BLUES_SONGS[song].name} lammen rannalla`);}
+  if(plays)bluesTick(song,Math.min(1,1.3-jd/(14*T)));else bluesStop();
 }
-let mokkiRiffT=0.5,mokkiSong=0;
-const GTR_SONG=[0,0,1,0,2,3,1,2];
 
 function mokkiTalk(id){
   const n=NPCS.find(n=>n.id===id);if(n){n.waveT=0;n.bubble=null;}
-  if(id==='joutsen'){sfx.riff();mokkiRiffT=3;}
+  if(id==='joutsen')sfx.riff();
   const wl=WEATHER_LINES[weather()];
   const fest=typeof festOn==='function'&&festOn()?FEST_LINES[id]:null;
   const epi=S.epi&&EPI_LINES[S.epi]?EPI_LINES[S.epi][id]:null;

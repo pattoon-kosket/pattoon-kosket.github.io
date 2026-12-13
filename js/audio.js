@@ -106,33 +106,62 @@ function gtrString(freq){
   }
   return SND.strings[key];
 }
-// Yksi kitaran näppäys. mute = kämmenellä vaimennettu lyhyt "tsunk".
-function gtrNote(freq,when,dur,vol,mute){
-  const c=SND.ctx,s=c.createBufferSource(),g=c.createGain(),t=sndNow()+when;
+// Yksi kitaran näppäys. mute = kämmenellä vaimennettu lyhyt "tsunk", bend = venytys puolisävelinä.
+function gtrNote(freq,when,dur,vol,mute,bend){
+  const c=SND.ctx,s=c.createBufferSource(),g=c.createGain(),t=sndNow()+Math.max(0,when);
   s.buffer=gtrString(freq);
+  if(bend){s.playbackRate.setValueAtTime(1,t+0.04);s.playbackRate.linearRampToValueAtTime(Math.pow(2,bend/12),t+0.16);}
   g.gain.setValueAtTime(vol,t);g.gain.setTargetAtTime(0.0001,t+(mute?0.03:dur*0.8),mute?0.03:0.08);
   s.connect(g);g.connect(gtrBus());s.start(t);s.stop(t+dur+0.5);
 }
 const E3=164.81,gtrSemi=n=>E3*Math.pow(2,n/12);
-// Fraasit: [puolisävel E3:sta, alkuaika iskuina, kesto iskuina, laji] (p = kvinttisointu, m = vaimennettu, n = yksittäinen sävel)
-const GTR_BEAT=0.19;
-const GTR_PHRASES=[
-  [[0,0,1,'p'],[0,1,1,'p'],[3,2,1,'p'],[5,3,2,'p'],[0,5,0.5,'m'],[0,5.5,0.5,'m'],[0,6,2,'p']],
-  [[0,0,.5,'m'],[0,.5,.5,'m'],[0,1,.5,'m'],[0,1.5,.5,'m'],[7,2,1,'p'],[5,3,1,'p'],[0,4,.5,'m'],[0,4.5,.5,'m'],[3,5,1,'p'],[0,6,2,'p']],
-  [[12,0,1,'n'],[15,1,1,'n'],[17,2,1,'n'],[19,3,.5,'n'],[17,3.5,.5,'n'],[15,4,1,'n'],[12,5,1,'n'],[10,6,1,'n'],[12,7,2,'n']],
-  [[5,0,1,'p'],[5,1,.5,'m'],[5,1.5,.5,'m'],[3,2,1,'p'],[3,3,.5,'m'],[3,3.5,.5,'m'],[0,4,1,'p'],[-2,5,1,'p'],[0,6,3,'p']],
-];
-// Soittaa fraasin ja palauttaa sen keston sekunteina
-function gtrPhrase(ph,vol=1){
-  if(!sndReady())return 0;
-  let end=0;
-  ph.forEach(([n,w,d,k])=>{
-    const t=w*GTR_BEAT,dur=d*GTR_BEAT,f=gtrSemi(n);end=Math.max(end,t+dur);
-    if(k==='n')gtrNote(f,t,dur+0.2,0.55*vol,false);
-    else {gtrNote(f,t,dur,0.4*vol,k==='m');gtrNote(f*1.5,t+0.008,dur,0.3*vol,k==='m');if(k==='p')gtrNote(f*2,t+0.016,dur,0.2*vol,false);}
+
+/* ---------------- Joutsenen blues ----------------
+   Shuffle-komppi: jokainen isku jaetaan kolmeen osaan (triolikahdeksasosat), ja komppi soittaa
+   pitkä–lyhyt-parin. Komppi on klassinen boogie: pohjasävel ja kvintti, seksti ja pieni septimi.
+   Soolot käyttävät pentatonista bluesasteikkoa ja venytettyjä "sinisiä säveliä".
+   - Osinkoblues (patoaikana): vain yksi sointu, E. "Eikä sitä ole korotettu kymmeneen vuoteen."
+   - Koskiblues (padon purkamisen jälkeen): oikea 12 tahdin blues, E–A–B. */
+const BLUES_U=0.18;                               // yksi triolikahdeksasosa sekunteina (noin 110 iskua minuutissa)
+const BLUES_BAR=12*BLUES_U;
+const BLUES_SONGS={
+  osinko:{name:'Osinkobluesia',bars:[0,0,0,0,0,0,0,0,0,0,0,0]},
+  koski: {name:'Koskibluesia', bars:[0,0,0,0,5,5,0,0,7,5,0,7]},
+};
+// [puolisävel E3:sta, alku triolikahdeksasosina, kesto, venytys]
+const BLUES_LICKS={
+  a:[[19,0,2],[22,2,1],[24,3,3],[22,6,2],[19,8,1],[17,9,3]],                  // H D E D H A
+  b:[[15,0,2,1],[12,2,1],[15,3,2,1],[12,5,1],[10,6,3],[12,9,3]],               // venytetty G kohti G#:tä
+  c:[[12,0,1],[15,1,2,1],[17,3,1],[18,4,1],[19,5,3],[22,8,1],[24,9,3,2]],      // nousu sinisen sävelen B♭ kautta
+  turn:[[24,0,2],[23,2,1],[22,3,2],[21,5,1],[19,6,3]],                          // kromaattinen käännös alas
+};
+function bluesLick(l,t0,vol){l.forEach(([n,w,d,bd])=>gtrNote(gtrSemi(n),t0+w*BLUES_U,d*BLUES_U+0.15,0.6*vol,false,bd||0));}
+// Yksi tahti boogie-komppia soinnulle r (puolisävelinä E:stä)
+function bluesComp(r,t0,vol,half){
+  const iv=[7,7,9,9,10,10,9,9];
+  for(let q=0;q<(half?2:4);q++)[0,1].forEach(k=>{
+    const w=t0+(q*3+k*2)*BLUES_U,d=(k?1:2)*BLUES_U,i=iv[q*2+k];
+    gtrNote(gtrSemi(r),w,d,0.42*vol,false);gtrNote(gtrSemi(r+i),w+0.006,d,0.3*vol,false);
   });
-  return end;
 }
+const BL={on:false,next:0,bar:0,song:'osinko'};
+// Kutsutaan joka ruudunpäivityksellä, kun Joutsen soittaa. Tahdit ajastetaan äänikellon mukaan,
+// joten rytmi pysyy tasaisena, vaikka ruudunpäivitys nykisi.
+function bluesTick(song,vol){
+  if(!sndReady()){BL.on=false;return;}
+  const now=sndNow();
+  if(!BL.on||BL.song!==song){BL.on=true;BL.song=song;BL.bar=0;BL.next=now+0.15;}
+  if(BL.next<now)BL.next=now+0.05;                // ruudunpäivitys pysähtyi hetkeksi: jatketaan tästä
+  while(BL.next-now<1.2){
+    const S_=BLUES_SONGS[song],i=BL.bar%12,chorus=Math.floor(BL.bar/12)%2,r=S_.bars[i],w=BL.next-now;
+    const lick=i===11?'turn':chorus===0?{3:'a',7:'b'}[i]:{1:'c',5:'a',9:'b'}[i];
+    if(i===11){bluesLick(BLUES_LICKS.turn,w,vol);gtrNote(gtrSemi(7),w+9*BLUES_U,3*BLUES_U,0.42*vol,false);gtrNote(gtrSemi(17),w+9*BLUES_U+0.006,3*BLUES_U,0.3*vol,false);}
+    else if(lick){bluesComp(r,w,vol*0.7,true);bluesLick(BLUES_LICKS[lick],w,vol);}
+    else bluesComp(r,w,vol,false);
+    BL.next+=BLUES_BAR;BL.bar++;
+  }
+}
+function bluesStop(){BL.on=false;}
 
 /* ---------------- Pelin äänet ---------------- */
 const KANTELE=[293.66,329.63,349.23,392,440];   // viisikielinen kantele: D E F G A
@@ -153,7 +182,7 @@ const sfx={
   beep(){tone(660,0.12,{type:'triangle',vol:0.15});},
   crash(){noiseBurst(2.8,{vol:0.6,f:1600,f2:80});tone(55,2.5,{vol:0.4,to:30});noiseBurst(1.2,{vol:0.3,type:'highpass',f:2000,when:0.15});},
   // Joutsenen sähkökitara: lyhyt riffi vilkutuksen ja juttelun yhteydessä
-  riff(vol=1){gtrPhrase(GTR_PHRASES[0],vol);},
+  riff(vol=1){if(sndReady())bluesLick(BLUES_LICKS.c,0.02,vol);},
   thunder(){noiseBurst(2.6,{vol:0.5,f:400,f2:60,q:0.7});noiseBurst(1.2,{vol:0.3,f:900,f2:120,when:0.1});tone(45,2.2,{vol:0.25,to:30});},
   coo(){[[0,0.45],[0.55,0.25],[0.85,0.5]].forEach(([w,d])=>tone(430,d,{vol:0.12,when:w,to:360,attack:0.08}));},   // kyyhky: huu-hu-huu
 };

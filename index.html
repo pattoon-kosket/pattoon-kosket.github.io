@@ -41,8 +41,20 @@
       <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
     </div>
     <div id="contWrap"></div>
+    <button class="btn alt" id="introBtn">📜 Mistä pelissä on kyse?</button>
     <div class="help">Napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä, niin hahmo menee juttelemaan.<br>Tehtäväruudun napautus vie kohti tavoitetta, 🗺️ avaa pikasiirtymisen.<br>Myös: nuolet / WASD ja välilyönti tai E · puhelimessa ruudun nuolet ja A-nappi</div>
     <p class="fiction">Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden kanssa ovat sattumaa.</p>
+  </div>
+</div>
+
+<div id="intro" class="overlay">
+  <div class="introBox">
+    <canvas id="iCanvas"></canvas>
+    <h2 id="iTitle"></h2>
+    <p id="iText"></p>
+    <div id="iDots"></div>
+    <div class="iBtns"><button class="btn alt" id="iBack">◀ Takaisin</button><button class="btn" id="iNext">Seuraava ▶</button></div>
+    <button class="iSkip" id="iSkip">Ohita intro</button>
   </div>
 </div>
 
@@ -162,6 +174,7 @@
 <script src="js/epilogi.js"></script>
 <script src="js/rauno.js"></script>
 <script src="js/kakkarainen.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ function interact(o){
 }
 
 // Onko jokin koko ruudun näkymä auki (lehti, kartta tai minipeli)? Silloin hahmo ei liiku.
-function uiBlocked(){return paperOpen||mapOpen||ftOpen||letterOpen||epiOpen||MG.open||ML.open;}
+function uiBlocked(){return introOpen||paperOpen||mapOpen||ftOpen||letterOpen||epiOpen||MG.open||ML.open;}
 
 /* ---------------- Syöte ---------------- */
 const keys={}, touchDir={};
@@ -66,7 +66,7 @@ $('dialog').addEventListener('pointerdown',e=>{e.preventDefault();if(!onChoicePa
 /* ---------------- Päivitys ---------------- */
 function update(dt){
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.display='none';}
-  if(!S)return;
+  if(!S||introOpen)return;
   S.time+=dt;
   soundUpdate(dt);
   // liike
@@ -134,10 +134,13 @@ function startGame(state){
   if(isTouch)$('controls').style.display='block';
   endShown=false;cancelNav();particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
   updateHud();save();
-  if(S.time<1){sfx.bells();}
-  if(S.time<1)setTimeout(()=>say(hn(),[S.hero==='munkki'
-    ?'Valumon kellot soivat. Igumeni kutsui minut luokseen. Jotain tärkeää on tekeillä.'
-    :'Tuikkulan kellot soivat. Igumenia kutsui minut luokseen. Jotain tärkeää on tekeillä.']),400);
+  // uusi peli: ensin intro, sitten kellot soivat ja sankari herää luostarissa
+  if(S.time<1)showIntro(()=>{
+    sfx.bells();
+    setTimeout(()=>say(hn(),[S.hero==='munkki'
+      ?'Valumon kellot soivat. Igumeni kutsui minut luokseen. Jotain tärkeää on tekeillä.'
+      :'Tuikkulan kellot soivat. Igumenia kutsui minut luokseen. Jotain tärkeää on tekeillä.']),400);
+  });
 }
 function showEnd(){
   sfx.bells();sfx.win();

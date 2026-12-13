@@ -173,3 +173,16 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 #endLegacy small{opacity:.8}
 #endLegacy .lgFoot{display:block;text-align:center;opacity:.75;font-size:13px}
 #endLegacy p{grid-column:1/-1}
+
+/* Intro */
+#intro{display:none;background:rgba(5,12,18,.92);z-index:12;padding:14px 0}
+.introBox{background:#efe5c8;color:#2a2418;width:calc(100% - 24px);max-width:560px;margin:auto;padding:12px 14px 14px;box-sizing:border-box;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center}
+#iCanvas{width:100%;aspect-ratio:320/150;display:block;border-radius:5px;background:#9fd0f0}
+#iTitle{font-family:Georgia,serif;font-size:24px;margin:12px 0 6px;color:#5a3a12}
+#iText{font-size:16px;line-height:1.45;margin:0 0 8px;min-height:4.4em}
+#iDots{color:#a07a2a;letter-spacing:2px;font-size:12px}
+.iBtns{display:flex;justify-content:space-between;align-items:center}
+.iBtns .btn{margin-top:8px}
+.introBox .btn.alt{color:#5a3a12;border-color:rgba(90,58,18,.45);margin-left:0}
+.iSkip{background:none;border:0;color:#6a5a3a;text-decoration:underline;font-size:13px;margin-top:8px;cursor:pointer}
+#introBtn{display:block;margin:14px auto 0}

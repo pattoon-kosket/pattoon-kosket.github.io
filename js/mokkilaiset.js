@@ -164,11 +164,12 @@ function mokkiUpdate(dt){
   // Ukkosella hän pitää tauon: sähkökitara ja salamat eivät sovi yhteen.
   const j=feet('joutsen'),jd=Math.hypot(j.x-P.x,j.y-P.y),jn=NPCS.find(n=>n.id==='joutsen');
   const talking=dlg&&dlg.name===NAMES.joutsen;
-  const plays=jd<11*T&&weather()!=='ukkonen'&&!talking;
+  const plays=jd<14*T&&weather()!=='ukkonen'&&!talking;
   if(jn)jn.playing=plays;
+  if(plays&&!S.f.kitara){S.f.kitara=true;toast('🎸 Joutsen soittaa sähkökitaraa lammen rannalla');}
   mokkiRiffT-=dt;
   if(plays&&mokkiRiffT<=0){
-    const vol=Math.min(1,1.25-jd/(11*T));
+    const vol=Math.min(1,1.3-jd/(14*T));
     const len=gtrPhrase(GTR_PHRASES[GTR_SONG[mokkiSong++%GTR_SONG.length]],vol);
     mokkiRiffT=len+(weather()==='aurinko'?0.4:1.2)+Math.random()*0.8;
   }

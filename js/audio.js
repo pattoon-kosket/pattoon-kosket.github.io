@@ -8,12 +8,20 @@
 const SND={ctx:null,master:null,on:localStorage.getItem('pattoon-kosket-aani')!=='0',
   strings:{},noise:null,river:null,riverGain:null,nextCoo:20,beepT:0};
 
+const SND_VOL=1,SND_BOOST=2.6;
+// iPhone: soita äänet median tavoin, jolloin äänetön tila ei mykistä peliä (Safari 16.4 ->)
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
 function sndInit(){
-  if(SND.ctx){if(SND.ctx.state==='suspended')SND.ctx.resume();return;}
+  if(SND.ctx){if(SND.ctx.state!=='running')SND.ctx.resume();return;}
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const c=SND.ctx=new AC();
-  const comp=c.createDynamicsCompressor();comp.connect(c.destination);
-  SND.master=c.createGain();SND.master.gain.value=SND.on?0.8:0;SND.master.connect(comp);
+  // Äänet vahvistetaan ja kulkevat rajoittimen läpi: hiljaiset äänet kuuluvat myös puhelimen
+  // kaiuttimesta, mutta kovat äänet eivät säry.
+  const comp=SND.comp=c.createDynamicsCompressor();
+  comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=12;comp.attack.value=0.003;comp.release.value=0.2;
+  const boost=c.createGain();boost.gain.value=SND_BOOST;
+  boost.connect(comp);comp.connect(c.destination);
+  SND.master=c.createGain();SND.master.gain.value=SND.on?SND_VOL:0;SND.master.connect(boost);
   // valkoinen kohina 2 sekunnin puskuriin, jota käytetään monessa äänessä
   const n=SND.noise=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -24,11 +32,14 @@ function sndInit(){
   SND.riverGain=c.createGain();SND.riverGain.gain.value=0;
   src.connect(bp);bp.connect(hp);hp.connect(SND.riverGain);SND.riverGain.connect(SND.master);src.start();
 }
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,sndInit,{capture:true,passive:true}));
+// iPhonessa ääni herää vasta sormen nostosta (touchend) tai napautuksesta, joten kuunnellaan kaikkia.
+['pointerdown','pointerup','touchstart','touchend','click','keydown'].forEach(ev=>addEventListener(ev,sndInit,{capture:true,passive:true}));
+// Kun peli palaa taustalta (esim. puhelun jälkeen), ääni herätetään uudelleen seuraavasta kosketuksesta
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.ctx&&SND.ctx.state!=='running')SND.ctx.resume().catch(()=>{});});
 
 function setSound(on){
   SND.on=on;localStorage.setItem('pattoon-kosket-aani',on?'1':'0');
-  if(SND.master)SND.master.gain.setTargetAtTime(on?0.8:0,SND.ctx.currentTime,0.05);
+  if(SND.master)SND.master.gain.setTargetAtTime(on?SND_VOL:0,SND.ctx.currentTime,0.05);
   const b=$('muteBtn');if(b){b.textContent=on?'🔊':'🔇';b.title=on?'Mykistä äänet (M)':'Äänet päälle (M)';}
 }
 const sndReady=()=>SND.ctx&&SND.on&&SND.ctx.state==='running';
@@ -81,7 +92,7 @@ function gtrBus(){
   const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;
   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=0.9;
   const mid=c.createBiquadFilter();mid.type='peaking';mid.frequency.value=900;mid.gain.value=5;
-  const out=c.createGain();out.gain.value=0.22;
+  const out=c.createGain();out.gain.value=0.3;
   ws.connect(hp);hp.connect(mid);mid.connect(lp);lp.connect(out);out.connect(SND.master);
   return SND.gtr=ws;
 }
@@ -127,24 +138,24 @@ function gtrPhrase(ph,vol=1){
 const KANTELE=[293.66,329.63,349.23,392,440];   // viisikielinen kantele: D E F G A
 const sfx={
   bells(){[0,1.3,2.6].forEach((w,i)=>bell(i===1?220:196,w));},
-  talk(){pluck(KANTELE[Math.floor(Math.random()*5)],0,0.12,0.8);},
-  tick(){tone(1400,0.04,{vol:0.05,type:'triangle'});},
+  talk(){pluck(KANTELE[Math.floor(Math.random()*5)],0,0.2,0.8);},
+  tick(){tone(1400,0.05,{vol:0.1,type:'triangle'});},
   kantele(){[0,2,4,3,4].forEach((k,i)=>pluck(KANTELE[k]*(i===4?2:1),i*0.11,0.3));},
   win(){[0,2,4].forEach((k,i)=>pluck(KANTELE[k],i*0.09,0.32));pluck(KANTELE[0]*2,0.3,0.35);},
   ok(){pluck(KANTELE[2],0,0.3);pluck(KANTELE[4],0.08,0.3);},
-  cup(){tone(2637,0.35,{vol:0.12});tone(3951,0.25,{vol:0.07});tone(1760,0.2,{vol:0.06,when:0.09});},   // kahvikupin kilahdus
+  cup(){tone(2637,0.35,{vol:0.22});tone(3951,0.25,{vol:0.12});tone(1760,0.2,{vol:0.12,when:0.09});},   // kahvikupin kilahdus
   fail(){pluck(KANTELE[3],0,0.3);pluck(KANTELE[1],0.18,0.3);pluck(KANTELE[0]/2,0.36,0.35);},
-  coin(){tone(988,0.09,{type:'square',vol:0.06});tone(1319,0.3,{type:'square',vol:0.06,when:0.08});},
-  paper(){noiseBurst(0.25,{vol:0.25,type:'bandpass',f:3000,q:0.8});noiseBurst(0.2,{vol:0.18,type:'bandpass',f:5000,q:0.8,when:0.18});},
-  bus(){tone(220,0.35,{type:'square',vol:0.05});tone(277,0.5,{type:'square',vol:0.05,when:0.38});},
+  coin(){tone(988,0.09,{type:'square',vol:0.14});tone(1319,0.3,{type:'square',vol:0.14,when:0.08});},
+  paper(){noiseBurst(0.25,{vol:0.5,type:'bandpass',f:3000,q:0.8});noiseBurst(0.2,{vol:0.35,type:'bandpass',f:5000,q:0.8,when:0.18});},
+  bus(){tone(440,0.35,{type:'square',vol:0.12});tone(554,0.5,{type:'square',vol:0.12,when:0.38});},
   bubble(){tone(260+Math.random()*120,0.09,{vol:0.08,to:900});},
   pike(){noiseBurst(0.45,{vol:0.35,type:'bandpass',f:900,f2:150,q:2});tone(90,0.3,{vol:0.25,to:45});},
-  beep(){tone(660,0.12,{type:'triangle',vol:0.07});},
+  beep(){tone(660,0.12,{type:'triangle',vol:0.15});},
   crash(){noiseBurst(2.8,{vol:0.6,f:1600,f2:80});tone(55,2.5,{vol:0.4,to:30});noiseBurst(1.2,{vol:0.3,type:'highpass',f:2000,when:0.15});},
   // Joutsenen sähkökitara: lyhyt riffi vilkutuksen ja juttelun yhteydessä
   riff(vol=1){gtrPhrase(GTR_PHRASES[0],vol);},
   thunder(){noiseBurst(2.6,{vol:0.5,f:400,f2:60,q:0.7});noiseBurst(1.2,{vol:0.3,f:900,f2:120,when:0.1});tone(45,2.2,{vol:0.25,to:30});},
-  coo(){[[0,0.45],[0.55,0.25],[0.85,0.5]].forEach(([w,d])=>tone(430,d,{vol:0.06,when:w,to:360,attack:0.08}));},   // kyyhky: huu-hu-huu
+  coo(){[[0,0.45],[0.55,0.25],[0.85,0.5]].forEach(([w,d])=>tone(430,d,{vol:0.12,when:w,to:360,attack:0.08}));},   // kyyhky: huu-hu-huu
 };
 
 // Ilmoitukset saavat äänen sisältönsä mukaan, joten jokaista kohtaa ei tarvitse muuttaa erikseen
@@ -161,7 +172,7 @@ function soundUpdate(dt){
   let g=0;
   if(AREA&&AREA.id==='jukonen'){
     const dx=P.x-60.5*T,dy=P.y-22*T,d=Math.hypot(dx,dy)/T;   // koski on padon kohdalla
-    g=(S.f.damDown?0.22:0.06)*Math.max(0,1-d/22);
+    g=(S.f.damDown?0.3:0.1)*Math.max(0,1-d/22);
     if(!uiBlocked()){SND.nextCoo-=dt;if(SND.nextCoo<=0){SND.nextCoo=25+Math.random()*30;sfx.coo();}}
   }
   if(ML.open)g=0;
@@ -169,5 +180,5 @@ function soundUpdate(dt){
 }
 
 // Mykistysnappi HUDissa (myös M-näppäin, ks. main.js)
-$('muteBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sndInit();setSound(!SND.on);});
+$('muteBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sndInit();setSound(!SND.on);if(SND.on)setTimeout(()=>sfx.ok(),60);});
 setSound(SND.on);

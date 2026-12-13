@@ -51,7 +51,7 @@ function sign(id,lines){
   say(NAMES[id],lines,()=>{S.names.push(id);toast(`📜 Nimi adressiin (${S.names.length}/3) · ${addSupport(2)}`);});
   return true;
 }
-const NAMES={igumeni:'Igumeni Sergei',igumenia:'Igumenia Marina',eero:'Kalastaja Eero',erakko:'Erakko Tuomas',sanna:'Biologi Sanna',johtaja:'Kunnanjohtaja Lehtonen',hilja:'Hilja-mummo',matti:'Mökkiläinen Matti',aino:'Retkeilijä Aino',metsuri:'Metsuri Ville',insinoori:'Insinööri Kaarina',turisti:'Kalastusmatkailija'};
+const NAMES={igumeni:'Igumeni Sergei',igumenia:'Igumenia Marina',eero:'Kalastaja Eero',erakko:'Erakko Suni',sanna:'Biologi Sanna',johtaja:'Kunnanjohtaja Lehtonen',hilja:'Hilja-mummo',matti:'Mökkiläinen Matti',aino:'Retkeilijä Aino',metsuri:'Metsuri Ville',insinoori:'Insinööri Kaarina',turisti:'Kalastusmatkailija'};
 
 function abbotTalk(id){
   const f=S.f, own=(id==='igumeni')===(S.hero==='munkki');

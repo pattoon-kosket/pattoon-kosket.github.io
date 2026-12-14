@@ -33,7 +33,7 @@ function interact(o){
 }
 
 // Onko jokin koko ruudun näkymä auki (lehti, kartta tai minipeli)? Silloin hahmo ei liiku.
-function uiBlocked(){return introOpen||paperOpen||mapOpen||ftOpen||letterOpen||epiOpen||MG.open||ML.open;}
+function uiBlocked(){return menuOpen||introOpen||paperOpen||mapOpen||ftOpen||letterOpen||epiOpen||MG.open||ML.open;}
 
 /* ---------------- Syöte ---------------- */
 const keys={}, touchDir={};
@@ -150,12 +150,26 @@ function showEnd(){
 }
 $('btnExplore').onclick=()=>{$('endScreen').style.display='none';endShown=false;};
 $('btnRestart').onclick=()=>{clearSave();location.reload();};
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{clearSave();startGame(newState(c.dataset.hero));});
+// Sankarin valinta aloittaa uuden pelin. Jos tallennettu peli on olemassa, kysytään ensin.
+let pendingHero=null;
+const heroName=h=>h==='munkki'?'Veli Paavali':'Sisar Anna';
+function newGame(hero){clearSave();$('newConfirm').style.display='none';startGame(newState(hero));}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+  const sv=loadSave();
+  if(!(sv&&sv.hero))return newGame(c.dataset.hero);
+  pendingHero=c.dataset.hero;
+  $('ncText').textContent=`Aloitetaanko uusi peli sankarilla ${heroName(pendingHero)}? Tallennettu peli (${heroName(sv.hero)}) poistuu.`;
+  $('newConfirm').style.display='block';$('newConfirm').scrollIntoView({block:'center',behavior:'smooth'});
+});
+$('ncYes').onclick=()=>{if(pendingHero)newGame(pendingHero);};
+$('ncNo').onclick=()=>{pendingHero=null;$('newConfirm').style.display='none';};
 ['munkki','nunna'].forEach(h=>{const c=$('pv-'+h).getContext('2d');c.scale(3,3);drawPerson(c,16,30,LOOKS[h],'down',0);});
 const saved=loadSave();
 if(saved&&saved.hero){
   const b=document.createElement('button');b.className='btn';
-  b.textContent=`Jatka peliä (${saved.hero==='munkki'?'Veli Paavali':'Sisar Anna'})`;
+  const min=Math.floor((saved.time||0)/60);
+  b.textContent=`▶ Jatka peliä (${heroName(saved.hero)}${min?` · ${min} min`:''})`;
+  $('titleSub').textContent='Jatka tallennettua peliä tai aloita uusi peli valitsemalla sankari.';
   b.onclick=()=>startGame(saved);$('contWrap').appendChild(b);
 }
 

@@ -123,7 +123,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 
 /* Äänipainike HUDissa */
 #hudBtns{display:flex;gap:6px}
-#muteBtn,#ftBtn,#wxBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
+#muteBtn,#ftBtn,#wxBtn,#menuBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
 #ftBtn{font-size:22px;padding:6px 10px}
 
 /* Tehtäväruutua voi napauttaa: hahmo lähtee kohti tavoitetta */
@@ -186,3 +186,21 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 .introBox .btn.alt{color:#5a3a12;border-color:rgba(90,58,18,.45);margin-left:0}
 .iSkip{background:none;border:0;color:#6a5a3a;text-decoration:underline;font-size:13px;margin-top:8px;cursor:pointer}
 #introBtn{display:block;margin:14px auto 0}
+
+/* Alkuruutu: sisältö vierittyy puhelimessa, eikä yläosa jää näytön ulkopuolelle */
+#title{align-items:flex-start}
+#title .box{margin:auto}
+#contWrap .btn{margin:0 0 16px;font-size:17px;padding:13px 24px}
+#newConfirm{display:none;background:rgba(255,220,150,.12);border:1px solid rgba(255,220,150,.4);border-radius:12px;padding:12px;margin:14px auto 0;max-width:420px}
+#newConfirm p{margin:0 0 4px}
+#newConfirm .btn{margin-top:10px}
+
+/* Pelin valikko */
+#menu{display:none;background:rgba(5,12,18,.88);z-index:13}
+.menuBox{background:#efe5c8;color:#2a2418;width:calc(100% - 40px);max-width:360px;margin:auto;padding:16px;box-sizing:border-box;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center}
+.menuBox h2{font-family:Georgia,serif;margin:0 0 6px;color:#5a3a12}
+.menuBox .btn{display:block;width:100%;margin:10px 0 0}
+.menuBox .btn.alt{color:#5a3a12;border-color:rgba(90,58,18,.45);margin-left:0}
+.menuBox p{margin:10px 0 0}
+.mNote{font-size:13px;opacity:.75}
+#menuNew{display:none}

@@ -12,7 +12,7 @@
 <div id="hud">
   <div id="goal" class="panel"><b>Tehtävä</b><span id="goalText"></span></div>
   <div id="hudR">
-    <div id="hudBtns"><button id="wxBtn" class="panel" aria-label="Sää" title="Sää">☀️</button><button id="ftBtn" class="panel" aria-label="Pikasiirtyminen" title="Pikasiirtyminen">🗺️</button><button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button></div>
+    <div id="hudBtns"><button id="wxBtn" class="panel" aria-label="Sää" title="Sää">☀️</button><button id="ftBtn" class="panel" aria-label="Pikasiirtyminen" title="Pikasiirtyminen">🗺️</button><button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button><button id="menuBtn" class="panel" aria-label="Valikko" title="Valikko">☰</button></div>
     <div id="support" class="panel"><b>Kansan kannatus</b><div class="bar"><i id="supBar"></i></div><span id="supText"></span></div>
     <div id="fund" class="panel"><b>Koskirahasto</b><span id="fundText"></span></div>
     <div id="inv" class="panel"></div>
@@ -35,15 +35,37 @@
 <div id="title" class="overlay">
   <div class="box">
     <h1>Pattoon kosket</h1>
-    <div class="sub">Seikkailu Jukovedellä. Valitse sankarisi.</div>
+    <div class="sub" id="titleSub">Seikkailu Jukovedellä. Valitse sankarisi.</div>
+    <div id="contWrap"></div>
     <div class="cards">
       <button class="card" data-hero="munkki"><canvas id="pv-munkki" width="96" height="96"></canvas><h3>Veli Paavali</h3><p>Valumon munkki. Vahva: jaksaa vierittää kiviä.</p></button>
       <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
     </div>
-    <div id="contWrap"></div>
+    <div id="newConfirm">
+      <p id="ncText"></p>
+      <button class="btn" id="ncYes">Aloita uusi peli</button><button class="btn alt" id="ncNo">Peruuta</button>
+    </div>
     <button class="btn alt" id="introBtn">📜 Mistä pelissä on kyse?</button>
-    <div class="help">Napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä, niin hahmo menee juttelemaan.<br>Tehtäväruudun napautus vie kohti tavoitetta, 🗺️ avaa pikasiirtymisen.<br>Myös: nuolet / WASD ja välilyönti tai E · puhelimessa ruudun nuolet ja A-nappi</div>
+    <div class="help">Napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä, niin hahmo menee juttelemaan.<br>Tehtäväruudun napautus vie kohti tavoitetta, 🗺️ avaa pikasiirtymisen ja ☰ valikon.<br>Myös: nuolet / WASD ja välilyönti tai E · puhelimessa ruudun nuolet ja A-nappi</div>
     <p class="fiction">Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden kanssa ovat sattumaa.</p>
+  </div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="menuBox">
+    <h2>Valikko</h2>
+    <div id="menuMain">
+      <button class="btn" id="mResume">▶ Jatka peliä</button>
+      <button class="btn alt" id="mTitle">🏠 Alkuruutuun</button>
+      <button class="btn alt" id="mNew">✨ Aloita uusi peli</button>
+      <button class="btn alt" id="mIntro">📜 Mistä pelissä on kyse?</button>
+      <p class="mNote">Peli tallentuu automaattisesti. Voit jatkaa sitä myöhemmin alkuruudun Jatka peliä -napista.</p>
+    </div>
+    <div id="menuNew">
+      <p>Aloitetaanko uusi peli? Nykyinen peli poistuu, eikä sitä voi palauttaa.</p>
+      <button class="btn" id="mNewYes">Kyllä, aloita alusta</button>
+      <button class="btn alt" id="mNewNo">Peruuta</button>
+    </div>
   </div>
 </div>
 
@@ -175,6 +197,7 @@
 <script src="js/rauno.js"></script>
 <script src="js/kakkarainen.js"></script>
 <script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

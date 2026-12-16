@@ -68,7 +68,10 @@ function brewTalk(st){
       const d=PRODUCTS[p],n=Math.min(d.batch||BATCH,d.avail?PATOKELLARI_ERA-(S.f.patoMade||0):99);
       const own=d.wait?Math.ceil(d.wait-(S.time-(S.brew[p]??-1e9))):wait;   // juhlapullolla oma odotus, muilla työpisteen
       if(d.soldOut&&d.soldOut())return{label:`${d.icon} ${d.name}`,disabled:true,note:'erä loppuunmyyty'};
+      const bl=d.block&&d.block();   // raaka-aine loppu (ks. js/vaha.js)
+      if(bl)return{label:`${d.icon} ${d.name}`,disabled:true,note:bl};
       return{label:`${d.icon} ${d.verb?d.verb+': ':''}${d.name} (${n} kpl)`,disabled:own>0,note:own>0?`seuraava noin ${own} s päästä`:'',onPick:()=>{
+        if(d.gate&&d.gate(st))return;
         S.stock[p]=stock(p)+n;if(d.wait)S.brew[p]=S.time;else S.brew[st.id]=S.time;
         if(p==='patokellari')S.f.patoMade=(S.f.patoMade||0)+n;
         toast(`${d.icon} ${d.verb?'Haettu':'Valmistit'} ${n} kpl: ${d.short||d.name}`);
@@ -82,11 +85,13 @@ function brewTalk(st){
 function shopTalk(st){
   if(!S.f.intro)return say(st.seller,['Myymälä avataan, kun hanke on käynnissä. Käy ensin oman luostarisi johtajan luona.']);
   choose(st.seller,`${st.sellerLine} Koskirahastossa on ${S.fund} €.`,[
-    ...st.products.filter(p=>!PRODUCTS[p].avail||PRODUCTS[p].avail()).map(p=>({label:`Osta ${PRODUCTS[p].icon} ${PRODUCTS[p].name} – ${PRODUCTS[p].price} €`,
+    ...st.products.filter(p=>!PRODUCTS[p].avail||PRODUCTS[p].avail()).map(p=>{const d=PRODUCTS[p],bl=d.block&&d.block();
+      if(bl)return{label:`Osta ${d.icon} ${d.name} – ${d.price} €`,disabled:true,note:bl};
+      return{label:`Osta ${PRODUCTS[p].icon} ${PRODUCTS[p].name} – ${PRODUCTS[p].price} €`,
       disabled:S.fund<PRODUCTS[p].price,note:S.fund<PRODUCTS[p].price?'rahat eivät riitä':'',
-      onPick:()=>{S.fund-=PRODUCTS[p].price;S.stock[p]=stock(p)+1;toast(`${PRODUCTS[p].icon} Ostit: ${PRODUCTS[p].short||PRODUCTS[p].name}`);
+      onPick:()=>{if(d.gate&&d.gate(st))return;S.fund-=PRODUCTS[p].price;S.stock[p]=stock(p)+1;toast(`${PRODUCTS[p].icon} Ostit: ${PRODUCTS[p].short||PRODUCTS[p].name}`);
         if(p==='patokellari')S.f.patoMade=(S.f.patoMade||0)+1;   // nunnan ostot kuuluvat samaan numeroituun erään
-        if(p==='viski'||p==='kuohu'||p==='patokellari')setTimeout(()=>say(st.seller,['Single malt, sisar. Ei mikään sekoitus. Niin veli Paavali aina sanoo.']),400);}})),
+        if(p==='viski'||p==='kuohu'||p==='patokellari')setTimeout(()=>say(st.seller,['Single malt, sisar. Ei mikään sekoitus. Niin veli Paavali aina sanoo.']),400);}};}),
     {label:'Ei kiitos'},
   ]);
 }

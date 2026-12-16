@@ -121,6 +121,20 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
 - Jonottajien kanssa voi jutella. He puhuvat omaa kieltään, ja repliikin perässä on suomennos.
 - Koskien puolustajan ei tarvitse jonottaa: Kakkarainen antaa sankarille Koskikeiju-perhon (🪰, kannatus +1 %).
 
+## 5d. Mehiläisvaha ja Hemmo Piirakan linko
+
+> **Tila: toteutettu** (`js/vaha.js`).
+
+- Tuikkulan tuohuksiin tarvitaan mehiläisvahaa. Kun tuohuksia valmistetaan (nunna) tai ostetaan (munkki), käy satunnaisesti jompikumpi:
+  - **Normaalisti** (noin 60 %): tuohuksia saa heti.
+  - **Vaha loppu** (noin 25 %): sisaret linkoavat vahaa poltettujen tuohusten jämistä. Tuohuksia saa noin 40 sekunnin päästä.
+  - **Vaha loppu ja linko rikki** (noin 15 %): sisaret soittavat koneen keksijä Hemmo Piirakalle. Korjaus kestää noin 60 sekuntia ja sen jälkeen linkous noin 40 sekuntia.
+- Kun vaha on loppu, tuohuksia ei voi valmistaa eikä ostaa, joten oma varasto ehtyy myynnin myötä.
+- Uuden vahan jälkeen ensimmäinen erä onnistuu aina, ja aivan ensimmäinen tuohuserä onnistuu aina.
+- Linko seisoo yrttitarhan vieressä. Linkouksen aikana kampi pyörii ja vahaa valuu ämpäriin. Rikkinäisestä lingosta nousee savua.
+- Hemmo Piirakka on paikalla korjauksen ajan, ja hänen kanssaan voi jutella. Kupla lingon yllä kertoo, kauanko odotus kestää.
+- Viive kulkee peliajassa, joten se kuluu myös, kun pelaaja on muualla.
+
 ## 6. Epilogi: "Vuodet kuluvat"
 
 > **Tila: toteutettu** (`js/epilogi.js`). Koskijuhlat alkavat heti padon purun jälkeen. Aikahypyt käynnistyvät oman luostarin johtajalta. Vuonna 1 koskien yli tulee silta, ja vuosina 3 ja 5 pohjoisrannalle nousee koskikylä. Padon purkupäivän lehden otsikko on nyt "Pato on purettu – taimen nousee taas Jukoveteen", ja otsikko "Kosket vapaina – kukaan ei muista vastustaneensa" siirtyi viiden vuoden lehteen. Maakunnan kassan luvut ovat pelin omia, kuvitteellisia lukuja.

@@ -17,6 +17,7 @@ const LOOKS = {
   metsuri:  {robe:'#a8322d',hat:'cap',hatC:'#e0a030',beard:'#5b4230'},
   insinoori:{robe:'#3a5a8a',hat:'helmet',hatC:'#f2c230'},
   turisti:  {robe:'#2f9a8f',hat:'cap',hatC:'#f4f1e8',beard:'#a0743c'},
+  kuljettaja:{robe:'#2f6fb0',hat:'cap',hatC:'#1f3550',beard:'#6a5a4a'},
 };
 const STY = {
   church:{wall:'#f1ece0',roof:'#3d6b4f',ridge:'#2c5039'},
@@ -268,6 +269,7 @@ function render(time){
     else drawPerson(ctx,P.x,P.y,HERO().look,P.dir,P.walk);
   }});
   actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
+  drawSlap(ctx,time);
   // kalat
   fishes.forEach(f=>{const k=f.t/f.dur,x=f.x+f.dx*k,y=f.y-Math.sin(k*Math.PI)*f.h;
     ctx.save();ctx.translate(x,y);ctx.rotate((k-.5)*1.6*Math.sign(f.dx));ctx.fillStyle='#c9d3dc';ctx.beginPath();ctx.ellipse(0,0,7,3,0,0,7);ctx.fill();
@@ -282,7 +284,7 @@ function render(time){
     if(n.important()){const by=f.y-44+Math.sin(time*4)*2;ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(f.x,by,7,0,7);ctx.fill();ctx.fillStyle='#3a2a00';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('!',f.x,by+4);}
   });
   if(AREA.drawTop)AREA.drawTop(ctx,time);
-  const o=(!dlg&&!damAnim&&!endShown&&!uiBlocked())?nearest():null;
+  const o=(!dlg&&!damAnim&&!slap&&!endShown&&!uiBlocked())?nearest():null;
   if(o){const txt=o.kind==='npc'?`${o.label}: ${NAMES[o.ref.id]}`:o.label;drawLabel(ctx,txt,o.x,o.y-(o.kind==='npc'?54:o.kind==='station'?48:28));}
   // nuoli tavoitteeseen
   // jos tavoite on toisella alueella, nuoli osoittaa bussipysäkille

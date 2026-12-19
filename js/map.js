@@ -66,7 +66,7 @@ function showTown(id){
   if(id===currentTown())go.textContent='Olet täällä';
   else if(!t.area)go.textContent='Bussivuoro lakkautettu säästösyistä';
   else if(t.area==='jukonen'){go.textContent='Matkusta kotiin (paluulippu)';go.disabled=false;go.onclick=()=>travel(id);}
-  else if(S.fund<BUS_FARE)go.textContent=`Lippu ${BUS_FARE} €, rahastossa ${S.fund} €`;
+  else if(S.fund<BUS_FARE){go.textContent=`Yritä kyytiin ilman lippua (rahastossa ${S.fund} €)`;go.disabled=false;go.onclick=freeRide;}
   else {go.textContent=`Matkusta (meno-paluu ${BUS_FARE} €)`;go.disabled=false;go.onclick=()=>travel(id);}
 }
 

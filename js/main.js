@@ -19,7 +19,7 @@ function action(){
   if(paperOpen)return closePaper();
   if(uiBlocked())return;
   if(dlg)return advance();
-  if(damAnim)return;
+  if(damAnim||slap)return;
   const o=nearest();if(o)interact(o);
 }
 // Toiminto kohteelle: puhu, ota, valmista tai osta. Käytetään myös napauta ja liiku -ohjauksessa.
@@ -71,7 +71,7 @@ function update(dt){
   soundUpdate(dt);
   // liike
   let mx=0,my=0;
-  if(!dlg&&!damAnim&&!endShown&&!uiBlocked()){
+  if(!dlg&&!damAnim&&!slap&&!endShown&&!uiBlocked()){
     if(keys.arrowleft||keys.a||touchDir.left)mx-=1;
     if(keys.arrowright||keys.d||touchDir.right)mx+=1;
     if(keys.arrowup||keys.w||touchDir.up)my-=1;
@@ -80,7 +80,7 @@ function update(dt){
   // näppäimet ja ohjainnapit keskeyttävät napauta ja liiku -reitin
   let maxStep=Infinity;
   if(mx||my)cancelNav();
-  else if(!dlg&&!damAnim&&!endShown&&!uiBlocked()){const n=navStep(dt);if(n){[mx,my,maxStep]=n;}}
+  else if(!dlg&&!damAnim&&!slap&&!endShown&&!uiBlocked()){const n=navStep(dt);if(n){[mx,my,maxStep]=n;}}
   else cancelNav();
   const onWater=tileAt(Math.floor(P.x/T),Math.floor((P.y-2)/T))===WA;
   if(mx||my){
@@ -94,6 +94,7 @@ function update(dt){
     P.walk+=dt*12;
   } else P.walk=0;
   P.onWater=onWater;
+  updateSlap(dt);
   // padon purku
   if(damAnim){
     damAnim.t+=dt;shake=4;
@@ -132,7 +133,7 @@ function startGame(state){
   P={x:S.px,y:S.py,dir:'down',walk:0,onWater:false};
   $('title').style.display='none';$('hud').style.display='flex';
   if(isTouch)$('controls').style.display='block';
-  endShown=false;cancelNav();particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
+  endShown=false;cancelNav();slap=null;particles.length=0;fishes.length=0;canoes.length=0;damAnim=null;
   updateHud();save();
   // uusi peli: ensin intro, sitten kellot soivat ja sankari herää luostarissa
   if(S.time<1)showIntro(()=>{

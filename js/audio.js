@@ -184,6 +184,7 @@ const sfx={
   // Joutsenen sähkökitara: lyhyt riffi vilkutuksen ja juttelun yhteydessä
   riff(vol=1){if(sndReady())bluesLick(BLUES_LICKS.c,0.02,vol);},
   thunder(){noiseBurst(2.6,{vol:0.5,f:400,f2:60,q:0.7});noiseBurst(1.2,{vol:0.3,f:900,f2:120,when:0.1});tone(45,2.2,{vol:0.25,to:30});},
+  slap(){noiseBurst(0.12,{vol:0.7,type:'bandpass',f:1600,q:0.6});tone(150,0.2,{vol:0.3,to:55});noiseBurst(0.35,{vol:0.18,type:'highpass',f:3500,when:0.06});},   // märkä lätsähdys
   coo(){[[0,0.45],[0.55,0.25],[0.85,0.5]].forEach(([w,d])=>tone(430,d,{vol:0.12,when:w,to:360,attack:0.08}));},   // kyyhky: huu-hu-huu
 };
 

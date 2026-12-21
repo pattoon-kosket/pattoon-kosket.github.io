@@ -15,21 +15,25 @@ PLACES.jukonen.push({id:'perhokoju',name:'Kakkaraisen perhokoju',x:56,y:9});
 // Ostajat ulkomailta: mistä he tulivat, mitä he sanovat (ja suomeksi), ja kiitos kun perho on kädessä
 const FLY_BUYERS=[
   {from:'Norjasta',look:{robe:'#b03a3a',hat:'cap',hatC:'#1a2a5a',beard:'#d8b060'},
-    line:'Jeg kjørte tolv timer for én flue.',fi:'Ajoin kaksitoista tuntia yhden perhon takia.',thx:'Takk!'},
+    line:'Jeg kjørte tolv timer for én flue.',fi:'Ajoin kaksitoista tuntia yhden perhon takia.',
+    w:'Jeg kjørte tolv timer på isete veier for én flue.',wfi:'Ajoin kaksitoista tuntia jäisiä teitä yhden perhon takia.',thx:'Takk!'},
   {from:'Japanista',look:{robe:'#3a5a8a',hat:'cap',hatC:'#e8e8e8'},
     line:'Hitotsu kudasai! Onegaishimasu!',fi:'Yksi, kiitos! Ole hyvä!',thx:'Arigatō!'},
   {from:'Montanasta',look:{robe:'#7a6a3a',hat:'cap',hatC:'#5a3a1a',beard:'#7a5a3a'},
     line:'Back home we talk about these flies like they were legends.',fi:'Kotona näistä perhoista puhutaan kuin legendoista.',thx:'Thank you, sir!'},
   {from:'Saksasta',look:{robe:'#4a4a4a',hat:'helmet',hatC:'#3a6a3a'},
-    line:'Ich stehe seit sechs Uhr hier. Das ist es wert.',fi:'Olen seissyt tässä kuudesta asti. Se on sen arvoista.',thx:'Danke!'},
+    line:'Ich stehe seit sechs Uhr hier. Das ist es wert.',fi:'Olen seissyt tässä kuudesta asti. Se on sen arvoista.',
+    w:'Ich stehe seit sechs Uhr hier. Bei minus zwanzig Grad. Das ist es wert.',wfi:'Olen seissyt tässä kuudesta asti, kahdenkymmenen asteen pakkasessa. Se on sen arvoista.',thx:'Danke!'},
   {from:'Skotlannista',look:{robe:'#2a5a4a',hat:'cap',hatC:'#8a2a2a',beard:'#c0602a'},
-    line:'I came for the flies. The midges came for me.',fi:'Tulin perhojen takia. Mäkärät tulivat minun takiani.',thx:'Cheers!'},
+    line:'I came for the flies. The midges came for me.',fi:'Tulin perhojen takia. Mäkärät tulivat minun takiani.',
+    w:'I came for the flies. At least the midges are frozen.',wfi:'Tulin perhojen takia. Onneksi mäkärät ovat jäässä.',thx:'Cheers!'},
   {from:'Islannista',look:{robe:'#d0d0c8',hat:'hair',hatC:'#e0c070'},
     line:'Á Íslandi höfum við lax. En ekki svona flugur.',fi:'Islannissa meillä on lohta. Mutta ei tällaisia perhoja.',thx:'Takk fyrir!'},
   {from:'Ranskasta',look:{robe:'#2a3a6a',hat:'hair',hatC:'#3a2a1a'},
     line:'Magnifique ! Ce n’est pas une mouche, c’est de l’art.',fi:'Upea! Tämä ei ole perho, tämä on taidetta.',thx:'Merci !'},
   {from:'Uudesta-Seelannista',look:{robe:'#1a1a1a',hat:'cap',hatC:'#e0e0e0',beard:'#6a4a2a'},
-    line:'Fourteen thousand kilometres. Worth every single one.',fi:'Neljätoista tuhatta kilometriä. Jokaisen arvoinen.',thx:'Cheers, mate!'},
+    line:'Fourteen thousand kilometres. Worth every single one.',fi:'Neljätoista tuhatta kilometriä. Jokaisen arvoinen.',
+    w:'It was summer when I left home. Fourteen thousand kilometres into the snow.',wfi:'Kotona oli kesä, kun lähdin. Neljätoista tuhatta kilometriä lumeen.',thx:'Cheers, mate!'},
 ];
 const flyQueueLen=()=>(S.epi||0)>=3?8:S.f.damDown?6:4;
 // Jono: järjestys (FLY_BUYERS-indeksit), ajastin ja liukuma kun jono siirtyy eteenpäin
@@ -49,7 +53,7 @@ function kakkarainenTalk(){
     :(S.epi||0)>=3?'Nostin hintaa kahdesti. Jono piteni molemmilla kerroilla.'
     :f.damDown?'Taimen nousee! Nyt jono ulottuu melkein luostarille asti. No, melkein majatalolle.'
     :'Nykyään perhoillani kalastetaan muualla, koska Pattoon kosket ovat padon alla. Jos kosket vapautuvat, ostajia tulee vielä enemmän.');
-  if(WINTER_ON)lines.push('Talvella sidon pilkkejä ja morreja. Jono seisoo silti pihalla pakkasessa. Ostajat sanovat, että se kuuluu elämykseen.');
+  if(WINTER_ON)lines.push('Talvella sidon perhoja ensi kesäksi ja teen välissä pilkkejä ja morreja. Jono seisoo silti pihalla pakkasessa. Ostajat sanovat, että se kuuluu elämykseen.');
   say(NAMES.kakkarainen,lines,()=>choose(NAMES.kakkarainen,'Mitä asiaa?',[
     ...(WINTER_ON?[{label:'🎣 Kysy pilkeistä',onPick:()=>say(NAMES.kakkarainen,[
       'Hyvä pilkki on kuin hyvä perho: siinä on yksi salaisuus.',
@@ -70,6 +74,7 @@ function buyFly(){
   say(NAMES.kakkarainen,[
     'Jonoon, niin kuin kaikki muutkin.',
     '…Odota. Sinähän puolustat koskia. Koskien puolustajan ei tarvitse jonottaa.',
+    ...(WINTER_ON?['Perho keskellä talvea? Kesää varten, totta kai. Ostajat ostavat nyt, koska kesällä jono on vielä pidempi.']:[]),
     'Tässä: Koskikeiju. Paras perhoni. Älä kerro jonolle.',
   ],()=>{
     S.f.perho=true;sfx.win();
@@ -80,7 +85,8 @@ function buyFly(){
 
 function talkQueue(){
   const n=flyQueueLen(),i=FLYQ.order[Math.floor(Math.random()*Math.min(n,FLYQ.order.length))],b=FLY_BUYERS[i];
-  say(`Ostaja ${b.from}`,[b.line,`(${b.fi})`]);
+  const w=WINTER_ON&&b.w;
+  say(`Ostaja ${b.from}`,[w?b.w:b.line,`(${w?b.wfi:b.fi})`]);
 }
 
 // Jonon kärki saa perhonsa noin kuuden sekunnin välein ja menee jonon perälle ostamaan toisen
@@ -107,9 +113,19 @@ function flyUpdate(dt){
 function flySlot(i){const k=feet('kakkarainen');return{x:k.x-52-i*27,y:k.y+(i%2?2:0)};}
 
 function drawKakkarainen(c,n,f,time){
+  if(WINTER_ON){
+    // talvella kojun vieressä on jääkaira ja lyhyt pilkkivapa
+    c.strokeStyle='#8a8a90';c.lineWidth=2;c.beginPath();c.moveTo(f.x+12,f.y+1);c.lineTo(f.x+15,f.y-30);c.stroke();
+    c.strokeStyle='#5a5a60';c.lineWidth=1;for(let k=0;k<4;k++){c.beginPath();c.moveTo(f.x+10.5+k*0.4,f.y-2-k*4);c.lineTo(f.x+14.5+k*0.4,f.y-4-k*4);c.stroke();}
+    c.fillStyle='#c0262a';c.fillRect(f.x+11,f.y-33,8,3);
+    c.strokeStyle='#6a4a2a';c.lineWidth=1.5;c.beginPath();c.moveTo(f.x+17,f.y);c.lineTo(f.x+21,f.y-16);c.stroke();
+    c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=0.6;c.beginPath();c.moveTo(f.x+21,f.y-16);c.lineTo(f.x+22,f.y-6+Math.sin(time*2));c.stroke();
+    c.fillStyle='#e0b43a';c.fillRect(f.x+21,f.y-6+Math.sin(time*2),2,2);
+  }else{
   // vapa nojaa kojuun
   c.strokeStyle='#6a4a2a';c.lineWidth=1.5;c.beginPath();c.moveTo(f.x+10,f.y);c.lineTo(f.x+18,f.y-46);c.stroke();
   c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=0.7;c.beginPath();c.moveTo(f.x+18,f.y-46);c.quadraticCurveTo(f.x+30,f.y-30+Math.sin(time*2)*3,f.x+24,f.y-8);c.stroke();
+  }
   drawPerson(c,f.x,f.y,n.look,n.dir,0);
   // kalastusliivi ja hattuun pistetyt perhot
   c.fillStyle='#8a8a5a';c.fillRect(f.x-6,f.y-15,4,10);c.fillRect(f.x+2,f.y-15,4,10);
@@ -125,7 +141,7 @@ function drawKakkarainen(c,n,f,time){
   c.fillStyle='#f3efe4';c.fillRect(tx-27,ty-34,54,13);c.strokeStyle='#5a3a1a';c.lineWidth=1;c.strokeRect(tx-27,ty-34,54,13);
   c.fillStyle='#5a3a1a';c.fillRect(tx-1,ty-21,2,13);
   c.fillStyle='#3a2a18';c.font='bold 6px sans-serif';c.textAlign='center';
-  c.fillText('KAKKARAISEN',tx,ty-28);c.fillText(WINTER_ON?'PILKIT':'PERHOT',tx,ty-23);
+  c.fillText('KAKKARAISEN',tx,ty-28);c.fillText(WINTER_ON?'PERHOT · PILKIT':'PERHOT',tx,ty-23);
 }
 
 function drawFlyQueue(c,time){

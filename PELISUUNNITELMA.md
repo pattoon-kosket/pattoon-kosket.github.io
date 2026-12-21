@@ -148,7 +148,7 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
   - Jäällä istuu kuusi pilkkijää kairanreikiensä äärellä, ja välillä joku saa ahvenen, kiisken tai särjen.
     Padon purkamisen jälkeen pilkkiin voi tulla myös taimen. Rannan lähellä istuville voi jutella.
   - Mökkiläisillä on talvirepliikit pilkkimisestä. Saappo on vaihtanut veneen moottorikelkkaan, ja veneet ovat talviteloilla.
-  - Kakkarainen sitoo talvella pilkkejä ja morreja, ja kojun kyltissä lukee KAKKARAISEN PILKIT.
+  - Kakkarainen sitoo talvella perhoja ensi kesäksi sekä pilkkejä ja morreja. Kyltissä lukee PERHOT · PILKIT, ja kojun vieressä on jääkaira ja pilkkivapa. Jonottajat puhuvat pakkasesta, eikä skotlantilainen valita talvella mäkäristä.
   - Sääilmoitukset kertovat pilkkijöistä: lumisateella ahvenet syövät.
 - Joulukuussa joulupukki lentää poronsa kanssa taivaan poikki noin puolen minuutin välein, ja kulkuset kilisevät.
   Pilkkijöillä ja mökkiläisillä on jouluisia repliikkejä.

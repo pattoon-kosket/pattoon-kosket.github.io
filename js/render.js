@@ -151,7 +151,7 @@ function drawPerson(c,x,y,L,dir,walk){
   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y,9,3.5,0,0,7);c.fill();
   c.fillStyle='#2a1f18';c.fillRect(x-5+sw,y-3,4,3);c.fillRect(x+1-sw,y-3,4,3);
   c.fillStyle=L.robe;c.beginPath();c.moveTo(x-6,y-16);c.lineTo(x+6,y-16);c.lineTo(x+8,y-2);c.lineTo(x-8,y-2);c.closePath();c.fill();
-  c.fillRect(x-9,y-15+sw*0.5,3,8);c.fillRect(x+6,y-15-sw*0.5,3,8);
+  if(!L.noArms){c.fillRect(x-9,y-15+sw*0.5,3,8);c.fillRect(x+6,y-15-sw*0.5,3,8);}
   if(L.pin){c.fillStyle='#3fae4a';c.fillRect(x+2,y-15,2,2);c.fillRect(x+1,y-13,2,2);c.fillRect(x+3,y-13,2,2);}  // kolmiapilapinssi
   if(L.cross){c.fillStyle='#e0b43a';c.fillRect(x-1,y-14,2,7);c.fillRect(x-3,y-12,6,2);}
   const hy=y-21, skin='#f0c8a0', back=dir==='up', eo=dir==='left'?-2:dir==='right'?2:0;

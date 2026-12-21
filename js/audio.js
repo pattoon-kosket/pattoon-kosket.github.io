@@ -96,6 +96,19 @@ function gtrBus(){
   ws.connect(hp);hp.connect(mid);mid.connect(lp);lp.connect(out);out.connect(SND.master);
   return SND.gtr=ws;
 }
+// Joulurockin kitara: rajumpi särö ja kirkkaampi kaappi
+function gtrRockBus(){
+  if(SND.gtrR)return SND.gtrR;
+  const c=SND.ctx,ws=c.createWaveShaper(),cv=new Float32Array(2048);
+  for(let i=0;i<2048;i++){const x=i/1023.5-1;cv[i]=Math.tanh(x*22)/Math.tanh(22);}
+  ws.curve=cv;ws.oversample='4x';
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=80;
+  const mid=c.createBiquadFilter();mid.type='peaking';mid.frequency.value=1400;mid.gain.value=6;mid.Q.value=0.8;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4800;lp.Q.value=0.8;
+  const out=c.createGain();out.gain.value=0.2;
+  ws.connect(hp);hp.connect(mid);mid.connect(lp);lp.connect(out);out.connect(SND.master);
+  return SND.gtrR=ws;
+}
 function gtrString(freq){
   const c=SND.ctx,key='g'+Math.round(freq);
   if(!SND.strings[key]){
@@ -112,7 +125,7 @@ function gtrNote(freq,when,dur,vol,mute,bend){
   s.buffer=gtrString(freq);
   if(bend){s.playbackRate.setValueAtTime(1,t+0.04);s.playbackRate.linearRampToValueAtTime(Math.pow(2,bend/12),t+0.16);}
   g.gain.setValueAtTime(vol,t);g.gain.setTargetAtTime(0.0001,t+(mute?0.03:dur*0.8),mute?0.03:0.08);
-  s.connect(g);g.connect(gtrBus());s.start(t);s.stop(t+dur+0.5);
+  s.connect(g);g.connect(BL.rock?gtrRockBus():gtrBus());s.start(t);s.stop(t+dur+0.5);
 }
 const E3=164.81,gtrSemi=n=>E3*Math.pow(2,n/12);
 
@@ -152,7 +165,7 @@ function bluesComp(r,t0,vol,half){
     gtrNote(gtrSemi(r),w,d,0.42*vol,false);gtrNote(gtrSemi(r+i),w+0.006,d,0.3*vol,false);
   });
 }
-const BL={on:false,next:0,bar:0,song:'osinko'};
+const BL={on:false,next:0,bar:0,song:'osinko',rock:false};
 // Kutsutaan joka ruudunpäivityksellä, kun Joutsen soittaa. Tahdit ajastetaan äänikellon mukaan,
 // joten rytmi pysyy tasaisena, vaikka ruudunpäivitys nykisi.
 function bluesTick(song,vol){

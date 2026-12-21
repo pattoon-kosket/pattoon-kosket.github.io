@@ -19,6 +19,12 @@ $('mTitle').onclick=toTitle;
 $('mNew').onclick=()=>{$('menuMain').style.display='none';$('menuNew').style.display='block';};
 $('mNewNo').onclick=()=>{$('menuMain').style.display='block';$('menuNew').style.display='none';};
 $('mNewYes').onclick=()=>{clearSave();S=null;location.reload();};
+// Vuodenaika: automaattinen (päivämäärän mukaan) → talvi → joulu → kesä
+$('mSeason').onclick=()=>{
+  const m=SEASON_MODES[(SEASON_MODES.indexOf(seasonMode())+1)%SEASON_MODES.length];
+  localStorage.setItem(SEASON_KEY,m);seasonRefresh();
+  if(XMAS_ON){SANTA.next=1.5;}
+};
 $('mIntro').onclick=()=>{closeMenu();showIntro(null);};
 $('menu').addEventListener('pointerdown',e=>{if(e.target===$('menu'))closeMenu();});   // napautus laatikon ulkopuolelle sulkee
 

@@ -135,6 +135,24 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
 - Hemmo Piirakka on paikalla korjauksen ajan, ja hänen kanssaan voi jutella. Kupla lingon yllä kertoo, kauanko odotus kestää.
 - Viive kulkee peliajassa, joten se kuluu myös, kun pelaaja on muualla.
 
+## 5e. Talvi ja joulu
+
+> **Tila: toteutettu** (`js/talvi.js`).
+
+- Vuodenaika tulee laitteen päivämäärästä: joulu-, tammi- ja helmikuussa on talvi. Valikosta (☰) voi valita
+  käsin automaattisen vuodenajan, talven, joulun tai kesän.
+- Talvella maassa, katoilla ja puissa on lunta, ja räystäillä roikkuu jääpuikkoja. Jukovesi on jäässä,
+  mutta padon kohta ja kosket sen alapuolella pysyvät sulana. Sateella sataa lunta, ja muutenkin leijailee
+  kevyttä lumisadetta. Pakkaspäivänä lumi kimaltelee.
+- Kaikki talven sisältö liittyy talvikalastukseen:
+  - Jäällä istuu kuusi pilkkijää kairanreikiensä äärellä, ja välillä joku saa ahvenen, kiisken tai särjen.
+    Padon purkamisen jälkeen pilkkiin voi tulla myös taimen. Rannan lähellä istuville voi jutella.
+  - Mökkiläisillä on talvirepliikit pilkkimisestä. Saappo on vaihtanut veneen moottorikelkkaan, ja veneet ovat talviteloilla.
+  - Kakkarainen sitoo talvella pilkkejä ja morreja, ja kojun kyltissä lukee KAKKARAISEN PILKIT.
+  - Sääilmoitukset kertovat pilkkijöistä: lumisateella ahvenet syövät.
+- Joulukuussa joulupukki lentää poronsa kanssa taivaan poikki noin puolen minuutin välein, ja kulkuset kilisevät.
+  Pilkkijöillä ja mökkiläisillä on jouluisia repliikkejä.
+
 ## 6. Epilogi: "Vuodet kuluvat"
 
 > **Tila: toteutettu** (`js/epilogi.js`). Koskijuhlat alkavat heti padon purun jälkeen. Aikahypyt käynnistyvät oman luostarin johtajalta. Vuonna 1 koskien yli tulee silta, ja vuosina 3 ja 5 pohjoisrannalle nousee koskikylä. Padon purkupäivän lehden otsikko on nyt "Pato on purettu – taimen nousee taas Jukoveteen", ja otsikko "Kosket vapaina – kukaan ei muista vastustaneensa" siirtyi viiden vuoden lehteen. Maakunnan kassan luvut ovat pelin omia, kuvitteellisia lukuja.

@@ -32,6 +32,7 @@ const STY = {
 /* ---------------- Piirtofunktiot ---------------- */
 function drawTile(c,x,y,t,time){
   const px=x*T,py=y*T,h=hash(x,y);
+  if(WINTER_ON&&winterTile(c,x,y,t,time,px,py,h))return;   // talvella lunta ja jäätä (js/talvi.js)
   const grass=()=>{
     c.fillStyle=h<0.5?'#5f9341':'#5a8d3d';c.fillRect(px,py,T+1,T+1);
     c.fillStyle='rgba(255,255,255,.07)';c.fillRect(px+(h*997%1)*26,py+(h*131%1)*26,3,3);
@@ -93,6 +94,7 @@ function drawBuilding(c,b){
   c.fillStyle=st.wall;c.fillRect(x,y+roofH,w,wallH);
   c.fillStyle=st.roof;c.fillRect(x-3,y,w+6,roofH+2);
   c.fillStyle=st.ridge;c.fillRect(x-3,y+roofH/2-1,w+6,3);
+  if(WINTER_ON)roofSnow(c,x,y,w,roofH);
   // ovi ja ikkunat
   c.fillStyle='#3b2a1c';c.fillRect(x+w/2-6,y+roofH+4,12,wallH-4);
   c.fillStyle=b.style==='plant'?'#cfe3f0':'#f7e7a1';
@@ -263,7 +265,7 @@ function render(time){
   // hahmot y-järjestyksessä
   const actors=activeNpcs().map(n=>({y:feet(n.id).y,draw:()=>{const f=feet(n.id);n.draw?n.draw(ctx,n,f,time):drawPerson(ctx,f.x,f.y,n.look,n.dir,0);}}));
   actors.push({y:P.y,draw:()=>{
-    if(P.onWater){ctx.fillStyle='#7a4a24';ctx.beginPath();ctx.ellipse(P.x,P.y-4,16,8,0,0,7);ctx.fill();ctx.fillStyle='#a8743c';ctx.beginPath();ctx.ellipse(P.x,P.y-5,13,6,0,0,7);ctx.fill();
+    if(P.onWater&&!iceAt(P.x,P.y-2)){ctx.fillStyle='#7a4a24';ctx.beginPath();ctx.ellipse(P.x,P.y-4,16,8,0,0,7);ctx.fill();ctx.fillStyle='#a8743c';ctx.beginPath();ctx.ellipse(P.x,P.y-5,13,6,0,0,7);ctx.fill();
       ctx.save();ctx.beginPath();ctx.rect(P.x-20,P.y-40,40,34);ctx.clip();drawPerson(ctx,P.x,P.y-4,HERO().look,P.dir,0);ctx.restore();
       ctx.strokeStyle='#5a3a1a';ctx.lineWidth=2;const a=Math.sin(P.walk*0.6)*5;ctx.beginPath();ctx.moveTo(P.x-12,P.y-8);ctx.lineTo(P.x-22,P.y-4+a);ctx.moveTo(P.x+12,P.y-8);ctx.lineTo(P.x+22,P.y-4+a);ctx.stroke();}
     else drawPerson(ctx,P.x,P.y,HERO().look,P.dir,P.walk);

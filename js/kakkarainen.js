@@ -49,7 +49,12 @@ function kakkarainenTalk(){
     :(S.epi||0)>=3?'Nostin hintaa kahdesti. Jono piteni molemmilla kerroilla.'
     :f.damDown?'Taimen nousee! Nyt jono ulottuu melkein luostarille asti. No, melkein majatalolle.'
     :'Nykyään perhoillani kalastetaan muualla, koska Pattoon kosket ovat padon alla. Jos kosket vapautuvat, ostajia tulee vielä enemmän.');
+  if(WINTER_ON)lines.push('Talvella sidon pilkkejä ja morreja. Jono seisoo silti pihalla pakkasessa. Ostajat sanovat, että se kuuluu elämykseen.');
   say(NAMES.kakkarainen,lines,()=>choose(NAMES.kakkarainen,'Mitä asiaa?',[
+    ...(WINTER_ON?[{label:'🎣 Kysy pilkeistä',onPick:()=>say(NAMES.kakkarainen,[
+      'Hyvä pilkki on kuin hyvä perho: siinä on yksi salaisuus.',
+      'Ahven ei katso hintaa. Ostajat katsovat. Siksi hinta on korkea.',
+    ])}]:[]),
     {label:'🪶 Kysy perhoista',onPick:()=>say(NAMES.kakkarainen,[
       'Huippuperhossa on oravanhäntää, sorsan sulkaa ja yksi salaisuus.',
       'Salaisuus pysyy salaisuutena. Edes vaimo ei tiedä. Hän luulee, että se on oravanhäntä.',
@@ -120,7 +125,7 @@ function drawKakkarainen(c,n,f,time){
   c.fillStyle='#f3efe4';c.fillRect(tx-27,ty-34,54,13);c.strokeStyle='#5a3a1a';c.lineWidth=1;c.strokeRect(tx-27,ty-34,54,13);
   c.fillStyle='#5a3a1a';c.fillRect(tx-1,ty-21,2,13);
   c.fillStyle='#3a2a18';c.font='bold 6px sans-serif';c.textAlign='center';
-  c.fillText('KAKKARAISEN',tx,ty-28);c.fillText('PERHOT',tx,ty-23);
+  c.fillText('KAKKARAISEN',tx,ty-28);c.fillText(WINTER_ON?'PILKIT':'PERHOT',tx,ty-23);
 }
 
 function drawFlyQueue(c,time){

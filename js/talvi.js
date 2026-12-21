@@ -22,6 +22,18 @@ function seasonRefresh(){
   XMAS_ON=m==='joulu'||(WINTER_ON&&m!=='talvi'&&mo===11);
   applySeasonWeather();
   const b=document.getElementById('mSeason');if(b)b.textContent=seasonLabel();
+  const t=document.getElementById('titleSeason');if(t)t.textContent=seasonLabel();
+  const h=document.getElementById('seasonBtn');if(h)h.textContent=XMAS_ON?'🎄':WINTER_ON?'❄️':'🌻';
+}
+// Kesä/talvi-nappi: vaihtaa kesän ja talven välillä. Jos valinta osuu samaan kuin
+// päivämäärän mukainen vuodenaika, palataan automaattiseen tilaan.
+function seasonToggle(){
+  const mo=new Date().getMonth(),autoWinter=mo===11||mo<=1;
+  const want=!WINTER_ON;                       // talvi päälle vai pois
+  localStorage.setItem(SEASON_KEY,want===autoWinter?'auto':want?'talvi':'kesa');
+  seasonRefresh();
+  if(XMAS_ON)SANTA.next=1.5;
+  if(typeof S!=='undefined'&&S)toast(seasonLabel());
 }
 function seasonLabel(){
   const m=seasonMode();
@@ -395,3 +407,5 @@ Object.assign(AREAS.jukonen,(()=>{
 })());
 
 seasonRefresh();
+document.getElementById('seasonBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();seasonToggle();});
+document.getElementById('titleSeason').onclick=()=>{const m=SEASON_MODES[(SEASON_MODES.indexOf(seasonMode())+1)%SEASON_MODES.length];localStorage.setItem(SEASON_KEY,m);seasonRefresh();};

@@ -123,7 +123,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;margin:0 0 4px;col
 
 /* Äänipainike HUDissa */
 #hudBtns{display:flex;gap:6px}
-#muteBtn,#ftBtn,#wxBtn,#menuBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
+#muteBtn,#ftBtn,#wxBtn,#menuBtn,#seasonBtn{pointer-events:auto;cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;color:inherit;border:0}
 #ftBtn{font-size:22px;padding:6px 10px}
 
 /* Tehtäväruutua voi napauttaa: hahmo lähtee kohti tavoitetta */

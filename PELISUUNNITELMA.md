@@ -155,6 +155,8 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
 - Luhuvaiset jääsukeltavat. Toinen sukeltaa avannosta jään alle, ja toinen pitää rannalla turvaköydestä kiinni. Avannosta nousee kuplia, ja sukeltaja nousee pintaan ja kiipeää ylös.
 - Tubettaja Etsijä Man ui Luhuvaisten lahden uintiavannossa ja kuvaa videota jalustalla olevalla puhelimella. Hän pulahtaa välillä pinnan alle ja puhuu kameralle ("Moikka kaikki!", "Brrr!").
   Kun hänen kanssaan puhuu, voi tervehtiä kameralle. Ensimmäisellä kerralla pelaaja pääsee videolle sanomaan "Vapaat kosket!" (+1 kannatus). (js/etsija.js)
+- Kesä/talvi-nappi yläkulmassa (🌻 kesä, ❄️ talvi, 🎄 joulu) vaihtaa kesän ja talven välillä. Oletuksena vuodenaika määräytyy päivämäärän mukaan, ja kun valinta osuu taas päivämäärän mukaiseen vuodenaikaan, peli palaa automaattiseen tilaan.
+  Alkuruudulla ja valikossa vuodenaikanappi kiertää: automaattinen, talvi, joulu ja kesä.
 - Talvella kukaan ei puhu soutamisesta tai veneistä. Eero antaa airojen sijaan jäänaskalit (🧊), ja tehtävä on kävellä jään yli erakon saarelle.
   Erakko Suni, mökkiläisten tervehdykset ja juonirepliikit sekä sääkommentit on vaihdettu talveen sopiviksi: jäätä, kelkkaa, pilkkiä ja avantoa.
 

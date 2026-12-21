@@ -1,13 +1,13 @@
 'use strict';
 /* =========================================================================
-   Tubettaja Etsijä man avannossa (talvella)
-   - Luhuvaisten lahden rannassa on uintiavanto tikkaineen. Etsijä man ui siinä
+   Tubettaja Etsijä Man avannossa (talvella)
+   - Luhuvaisten lahden rannassa on uintiavanto tikkaineen. Etsijä Man ui siinä
      ja kuvaa videota jalustalla olevalla puhelimella (punainen nauhoitusvalo).
    - Hän pulahtaa välillä pinnan alle ja nousee puhkuen. Puhekuplat puhuvat kameralle.
    - Puhuessa voi tervehtiä kameralle: ensimmäisellä kerralla pääsee videolle (+1 kannatus).
    ========================================================================= */
 J_SPOTS.etsija=[50,15];
-NAMES.etsija='Tubettaja Etsijä man';
+NAMES.etsija='Tubettaja Etsijä Man';
 LOOKS.etsija={robe:'#c0262a',hat:'cap',hatC:'#1a1a1a'};
 PLACES.jukonen.push({id:'etsija',name:'Uintiavanto',x:50,y:15});
 
@@ -22,7 +22,7 @@ function etsijaTalk(){
   const f=S.f,first=!f.etsijaSeen;f.etsijaSeen=true;
   ETSIJA.bubble=null;ETSIJA.dive=0;
   const lines=first?[
-    'Moikka kaikki, täällä Etsijä man! Tänään uidaan Jukoveden avannossa.',
+    'Moikka kaikki, täällä Etsijä Man! Tänään uidaan Jukoveden avannossa.',
     'Ai, hei! Olet just kuvassa. Ei haittaa, katsojat tykkää yllätyksistä.',
   ]:[];
   lines.push(f.damDown?'Kuulin, että Pattoon pato purettiin. Seuraava video kuvataan koskella. Siellä vesi ainakin liikkuu.'
@@ -40,7 +40,7 @@ function etsijaCamera(){
   say(NAMES.etsija,[
     [hn(),'Terveisiä kaikille! Vapaat kosket!'],
     'Vapaat kosket! Kuulitte sen, kaikki. Laitan tämän videon alkuun.',
-  ],()=>{S.f.etsijaVideo=true;sfx.win();toast(`📹 Pääsit Etsijä manin videolle · ${addSupport(1)}`);save();updateHud();});
+  ],()=>{S.f.etsijaVideo=true;sfx.win();toast(`📹 Pääsit Etsijä Manin videolle · ${addSupport(1)}`);save();updateHud();});
 }
 
 function etsijaUpdate(dt){
@@ -79,7 +79,7 @@ function drawEtsija(c,n,f,time){
   c.moveTo(px,py-14);c.lineTo(px-5,py);c.moveTo(px,py-14);c.lineTo(px+5,py);c.moveTo(px,py-14);c.lineTo(px,py+1);c.stroke();
   c.fillStyle='#1a1a1a';c.fillRect(px-4,py-22,8,9);c.fillStyle='#5a8ab0';c.fillRect(px-3,py-21,6,7);
   if(Math.sin(time*5)>0){c.fillStyle='#e02020';c.beginPath();c.arc(px+3,py-23,1.5,0,7);c.fill();}
-  // Etsijä man: pää ja hartiat vedessä; pulahtaessa painuu pinnan alle
+  // Etsijä Man: pää ja hartiat vedessä; pulahtaessa painuu pinnan alle
   const d=ETSIJA.dive,sink=d>0?Math.sin(Math.min(1,(2.2-d)/2.2)*Math.PI)*16:0,bob=Math.sin(time*2.2)*1.2;
   c.save();c.beginPath();c.rect(hx-16,hy-50,32,52);c.clip();
   drawPerson(c,hx,hy+14+sink+bob,n.look,n.dir,0);

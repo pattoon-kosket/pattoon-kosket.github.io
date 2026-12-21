@@ -200,7 +200,7 @@ function drawMokki(c,n,f,time){
     if(n.id==='luhuvaiset'&&typeof festOn==='function'&&festOn())return;   // juhlissa Luhuvaiset sukeltavat koskessa
     drawPerson(c,f.x,f.y,n.look,n.dir,0);
     if(n.id==='joutsen')drawGuitar(c,n,f,time);
-    if(n.id==='luhuvaiset')drawPerson(c,f.x+16,f.y+2,{robe:'#1a2a3a',hat:'helmet',hatC:'#e0b43a'},n.dir,0);   // pariskunnan toinen
+    if(n.id==='luhuvaiset'){if(talvella())drawAvantoDive(c,f,time);else drawPerson(c,f.x+16,f.y+2,{robe:'#1a2a3a',hat:'helmet',hatC:'#e0b43a'},n.dir,0);}   // pariskunnan toinen (talvella avannossa)
   }
   if(n.waveT>0){                                                   // vilkuttava käsi
     const y0=st&&st.mode==='lake'?f.y-4:f.y,sw=Math.sin(time*14)*4;

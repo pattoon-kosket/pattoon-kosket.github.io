@@ -286,7 +286,7 @@ const WINTER_LINES={
   joutsen:   'Vahvistin ei tykkää pakkasesta, mutta soitan silti. Talviblues. Pilkkijät naputtavat tahtia jäähän.',
   savolainen:'Koera haukkuu pilkkireikää. Se luulee, että siellä on metso.',
   marski:    'Banderolli jäätyi tankoon. VAPAAT KOSKET lukee silti, vaikka järvi on jäässä.',
-  luhuvaiset:'Sukellus on talvella tauolla. Nyt käydään avannossa, saunassa ja välillä pilkillä.',
+  luhuvaiset:'Jääsukellus on parasta. Toinen sukeltaa avannosta, toinen pitää köydestä kiinni. Vuoroa vaihdetaan, kun kahvi jäähtyy.',
   jussi:     'Uistin on talviteloilla, pilkki jäällä. Ahvenia tulee. Taimenen pyydän sitten, kun pato on purettu.',
   tikari:    'Kairasin reiän jokaiselle kylän lapselle. Pilkkikisat ovat lauantaina.',
   outilainen:'Jäätä on kolmekymmentä senttiä. Mittasin. Kahdesti.',
@@ -296,7 +296,7 @@ const WINTER_GREET={
   putti:['Terve, veli! Kulje varovasti jäällä!','Päevee, sisar! Tule kahville saareen, jäätä pitkin pääsee!'],
   huiska:['Terve, veli! Pilkki on jäällä.','Päevee, sisar! Vihreästä pilkkituolista minut tunnistaa.'],
   saappo:['Hoi, veli! Väistä, kelkka tulloo!','Hei, sisar! Kelkan kyytiin, jos uskallat!'],
-  luhuvaiset:['Terve, veli! Myö tultiin just avannosta!','Päevee, sisar! Avanto on tänään raikas!'],
+  luhuvaiset:['Terve, veli! Toinen meistä on just jään alla!','Päevee, sisar! Jään alla on tänään kirkasta!'],
   jussi:['Päevee, veli! Taimenta en oo pilkkiin saanu vuosikymmeniin, mutta kun pato lähtee…',
          'Päevee, sisar! Taimenta en oo pilkkiin saanu vuosikymmeniin, mutta kun pato lähtee…'],
 };
@@ -304,14 +304,50 @@ const WINTER_STAGE={
   putti:{1:'Avomies sanoo, että jos Pieleksakin kääntyy, hän luistelee mantereelle ilosta. Toivottavasti ei tarvi.'},
   saappo:{0:'Saappo Hullonen, päevee! Ajelen tässä moottorikelkalla. Kaloja ei tule, mutta bensaa kuluu.',
           3:'Ajoin kelkalla koskien rantaan! Taimen hyppäsi sulasta koskesta kelkan yli. Tai sitten se olin minä.'},
-  luhuvaiset:{0:'Myö ollaan Luhuvaiset. Kesällä sukelletaan, talvella käydään avannossa. Järven pohjassa on paljon kiviä ja vähän kaloja.',
-              1:'Kesällä sukellettiin padon juurelle. Siellä taimen odottaa, mutta ovi on kiinni.',
-              2:'Kun jäät lähtee ja pato lähtee, sukelletaan ensimmäisinä koskeen. Kypärät on jo ostettu.',
-              3:'Kävimme katsomassa sulaa koskea. Keväällä sukelletaan sinne ensimmäisinä.'},
+  luhuvaiset:{0:'Myö ollaan Luhuvaiset. Talvella sukelletaan avannosta jään alle. Järven pohjassa on paljon kiviä ja vähän kaloja.',
+              1:'Jään alla näkee kauas. Padon suunnalta ei tule yhtään taimenta. Ovi on kiinni.',
+              2:'Kun jäät lähtee ja pato lähtee, sukelletaan ensimmäisinä koskeen. Siihen asti avannosta.',
+              3:'Jään alla ui taimen! Se meni kohti koskea niin kuin olisi menossa kotiin.'},
   jussi:{0:'Jussi Ulappa, eläkeläinen. Talvet teen halkoja ja pilkin. Halkoja syntyy, kaloja ei.',
          1:'Pilkin koko aamun. Sain kaksi kiiskeä ja yhden kumisaappaan.',
          2:'Teroitin moottorisahan ja kairan samana päivänä. Kumpikin on valmis.'},
 };
+/* ---------------- Luhuvaisten jääsukellus ----------------
+   Toinen Luhuvaisista sukeltaa avannosta jään alle, toinen pitää rannalla turvaköydestä kiinni.
+   Kierto: valmistautuu reunalla, hyppää, on jään alla (kuplia), nousee pintaan ja kiipeää ylös. */
+const AVANTO={x:51.6*T,y:17.4*T,cycle:16,lastPhase:''};
+function avantoPhase(time){
+  const k=time%AVANTO.cycle;
+  return k<3?['reuna',k]:k<3.6?['hyppy',k-3]:k<11?['alla',k-3.6]:k<13?['pinta',k-11]:k<14.2?['nousu',k-13]:['reuna',k-14.2];
+}
+function drawAvantoDive(c,f,time){
+  const hx=AVANTO.x,hy=AVANTO.y,[ph,t]=avantoPhase(time);
+  // avanto: lumireunat ja tumma vesi
+  c.fillStyle='#f3f7fa';c.beginPath();c.ellipse(hx,hy+1,17,8,0,0,7);c.fill();
+  c.fillStyle='#cfdde6';c.beginPath();c.ellipse(hx,hy+2,14,6,0,0,7);c.fill();
+  c.fillStyle='#173246';c.beginPath();c.ellipse(hx,hy+2,11,4.5,0,0,7);c.fill();
+  // turvaköysi rannalla seisovalta avantoon
+  const dx=ph==='alla'?hx+Math.sin(time*1.3)*3:hx+(ph==='reuna'||ph==='nousu'?10:0);
+  c.strokeStyle='#e0b43a';c.lineWidth=1;c.beginPath();c.moveTo(f.x+7,f.y-12);
+  c.quadraticCurveTo((f.x+dx)/2,hy+8,dx,ph==='alla'?hy+2:hy-8);c.stroke();
+  const diver={robe:'#1a2a3a',hat:'helmet',hatC:'#e0b43a'};
+  if(ph==='reuna'){drawPerson(c,hx+12,hy-2,diver,'left',0);
+    c.fillStyle='#3a6a8a';c.fillRect(hx+15,hy-21,4,9);}                         // happipullo
+  else if(ph==='hyppy'){const y=hy-2+t*t*40;c.save();c.beginPath();c.rect(hx-30,hy-60,60,58+t*2);c.clip();
+    drawPerson(c,hx+12-t*18,y-Math.sin(t*5)*8,diver,'left',0);c.restore();}
+  else if(ph==='alla'){for(let i=0;i<3;i++){const b=((time*0.9+i*0.33)%1);
+    c.fillStyle=`rgba(220,240,255,${0.8-b*0.6})`;c.beginPath();c.arc(hx-4+i*4+Math.sin(time*3+i)*1.5,hy+2-b*2,1.2+b*0.8,0,7);c.fill();}}
+  else if(ph==='pinta'){c.save();c.beginPath();c.rect(hx-14,hy-40,28,41);c.clip();
+    drawPerson(c,hx,hy+16-Math.min(1,t*2)*4,diver,'down',0);c.restore();
+    if(t>0.6){const sw=Math.sin(time*12)*3;c.strokeStyle=diver.robe;c.lineWidth=3;c.beginPath();c.moveTo(hx+5,hy-4);c.lineTo(hx+9+sw,hy-14);c.stroke();}}
+  else if(ph==='nousu'){c.save();c.beginPath();c.rect(hx-20,hy-50,50,51);c.clip();drawPerson(c,hx+t*10,hy+12-t*14,diver,'right',time*8);c.restore();}
+  // roiskeet ja ääni vaiheen vaihtuessa
+  if(ph!==AVANTO.lastPhase){
+    if(ph==='alla'||ph==='pinta'){burst(hx,hy,'#dcecf6',ph==='alla'?10:6);
+      if(Math.hypot(hx-P.x,hy-P.y)<10*T&&typeof noiseBurst==='function'&&sndReady())noiseBurst(ph==='alla'?0.35:0.2,{vol:0.12,type:'lowpass',f:900});}
+    AVANTO.lastPhase=ph;
+  }
+}
 const baseMokkiTalk=mokkiTalk;
 mokkiTalk=function(id){
   const fest=typeof festOn==='function'&&festOn();

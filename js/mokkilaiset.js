@@ -150,7 +150,7 @@ function mokkiUpdate(dt){
     if(n.cool>0)n.cool-=dt;
     const f=feet(n.id),d=Math.hypot(f.x-P.x,f.y-P.y);
     if(d<5*T&&d>1.2*T&&!(n.cool>0)&&!dlg&&!uiBlocked()){
-      n.waveT=3.2;n.cool=30;n.bubble=MOKKI[n.id].g[S.hero==='munkki'?0:1];
+      n.waveT=3.2;n.cool=30;n.bubble=((talvella()&&WINTER_GREET[n.id])||MOKKI[n.id].g)[S.hero==='munkki'?0:1];
       if(!S.waved[n.id]){
         S.waved[n.id]=true;
         const k=MOKKI_IDS.filter(i=>S.waved[i]).length;
@@ -174,11 +174,12 @@ function mokkiUpdate(dt){
 function mokkiTalk(id){
   const n=NPCS.find(n=>n.id===id);if(n){n.waveT=0;n.bubble=null;}
   if(id==='joutsen')sfx.riff();
-  const wl=WEATHER_LINES[weather()];
+  const wl=talvella()?null:WEATHER_LINES[weather()];
   const fest=typeof festOn==='function'&&festOn()?FEST_LINES[id]:null;
   const epi=S.epi&&EPI_LINES[S.epi]?EPI_LINES[S.epi][id]:null;
   if(id==='jussi'&&typeof festOn==='function'&&festOn())return say(NAMES[id],[S.f.taimen?'TAIMEN! Ensimmäinen vuosikymmeniin! Tämän kokoinen! No, vähän pienempi. Mutta taimen!':'Uistin on koskien alapuolella. Tänään se nappaa, minä tunnen sen.']);
-  say(NAMES[id],[fest||epi||(wl&&wl[id])||MOKKI[id].lines[mokkiStage()]]);
+  const wst=talvella()&&WINTER_STAGE[id]&&WINTER_STAGE[id][mokkiStage()];
+  say(NAMES[id],[fest||epi||(wl&&wl[id])||wst||MOKKI[id].lines[mokkiStage()]]);
 }
 
 /* ---------------- Piirto ---------------- */

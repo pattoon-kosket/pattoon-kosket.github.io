@@ -13,7 +13,7 @@ function objective(){
     if(f.verkkoQuest)return{t:'Etsi Eeron verkko läntiseltä hiekkarannalta',g:'verkko'};
     return{t:'Etsi kalastaja Eero Pattoon laiturilta',g:'eero'};
   }
-  if(!f.kartta&&!f.tutkimus)return{t:'Soua erakon saarelle. Astu veteen laiturilta.',g:'erakko'};
+  if(!f.kartta&&!f.tutkimus)return{t:talvella()?'Kävele jään yli erakon saarelle. Astu jäälle laiturilta.':'Soua erakon saarelle. Astu veteen laiturilta.',g:'erakko'};
   if(!f.tutkimus)return{t:'Vie uittokartta biologi Sannalle padon alapuolelle',g:'sanna'};
   if(!f.kierros&&!f.adressi&&!f.lupa)return{t:'Vie tutkimus kunnanjohtajalle kunnantalolle',g:'johtaja'};
   if(!f.lupa){
@@ -30,7 +30,7 @@ function objective(){
 function inventory(){
   const f=S.f,i=[];
   if(f.verkko&&!f.airot)i.push('🥅');
-  if(f.airot)i.push('🛶');
+  if(f.airot)i.push(talvella()?'🧊':'🛶');
   if(f.kartta&&!f.tutkimus)i.push('🗺️');
   if(f.tutkimus&&!f.adressi&&!f.kierros)i.push('📄');
   if(f.adressi&&!f.lupa)i.push('📜');
@@ -72,31 +72,33 @@ function abbotTalk(id){
   }
 }
 
+// Talvella järvi on jäässä: soutamisen sijaan kuljetaan jäällä (talvi.js asettaa WINTER_ON)
+function talvella(){return typeof WINTER_ON!=='undefined'&&WINTER_ON;}
 const J_NPCS=[
   {id:'igumeni',talk:()=>abbotTalk('igumeni'),important:()=>!S.f.intro&&!S.f.verkkoQuest&&S.hero==='munkki'},
   {id:'igumenia',talk:()=>abbotTalk('igumenia'),important:()=>!S.f.intro&&!S.f.verkkoQuest&&S.hero==='nunna'},
   {id:'eero',important:()=>!S.f.airot&&(!S.f.verkkoQuest||S.f.verkko),talk:()=>{
     const f=S.f;
-    if(f.airot)return say(NAMES.eero,['Hyvää soutua! Erakon saari on keskellä selkää, pohjoisessa.']);
+    if(f.airot)return say(NAMES.eero,[talvella()?'Hyvää matkaa jäällä! Erakon saari on keskellä selkää, pohjoisessa. Padon luo älä mene, siellä on sulaa.':'Hyvää soutua! Erakon saari on keskellä selkää, pohjoisessa.']);
     if(f.verkko)return say(NAMES.eero,[
       f.verkkoQuest?'Siinähän se on! Kiitos.':'Hei, tuohan on minun verkkoni! Mistä sen löysit?',
       'Patoa purkamaan, sanot? Sitä olen odottanut koko ikäni.',
-      'Tässä airot. Vene on laiturissa. Astu laiturin päästä veteen, niin pääset soutamaan.',
+      talvella()?'Tässä jäänaskalit. Jää kantaa, kolmekymmentä senttiä. Astu laiturin päästä jäälle, niin pääset kävelemään selälle.':'Tässä airot. Vene on laiturissa. Astu laiturin päästä veteen, niin pääset soutamaan.',
       'Jukoveden saarella asuu vanha erakko. Hänellä kuulemma on vanhat uittokartat, joissa näkyy virran alkuperäiset kutupaikat.',
-    ],()=>{f.airot=true;f.intro=true;toast('🛶 Sait airot! Voit nyt soutaa.');});
+    ],()=>{f.airot=true;f.intro=true;toast(talvella()?'🧊 Sait jäänaskalit! Voit nyt kulkea jäällä.':'🛶 Sait airot! Voit nyt soutaa.');});
     if(!f.verkkoQuest)return say(NAMES.eero,[
       'Päivää! Luostarista tulet, näkyy.',
-      [hn(),'Tarvitsen venettä. Aion saada Pattoon padon purettua.'],
-      'Hah! No sitä olen odottanut koko ikäni. Mutta ensin: myrsky vei verkkoni.',
-      'Se ajautui varmaan läntiselle hiekkarannalle, Matin mökin pohjoispuolelle. Tuo se takaisin, niin lainaan veneeni.',
+      [hn(),talvella()?'Tarvitsen jäänaskalit. Aion saada Pattoon padon purettua.':'Tarvitsen venettä. Aion saada Pattoon padon purettua.'],
+      talvella()?'Hah! No sitä olen odottanut koko ikäni. Mutta ensin: syysmyrsky vei verkkoni ennen jäitä.':'Hah! No sitä olen odottanut koko ikäni. Mutta ensin: myrsky vei verkkoni.',
+      talvella()?'Se ajautui varmaan läntiselle hiekkarannalle, Matin mökin pohjoispuolelle. Tuo se takaisin, niin lainaan naskalini.':'Se ajautui varmaan läntiselle hiekkarannalle, Matin mökin pohjoispuolelle. Tuo se takaisin, niin lainaan veneeni.',
     ],()=>{f.verkkoQuest=true;f.intro=true;});
-    say(NAMES.eero,['Verkko on läntisellä rannalla. Ei se itsestään takaisin ui.']);
+    say(NAMES.eero,[talvella()?'Verkko on läntisellä rannalla, lumen alla. Ei se itsestään takaisin tule.':'Verkko on läntisellä rannalla. Ei se itsestään takaisin ui.']);
   }},
   {id:'erakko',important:()=>S.f.airot&&!S.f.kartta&&!S.f.tutkimus,talk:()=>{
     const f=S.f;
     if(f.kartta||f.tutkimus)return say(NAMES.erakko,['Virta muistaa kyllä tiensä, kun sille annetaan tilaa.']);
     say(NAMES.erakko,[
-      'Harvoin tänne kukaan soutaa. Istu hetkeksi.',
+      talvella()?'Harvoin tänne kukaan tulee, talvella vielä harvemmin. Istu hetkeksi, tee on kuumaa.':'Harvoin tänne kukaan soutaa. Istu hetkeksi.',
       'Padon purku, sanot? Minä muistan virran ennen patoa. Koski kuohui, ja taimenet hyppivät kuin hopea.',
       'Ota tämä vanha uittokartta. Siihen on merkitty virran kivikot ja kutusoraikot.',
       'Vie se biologille. Paperit puhuvat kunnalle paremmin kuin vanhan miehen muistot.',

@@ -152,6 +152,8 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
   - Sääilmoitukset kertovat pilkkijöistä: lumisateella ahvenet syövät.
 - Joulukuussa joulupukki lentää poronsa kanssa taivaan poikki noin puolen minuutin välein, ja kulkuset kilisevät.
   Pilkkijöillä ja mökkiläisillä on jouluisia repliikkejä.
+- Talvella kukaan ei puhu soutamisesta tai veneistä. Eero antaa airojen sijaan jäänaskalit (🧊), ja tehtävä on kävellä jään yli erakon saarelle.
+  Erakko Suni, mökkiläisten tervehdykset ja juonirepliikit sekä sääkommentit on vaihdettu talveen sopiviksi: jäätä, kelkkaa, pilkkiä ja avantoa.
 
 ## 6. Epilogi: "Vuodet kuluvat"
 

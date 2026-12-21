@@ -291,6 +291,27 @@ const WINTER_LINES={
   tikari:    'Kairasin reiän jokaiselle kylän lapselle. Pilkkikisat ovat lauantaina.',
   outilainen:'Jäätä on kolmekymmentä senttiä. Mittasin. Kahdesti.',
 };
+// Talvella tervehdykset ja juonirepliikit eivät puhu soutamisesta, veneistä tai sukeltamisesta
+const WINTER_GREET={
+  putti:['Terve, veli! Kulje varovasti jäällä!','Päevee, sisar! Tule kahville saareen, jäätä pitkin pääsee!'],
+  huiska:['Terve, veli! Pilkki on jäällä.','Päevee, sisar! Vihreästä pilkkituolista minut tunnistaa.'],
+  saappo:['Hoi, veli! Väistä, kelkka tulloo!','Hei, sisar! Kelkan kyytiin, jos uskallat!'],
+  luhuvaiset:['Terve, veli! Myö tultiin just avannosta!','Päevee, sisar! Avanto on tänään raikas!'],
+  jussi:['Päevee, veli! Taimenta en oo pilkkiin saanu vuosikymmeniin, mutta kun pato lähtee…',
+         'Päevee, sisar! Taimenta en oo pilkkiin saanu vuosikymmeniin, mutta kun pato lähtee…'],
+};
+const WINTER_STAGE={
+  putti:{1:'Avomies sanoo, että jos Pieleksakin kääntyy, hän luistelee mantereelle ilosta. Toivottavasti ei tarvi.'},
+  saappo:{0:'Saappo Hullonen, päevee! Ajelen tässä moottorikelkalla. Kaloja ei tule, mutta bensaa kuluu.',
+          3:'Ajoin kelkalla koskien rantaan! Taimen hyppäsi sulasta koskesta kelkan yli. Tai sitten se olin minä.'},
+  luhuvaiset:{0:'Myö ollaan Luhuvaiset. Kesällä sukelletaan, talvella käydään avannossa. Järven pohjassa on paljon kiviä ja vähän kaloja.',
+              1:'Kesällä sukellettiin padon juurelle. Siellä taimen odottaa, mutta ovi on kiinni.',
+              2:'Kun jäät lähtee ja pato lähtee, sukelletaan ensimmäisinä koskeen. Kypärät on jo ostettu.',
+              3:'Kävimme katsomassa sulaa koskea. Keväällä sukelletaan sinne ensimmäisinä.'},
+  jussi:{0:'Jussi Ulappa, eläkeläinen. Talvet teen halkoja ja pilkin. Halkoja syntyy, kaloja ei.',
+         1:'Pilkin koko aamun. Sain kaksi kiiskeä ja yhden kumisaappaan.',
+         2:'Teroitin moottorisahan ja kairan samana päivänä. Kumpikin on valmis.'},
+};
 const baseMokkiTalk=mokkiTalk;
 mokkiTalk=function(id){
   const fest=typeof festOn==='function'&&festOn();

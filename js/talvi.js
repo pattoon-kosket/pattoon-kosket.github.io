@@ -369,6 +369,7 @@ mokkiTalk=function(id){
   let line=WINTER_LINES[id]||PILKKI_LINES[0];
   if(id==='jussi'&&S.f.damDown)line='Talvitaimen pilkkiin! Pato on purettu, ja taimen on palannut. Joulukalaksi tämä ei mene, tämä menee seinälle.';
   if(XMAS_ON&&Math.random()<0.4)line=pick(XMAS_LINES);
+  if(id==='joutsen'&&XMAS_ON)line=pick(['Joulun aikaan soitan Kulkusia. Bluesina tietysti. Kulkuset kilisee ja kitara ulvoo.','Kulkuset on vanhin joulublues, jonka tiedän. Siinä on neljä sointua. Joululahjaksi yksi ylimääräinen.']);
   say(NAMES[id],[line]);
 };
 

@@ -157,6 +157,7 @@ Veli Paavalin repliikki: **"Single malt, veljeni. Ei mikään sekoitus."**
   Kun hänen kanssaan puhuu, voi tervehtiä kameralle. Ensimmäisellä kerralla pelaaja pääsee videolle sanomaan "Vapaat kosket!" (+1 kannatus). (js/etsija.js)
 - Kesä/talvi-nappi yläkulmassa (🌻 kesä, ❄️ talvi, 🎄 joulu) vaihtaa kesän ja talven välillä. Oletuksena vuodenaika määräytyy päivämäärän mukaan, ja kun valinta osuu taas päivämäärän mukaiseen vuodenaikaan, peli palaa automaattiseen tilaan.
   Alkuruudulla ja valikossa vuodenaikanappi kiertää: automaattinen, talvi, joulu ja kesä.
+- Joulun aikaan Joutsen soittaa Kulkusia (Jingle Bells, 1857, tekijänoikeudeton) shuffle-bluesina E-duurissa. Komppina on neljä sointua, ja kulkuset kilisevät neljäsosilla. Joutsenella on jouluiset repliikit.
 - Talvella kukaan ei puhu soutamisesta tai veneistä. Eero antaa airojen sijaan jäänaskalit (🧊), ja tehtävä on kävellä jään yli erakon saarelle.
   Erakko Suni, mökkiläisten tervehdykset ja juonirepliikit sekä sääkommentit on vaihdettu talveen sopiviksi: jäätä, kelkkaa, pilkkiä ja avantoa.
 

@@ -166,7 +166,7 @@ function mokkiUpdate(dt){
   const talking=dlg&&dlg.name===NAMES.joutsen;
   const plays=jd<14*T&&weather()!=='ukkonen'&&!talking;
   if(jn)jn.playing=plays;
-  const song=S.f.damDown?'koski':'osinko';
+  const song=typeof XMAS_ON!=='undefined'&&XMAS_ON?'kulkuset':S.f.damDown?'koski':'osinko';
   if(plays&&!S.f['blues_'+song]){S.f['blues_'+song]=true;toast(`🎸 Joutsen soittaa ${BLUES_SONGS[song].name} lammen rannalla`);}
   if(plays)bluesTick(song,Math.min(1,1.3-jd/(14*T)));else bluesStop();
 }

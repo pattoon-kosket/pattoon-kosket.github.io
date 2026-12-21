@@ -127,6 +127,14 @@ const BLUES_BAR=12*BLUES_U;
 const BLUES_SONGS={
   osinko:{name:'Osinkobluesia',bars:[0,0,0,0,0,0,0,0,0,0,0,0]},
   koski: {name:'Koskibluesia', bars:[0,0,0,0,5,5,0,0,7,5,0,7]},
+  // Joulun aikaan: vanha kansainvälinen joululaulu (Jingle Bells, 1857, tekijänoikeus vapaa) shuffle-bluesina E-duurissa.
+  // Melodia: [puolisävel E3:sta, alku triolikahdeksasosina, kesto]
+  kulkuset:{name:'Kulkusia',kello:true,bars:[0,0,0,0,5,0,2,7, 0,0,0,0,5,0,7,0],melody:[
+    [[16,0,3],[16,3,3],[16,6,6]],[[16,0,3],[16,3,3],[16,6,6]],[[16,0,3],[19,3,3],[12,6,5],[14,11,1]],[[16,0,12]],
+    [[17,0,3],[17,3,3],[17,6,5],[17,11,1]],[[17,0,3],[16,3,3],[16,6,3],[16,9,2],[16,11,1]],[[16,0,3],[14,3,3],[14,6,3],[16,9,3]],[[14,0,6],[19,6,6]],
+    [[16,0,3],[16,3,3],[16,6,6]],[[16,0,3],[16,3,3],[16,6,6]],[[16,0,3],[19,3,3],[12,6,5],[14,11,1]],[[16,0,12]],
+    [[17,0,3],[17,3,3],[17,6,5],[17,11,1]],[[17,0,3],[16,3,3],[16,6,3],[16,9,2],[16,11,1]],[[19,0,3],[19,3,3],[17,6,3],[14,9,3]],[[12,0,9]],
+  ]},
 };
 // [puolisävel E3:sta, alku triolikahdeksasosina, kesto, venytys]
 const BLUES_LICKS={
@@ -153,6 +161,12 @@ function bluesTick(song,vol){
   if(!BL.on||BL.song!==song){BL.on=true;BL.song=song;BL.bar=0;BL.next=now+0.15;}
   if(BL.next<now)BL.next=now+0.05;                // ruudunpäivitys pysähtyi hetkeksi: jatketaan tästä
   while(BL.next-now<1.2){
+    if(BLUES_SONGS[song].melody){                 // laulumelodia ja komppi, kulkuset neljäsosilla
+      const S_=BLUES_SONGS[song],i=BL.bar%S_.bars.length,w=BL.next-now;
+      bluesComp(S_.bars[i],w,vol*0.4,false);bluesLick(S_.melody[i],w,vol*1.35);
+      if(S_.kello)for(let q=0;q<4;q++)noiseBurst(0.07,{vol:0.07*vol,type:'highpass',f:6500,when:w+q*3*BLUES_U});
+      BL.next+=BLUES_BAR;BL.bar++;continue;
+    }
     const S_=BLUES_SONGS[song],i=BL.bar%12,chorus=Math.floor(BL.bar/12)%2,r=S_.bars[i],w=BL.next-now;
     const lick=i===11?'turn':chorus===0?{3:'a',7:'b'}[i]:{1:'c',5:'a',9:'b'}[i];
     if(i===11){bluesLick(BLUES_LICKS.turn,w,vol);gtrNote(gtrSemi(7),w+9*BLUES_U,3*BLUES_U,0.42*vol,false);gtrNote(gtrSemi(17),w+9*BLUES_U+0.006,3*BLUES_U,0.3*vol,false);}

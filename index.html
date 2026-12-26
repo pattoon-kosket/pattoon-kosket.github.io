@@ -2,209 +2,45 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pattoon kosket – seikkailu Jukovedellä</title>
-<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pattoon kosket</title>
+<meta name="description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli ja vapauta Pattoon kosket.">
+<meta property="og:title" content="Pattoon kosket">
+<meta property="og:description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli.">
+<meta property="og:image" content="https://pattoon-kosket.github.io/kuvat/3d.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e6;--dark:#1a1512;--ember:#e8641c;--paper:#f0e6d0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--dark);color:var(--ink);font:500 18px/1.45 "Alegreya Sans",system-ui,sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top,0px)) 20px 16px;text-align:center}
+h1{margin:0;font:600 clamp(42px,8vw,72px)/1 "Grenze Gotisch",Georgia,serif}
+header p{margin:6px 0 0}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:420px}
+a.peli{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,3vw,40px);color:inherit;text-decoration:none;background-size:cover;background-position:center;overflow:hidden}
+a.peli::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 12%,rgba(20,13,9,.78) 50%,rgba(20,13,9,.94))}
+a.peli>*{position:relative}
+#p3{background-image:url(kuvat/3d.jpg)}#p2{background-image:url(kuvat/2d.jpg)}
+h2{margin:0;font:600 clamp(34px,5vw,52px)/1 "Grenze Gotisch",Georgia,serif}
+.peli p{margin:8px 0 14px;max-width:36ch}
+.nappi{display:inline-block;padding:13px 24px;min-height:48px;border-radius:6px;background:var(--paper);color:var(--dark);font-weight:700}
+#p3 .nappi{background:var(--ember);color:#1a0d05}
+a.peli:hover .nappi{filter:brightness(1.1)}
+a.peli:focus-visible{outline:4px solid var(--ember);outline-offset:-4px}
+footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px}
+@media (max-width:640px),(orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:540px}}
+@media (max-height:480px) and (min-width:641px){header{padding:10px 20px}h1{font-size:38px}header p{margin:0}main{min-height:230px}a.peli{padding:14px 20px}h2{font-size:32px}.peli p{margin:4px 0 10px;font-size:16px;line-height:1.3}footer{padding:8px 20px}}
+</style>
 </head>
 <body>
-<canvas id="game"></canvas>
-
-<div id="hud">
-  <div id="goal" class="panel"><b>Tehtävä</b><span id="goalText"></span></div>
-  <div id="hudR">
-    <div id="hudBtns"><button id="seasonBtn" class="panel" aria-label="Kesä tai talvi" title="Kesä tai talvi">❄️</button><button id="wxBtn" class="panel" aria-label="Sää" title="Sää">☀️</button><button id="ftBtn" class="panel" aria-label="Pikasiirtyminen" title="Pikasiirtyminen">🗺️</button><button id="muteBtn" class="panel" aria-label="Äänet päälle tai pois">🔊</button><button id="menuBtn" class="panel" aria-label="Valikko" title="Valikko">☰</button></div>
-    <div id="support" class="panel"><b>Kansan kannatus</b><div class="bar"><i id="supBar"></i></div><span id="supText"></span></div>
-    <div id="fund" class="panel"><b>Koskirahasto</b><span id="fundText"></span></div>
-    <div id="inv" class="panel"></div>
-  </div>
-</div>
-<div id="toast" class="panel"></div>
-
-<div id="dialog"><div class="panel"><div id="dname"></div><div id="dtext"></div><div id="dchoices"></div><div id="dnext">▶ jatka</div></div></div>
-
-<div id="controls">
-  <div class="pad">
-    <button class="u" data-dir="up">▲</button>
-    <button class="l" data-dir="left">◀</button>
-    <button class="r" data-dir="right">▶</button>
-    <button class="d" data-dir="down">▼</button>
-  </div>
-  <button class="abtn" id="abtn">A</button>
-</div>
-
-<div id="title" class="overlay">
-  <div class="box">
-    <h1>Pattoon kosket</h1>
-    <div class="sub" id="titleSub">Seikkailu Jukovedellä. Valitse sankarisi.</div>
-    <div id="contWrap"></div>
-    <div class="cards">
-      <button class="card" data-hero="munkki"><canvas id="pv-munkki" width="96" height="96"></canvas><h3>Veli Paavali</h3><p>Valumon munkki. Vahva: jaksaa vierittää kiviä.</p></button>
-      <button class="card" data-hero="nunna"><canvas id="pv-nunna" width="96" height="96"></canvas><h3>Sisar Anna</h3><p>Tuikkulan nunna. Nopea ja taitava suostuttelija.</p></button>
-    </div>
-    <div id="newConfirm">
-      <p id="ncText"></p>
-      <button class="btn" id="ncYes">Aloita uusi peli</button><button class="btn alt" id="ncNo">Peruuta</button>
-    </div>
-    <button class="btn alt" id="introBtn">📜 Mistä pelissä on kyse?</button>
-    <button class="btn alt" id="titleSeason">🗓️ Vuodenaika</button>
-    <div class="help">Napauta paikkaa, niin hahmo kävelee sinne. Napauta henkilöä, niin hahmo menee juttelemaan.<br>Tehtäväruudun napautus vie kohti tavoitetta, 🗺️ avaa pikasiirtymisen, 🌻/❄️ vaihtaa kesän ja talven ja ☰ avaa valikon.<br>Myös: nuolet / WASD ja välilyönti tai E · puhelimessa ruudun nuolet ja A-nappi</div>
-    <p class="fiction">Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden kanssa ovat sattumaa.</p>
-  </div>
-</div>
-
-<div id="menu" class="overlay">
-  <div class="menuBox">
-    <h2>Valikko</h2>
-    <div id="menuMain">
-      <button class="btn" id="mResume">▶ Jatka peliä</button>
-      <button class="btn alt" id="mTitle">🏠 Alkuruutuun</button>
-      <button class="btn alt" id="mNew">✨ Aloita uusi peli</button>
-      <button class="btn alt" id="mIntro">📜 Mistä pelissä on kyse?</button>
-      <button class="btn alt" id="mSeason">🗓️ Vuodenaika</button>
-      <p class="mNote">Peli tallentuu automaattisesti. Voit jatkaa sitä myöhemmin alkuruudun Jatka peliä -napista.</p>
-    </div>
-    <div id="menuNew">
-      <p>Aloitetaanko uusi peli? Nykyinen peli poistuu, eikä sitä voi palauttaa.</p>
-      <button class="btn" id="mNewYes">Kyllä, aloita alusta</button>
-      <button class="btn alt" id="mNewNo">Peruuta</button>
-    </div>
-  </div>
-</div>
-
-<div id="intro" class="overlay">
-  <div class="introBox">
-    <canvas id="iCanvas"></canvas>
-    <h2 id="iTitle"></h2>
-    <p id="iText"></p>
-    <div id="iDots"></div>
-    <div class="iBtns"><button class="btn alt" id="iBack">◀ Takaisin</button><button class="btn" id="iNext">Seuraava ▶</button></div>
-    <button class="iSkip" id="iSkip">Ohita intro</button>
-  </div>
-</div>
-
-<div id="paper" class="overlay">
-  <article class="paper">
-    <div class="masthead">Karjalan Kaiku</div>
-    <div class="dateline" id="pDate"></div>
-    <div class="kicker" id="pKicker"></div>
-    <h2 id="pHead"></h2>
-    <canvas id="pPic" width="320" height="140"></canvas>
-    <p class="lead" id="pLead"></p>
-    <div class="cols"><div id="pBody"></div><aside id="pSide"></aside></div>
-    <div class="ads" id="pAds"></div>
-    <div class="pnext"><button class="btn" id="pBtn">Jatka ▶</button></div>
-  </article>
-</div>
-
-<div id="map" class="overlay">
-  <div class="mapbox">
-    <h2>Pihi-Karjala</h2>
-    <div class="mapwrap"><canvas id="mapCv" width="480" height="480"></canvas><div id="mapTowns"></div></div>
-    <div class="legend"><span><i style="background:#3f9a4a"></i>kannattaa myyntiä</span><span><i style="background:#c0392b"></i>vastustaa</span><span><i style="background:#8a8a8a"></i>ei ota kantaa</span></div>
-    <div id="townInfo"><h3 id="tName"></h3><span id="tStance"></span><p id="tDesc"></p><button class="btn" id="tGo"></button></div>
-    <button class="btn alt" id="mapClose">Sulje kartta</button>
-  </div>
-</div>
-
-<div id="ft" class="overlay">
-  <div class="mapbox">
-    <h2 id="ftTitle"></h2>
-    <p class="ftSub" id="ftSub"></p>
-    <div class="ftwrap"><canvas id="ftCv"></canvas><div id="ftPlaces"></div></div>
-    <p class="ftSub" id="ftCount"></p>
-    <p class="ftSub" id="ftBus"></p>
-    <button class="btn alt" id="ftClose">Sulje</button>
-  </div>
-</div>
-
-<div id="letter" class="overlay">
-  <article class="parchment">
-    <div class="lHead">Kirje apilaveljille ja -sisarille</div>
-    <p>Rakkaat apilaveljet ja -sisaret.</p>
-    <p>Te päätätte omasta päästänne, kunhan päätätte niin kuin tässä lukee.</p>
-    <div class="lSign"><canvas id="lStamp" width="84" height="84"></canvas><span>Ylipaimen, kansanedustaja</span></div>
-    <div class="pnext"><button class="btn" id="lBtn">Taita kirje ▶</button></div>
-  </article>
-</div>
-
-<div id="epi" class="overlay">
-  <div class="mapbox epibox">
-    <h2 id="epiTitle"></h2>
-    <ul id="epiList"></ul>
-    <h3>Maakunnan kassa</h3>
-    <div class="epiSum"><b id="epiSum"></b><span id="epiParts"></span></div>
-    <div class="epiLegend"><span><i class="lg1"></i>Matkailutulot maakuntaan</span><span><i class="lg2"></i>PKV:n osinko kunnille Pattoon voimalasta</span></div>
-    <canvas id="epiCv" width="480" height="220"></canvas>
-    <p id="epiNote"></p>
-    <div id="epiTowns"></div>
-    <button class="btn" id="epiBtn">Jatka ▶</button>
-  </div>
-</div>
-
-<div id="mg" class="overlay">
-  <div class="mgbox">
-    <h2 id="mgTitle"></h2>
-    <div id="mgStatus"></div>
-    <canvas id="mgCv" width="320" height="120"></canvas>
-    <div class="mgSay"><b id="mgSpeaker"></b><p id="mgText"></p></div>
-    <div id="mgHint"></div>
-    <div id="mgOpts"></div>
-    <p id="mgFeedback"></p>
-    <button class="btn" id="mgNext"></button>
-    <div><button class="mgSkip" id="mgSkip">Ohita minipeli</button></div>
-  </div>
-</div>
-
-<div id="ml" class="overlay">
-  <div class="mlbox">
-    <h2>Mutalampi-kalatie</h2>
-    <div class="mlBanner">📢 ”Kalatie toimii erinomaisesti.” – PKV:n tiedote</div>
-    <canvas id="mlCv"></canvas>
-    <div class="mlHud"><span>Happi</span><div class="bar"><i id="mlOxy"></i></div><span id="mlTries"></span></div>
-    <div id="mlHelp">Ui ylös Jukoveteen. Ohjaa nuolilla tai WASD:llä, tai pidä sormea ruudulla siellä, minne taimenen pitää uida.</div>
-    <div id="mlResult"><p id="mlResText"></p><button class="btn" id="mlBtn"></button></div>
-    <button class="mgSkip" id="mlSkip">Ohita minipeli</button>
-  </div>
-</div>
-
-<div id="endScreen" class="overlay">
-  <div class="box">
-    <h1 id="endTitle">Pato on purettu!</h1>
-    <p id="endText"></p>
-    <div id="endLegacy"></div>
-    <button class="btn" id="btnExplore">Jatka tutkimista</button>
-    <button class="btn alt" id="btnRestart">Uusi peli</button>
-  </div>
-</div>
-
-<script src="js/world.js"></script>
-<script src="js/state.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/render.js"></script>
-<script src="js/dialog.js"></script>
-<script src="js/shop.js"></script>
-<script src="js/paper.js"></script>
-<script src="js/quests.js"></script>
-<script src="js/mokkilaiset.js"></script>
-<script src="js/minigames/core.js"></script>
-<script src="js/minigames/pieleksa.js"></script>
-<script src="js/minigames/mutalampi.js"></script>
-<script src="js/minigames/vaittely.js"></script>
-<script src="js/areas/pieleksa.js"></script>
-<script src="js/ylipaimen.js"></script>
-<script src="js/map.js"></script>
-<script src="js/lohi.js"></script>
-<script src="js/travel.js"></script>
-<script src="js/weather.js"></script>
-<script src="js/epilogi.js"></script>
-<script src="js/rauno.js"></script>
-<script src="js/kakkarainen.js"></script>
-<script src="js/vaha.js"></script>
-<script src="js/talvi.js"></script>
-<script src="js/etsija.js"></script>
-<script src="js/joulurock.js"></script>
-<script src="js/intro.js"></script>
-<script src="js/menu.js"></script>
-<script src="js/main.js"></script>
+<header><h1>Pattoon kosket</h1><p>Sama tarina, kaksi peliä. Kumpaa pelaat?</p></header>
+<main>
+  <a class="peli" id="p3" href="3d/"><h2>3D-peli</h2><p>Kulje Jukoveden rannoilla ja katso läheltä, kun pato murtuu. Toimii parhaiten uudehkolla laitteella.</p><span class="nappi" data-uusi="Pelaa 3D-peliä" data-jatka="Jatka 3D-peliä">Pelaa 3D-peliä</span></a>
+  <a class="peli" id="p2" href="2d.html"><h2>2D-peli</h2><p>Alkuperäinen seikkailu ylhäältä kuvattuna. Latautuu nopeasti ja toimii vanhemmillakin laitteilla.</p><span class="nappi" data-uusi="Pelaa 2D-peliä" data-jatka="Jatka 2D-peliä">Pelaa 2D-peliä</span></a>
+</main>
+<footer>Pelit tallentuvat erikseen. Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.</footer>
+<script>
+try{for(const [id,key] of [['p3','pattoon-kosket-3d-v1'],['p2','pattoon-kosket-v1']])if(localStorage.getItem(key)){const n=document.querySelector('#'+id+' .nappi');n.textContent=n.dataset.jatka;}}catch(e){}
+</script>
 </body>
 </html>

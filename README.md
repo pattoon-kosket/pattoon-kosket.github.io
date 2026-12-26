@@ -10,7 +10,7 @@ Etusivulla (`index.html`) valitaan peli. Pelit ovat erillisiä, ja kummallakin o
 
 - **2D-peli:** `2d.html`, `css/` ja `js/`
 - **3D-peli:** `3d/` (Three.js r160, MIT-lisenssi, mukana tiedostossa `3d/js/three.min.js`)
-- **VR-kokeilu:** `vr/` Quest-lasien selaimelle, osoite https://pattoon-kosket.github.io/vr/. Käyttää 3D-pelin tiedostoja (`3d/js/`), eikä muuta tallennuksia.
+- **VR-peli:** `vr/` Quest-lasien selaimelle, osoite https://pattoon-kosket.github.io/vr/. Osa 1: tarinan alku Eeron airoihin asti sekä padon murtaminen. Käyttää 3D-pelin tiedostoja (`3d/js/`) ja omaa tallennusta.
 
 Kaikki pelin henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia. Yhtäläisyydet todellisuuden
 kanssa ovat sattumaa.

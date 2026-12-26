@@ -26,8 +26,8 @@ function merge(g){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g
   by.forEach((L,mt)=>{if(L.length<2)return;const P={position:[],normal:[],uv:[]};for(const o of L){const q=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));for(const k in P){const a=q.attributes[k],n=q.attributes.position.count*(k==='uv'?2:3);if(a)for(let i=0;i<n;i++)P[k].push(a.array[i]);else for(let i=0;i<n;i++)P[k].push(0);}o.removeFromParent();}
     const G=new THREE.BufferGeometry();for(const k in P)G.setAttribute(k,new THREE.Float32BufferAttribute(P[k],k==='uv'?2:3));const m=new THREE.Mesh(G,mt);m.castShadow=m.receiveShadow=true;g.add(m);});}
 let merged=false;
-function collect(){if(!merged){merged=true;dam.rails.forEach(merge);const G=new THREE.Group();dam.g.add(G);dam.blocks.forEach(b=>{if(b.c<FIRST||b.c>LAST)G.add(b.m);});merge(G);}const folk=new Set(PEOPLE());cull=[];people=[...folk].map(g=>{const m=[];g.traverse(o=>{if(o.isMesh)m.push(o);});return{g,m,h:null};});scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh&&!o.isSprite&&!o.isLine||o.isInstancedMesh||!o.geometry)return;let p=o,mine=false,f=false;while(p){if(p===rig)mine=true;if(folk.has(p))f=true;p=p.parent;}if(mine||f||!o.frustumCulled)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();cull.push({o,r:o.geometry.boundingSphere.radius,c:o.geometry.boundingSphere.center,h:false});});
-  rest=[];for(const g of scene.children){if(g===rig||g===board||g===dam.g||folk.has(g)||g.isMesh)continue;let n=0;g.traverse(()=>n++);if(n<6)continue;const b=new THREE.Box3().setFromObject(g);if(b.isEmpty())continue;const c=b.getBoundingSphere(new THREE.Sphere()),R={g,c:c.center,r:c.radius,far:false,f:null};rest.push(R);if(g!==pier&&g!==boat&&g!==boom&&c.radius<40)distant(R);}
+function collect(){if(!merged){merged=true;dam.rails.forEach(merge);const G=new THREE.Group();dam.g.add(G);dam.blocks.forEach(b=>{if(b.c<FIRST||b.c>LAST)G.add(b.m);});merge(G);}const folk=new Set(PEOPLE());cull=[];people=[...folk].map(g=>{const m=[];g.traverse(o=>{if(o.isMesh)m.push(o);});return{g,m,h:null};});scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh&&!o.isSprite&&!o.isLine||o.isInstancedMesh||!o.geometry)return;let p=o,mine=false,f=false;while(p){if(p===rig)mine=true;if(folk.has(p))f=true;p=p.parent;}if(mine||f||!o.frustumCulled||[uiBig.m,uiSay.m,wrist.m,label.m,note.m,cloud.m,beam,laser,dot,ring,arc,...steps3].includes(o))return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();cull.push({o,r:o.geometry.boundingSphere.radius,c:o.geometry.boundingSphere.center,h:false});});
+  rest=[];for(const g of scene.children){if(g===rig||g===board||g===beam||g===dam.g||folk.has(g)||g.isMesh)continue;let n=0;g.traverse(()=>n++);if(n<6)continue;const b=new THREE.Box3().setFromObject(g);if(b.isEmpty())continue;const c=b.getBoundingSphere(new THREE.Sphere()),R={g,p:g.position.clone(),c:c.center,r:c.radius,far:false,f:null};rest.push(R);if(g!==pier&&g!==boat&&g!==boom&&c.radius<40)distant(R);}
   const own=new Map();rest.forEach(R=>R.f&&R.f.src.forEach(o=>own.set(o,R)));cull.forEach(c=>c.R=own.get(c.o)||null);}
 /* Kaukainen rakennus piirretään yhtenä kappaleena: värit pisteisiin, kuvioidut osat omina kappaleinaan */
 let flat=null;
@@ -38,7 +38,7 @@ function culling(all){const n=cull.length,k=all?1:12;for(let i=all?0:frameNo%k;i
 
 /* Kaukana tai selän takana oleva hahmo jätetään kokonaan laskematta. Kaukaiset rakennukset päivittyvät vain silloin tällöin */
 function resting(all){for(const c of people){const p=c.g.position,x=p.x-head.x,z=p.z-head.z,d=Math.hypot(x,z),h=d>(c.h?33:35)||d>4&&x*hf.x+z*hf.z<-.3*d;if(h!==c.h){c.h=h;c.g.matrixWorldAutoUpdate=!h;c.m.forEach(o=>o.layers.set(h?HIDE:0));}}
-  rest.forEach((c,i)=>{const d=c.c.distanceTo(head)-c.r;if(c.f){const f=d>(c.far?55:62)&&c.g.visible;if(f!==c.far){c.far=f;c.f.visible=f;for(const q of cull)if(q.R===c){q.h=f;q.o.layers.set(f?HIDE:0);}}}c.g.matrixWorldAutoUpdate=!c.far&&(!!all||(frameNo+i*7)%90===0||d<45);});}
+  rest.forEach((c,i)=>{if(c.dead)return;if(c.p.distanceToSquared(c.g.position)>.0025&&c.g!==pier){c.dead=true;c.far=false;if(c.f)c.f.visible=false;for(const q of cull)if(q.R===c){q.R=null;}c.g.matrixWorldAutoUpdate=true;return;}const d=c.c.distanceTo(head)-c.r;if(c.f){const f=d>(c.far?55:62)&&c.g.visible;if(f!==c.far){c.far=f;c.f.visible=f;for(const q of cull)if(q.R===c){q.h=f;q.o.layers.set(f?HIDE:0);}}}c.g.matrixWorldAutoUpdate=!c.far&&(!!all||(frameNo+i*7)%90===0||d<45);});}
 
 /* ---- Tummennus reunoille liikkuessa ja koko näkymään hypätessä ---- */
 function makeVeil(){veil=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,side:THREE.BackSide,uniforms:{v:{value:0},f:{value:0}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float v,f;varying vec3 p;void main(){float a=acos(clamp(-normalize(p).z,-1.,1.));gl_FragColor=vec4(.02,.015,.01,max(f,smoothstep(.42,.80,a)*v));}'}));veil.renderOrder=999;veil.frustumCulled=false;xrCam.add(veil);}
@@ -71,14 +71,100 @@ function ray(c){v.setFromMatrixPosition(c.matrixWorld);const d=new THREE.Vector3
 const caster=new THREE.Raycaster();
 function onBoard(c){const[o,d]=ray(c);caster.set(o,d);caster.far=12;caster.layers.set(0);board.updateMatrixWorld(true);return caster.intersectObject(board.face,false).length>0;}
 function traceArc(c){const[p,d]=ray(c),a=arc.geometry.attributes.position;d.multiplyScalar(8.2);let hit=null,n=0;for(let i=0;i<32;i++){a.setXYZ(i,p.x,p.y,p.z);n=i+1;const y=footY(p.x,p.z);if(p.y<=y){hit=[p.x,y,p.z];a.setXYZ(i,p.x,y+.03,p.z);break;}p.addScaledVector(d,.055);d.y-=9.81*.055;}
-  arc.geometry.setDrawRange(0,n);a.needsUpdate=true;arc.visible=true;const ok=hit&&canStand(hit[0],hit[2],hit[1]+.3)&&Math.hypot(hit[0]-board.position.x,hit[2]-board.position.z)>.5;ring.visible=!!hit;if(hit)ring.position.set(hit[0],hit[1]+.05,hit[2]);const col=ok?'#ffb27a':'#8a8f94';arc.material.color.set(col);ring.material.color.set(col);tele=ok?hit:null;}
+  arc.geometry.setDrawRange(0,n);a.needsUpdate=true;arc.visible=true;const ok=hit&&canStand(hit[0],hit[2],hit[1]+.3)&&(story||Math.hypot(hit[0]-board.position.x,hit[2]-board.position.z)>.5);ring.visible=!!hit;if(hit)ring.position.set(hit[0],hit[1]+.05,hit[2]);const col=ok?'#ffb27a':'#8a8f94';arc.material.color.set(col);ring.material.color.set(col);tele=ok?hit:null;}
 function endArc(){arc.visible=ring.visible=false;aiming=null;if(tele){const t=tele;tele=null;jump(()=>{pl.p.set(t[0],t[1],t[2]);if(lastL)off.set(lastL.x,0,lastL.z);setRig();});}}
 
+/* ==== Tarina VR:ssä: samat repliikit, tehtävät ja valinnat kuin 3D-pelissä, mutta tauluina maailmassa ==== */
+let story=false,ui=null,uiKey='',uiPlace='',hover=-1,wrist,label,note,noteT='',cloud,beam,steps3=[],laser,dot,wasB=false,lastClick=-1e9,facing=null,endShown=false,noteN=0;
+const VSAVE='vr-pattoon-tarina',DOM=i=>document.getElementById(i),shown=i=>!DOM(i).hidden;
+const vload=()=>{try{const s=JSON.parse(localStorage.getItem(VSAVE));return s&&HEROES[s.hero]&&s.quest>0?s:null;}catch(e){return null;}};
+save=()=>{if(!story)return;try{localStorage.setItem(VSAVE,JSON.stringify({hero:game.hero,quest:game.quest,stage:game.stage===2?1:game.stage,been:[...game.been],st:ST}));}catch(e){}};
+/* kamera-ajot jäävät pois: laseissa pää on aina kamera. Puhujan kasvoille pehmeä valo */
+const headCam=()=>{camera.position.copy(head);camera.quaternion.copy(hq);camera.updateMatrixWorld();};
+const talk0=talkCam,intro0=introCam;
+talkCam=dt=>{if(!on)return talk0(dt);headCam();const A=talkWho&&talkWho!==player?talkWho:talkWith;if(A){FILL.position.set(lerpN(A.position.x,head.x,.62),A.position.y+2.2,lerpN(A.position.z,head.z,.62));FILL.intensity=4;}};
+introCam=dt=>{if(!on)return intro0(dt);headCam();if(intro.i===2){const A=osinkonen;FILL.position.set(lerpN(A.position.x,head.x,.62),A.position.y+2.2,lerpN(A.position.z,head.z,.62));FILL.intensity=4;}};
+const lerpN=(a,b,t)=>a+(b-a)*t;
+const goalA=goal0,actA=action,travelA=travel,endI=endIntro,pageI=introPage;
+goal0=()=>story&&game.quest>3?['Osa 1 on valmis. Soutu erakon saareen tulee seuraavassa osassa. Kylässä saa vielä kulkea.']:goalA();
+action=()=>{const a=actA();if(!story||!a)return a;if(/vene/i.test(a.t))return{t:'Katso venettä',f:()=>{endShown=false;endPanel();}};return a;};
+travel=k=>{if(!on)return travelA(k);if(!game.been.has(k)||!byLand(k))return;closeMap();sound.bell();jump(()=>{goPlace(k);orient(game.yaw);toast((game.hero==='munkki'?'Rukouspolku':'Tuohuksen valo')+': '+placeName(k));});};
+INTRO[4][1]=()=>'Vasemman käden taulu kertoo aina seuraavan tehtävän, ja maassa näkyvät nuolet osoittavat suunnan. A-nappi puhuu ja toimii. B-nappi avaa kartan. Vasen tikku kävelee, oikea kääntää, ja oikea tikku eteen tai liipaisin hyppää. Kaikki pelin henkilöt, yhtiöt ja paikat ovat kuvitteellisia.';
+/* rantavedessä seisovat siirretään lähimpään kuivaan kohtaan: laseissa jalat näkyvät läheltä */
+function dryFeet(){for(const g of[eero,matti,town.p.turisti,town.p.aino]){const X=g.position.x,Z=g.position.z,ok=(x,z)=>{for(let a=0;a<6.28;a+=.785)if(meshY(x+Math.cos(a)*.45,z+Math.sin(a)*.45)<water.level+.06)return false;return!onPier(x,z)&&steep(x,z)<.5&&!SOLID.some(s=>Math.hypot(x-s[0],z-s[1])<s[2]+.3)&&Math.hypot(x-rack.position.x,z-rack.position.z)>1.6;};if(ok(X,Z))continue;let b=null;for(let q=.3;q<6&&!b;q+=.3)for(let a=0;a<6.28;a+=.3){const x=X+Math.cos(a)*q,z=Z+Math.sin(a)*q;if(ok(x,z)){b=[x,z];break;}}if(b)g.position.set(b[0],meshY(b[0],b[1]),b[1]);}}
+/* introssa seisotaan paikoissa, joista kerrotaan */
+const home=()=>{const h=homeGate(),a=abbot().position;return[h[0],h[1],Math.atan2(a.x-h[0],a.z-h[1])];};
+function introSpot(i){if(i===0){const p=placePos('pattoo');return[p[0],p[1],p[2]];}if(i===1)return[SPOT[0],SPOT[1],Math.atan2(-SPOT[0],-SPOT[1])];if(i===2){const o=osinkonen,a=o.home,x=o.position.x+Math.sin(a)*2.1,z=o.position.z+Math.cos(a)*2.1;return[x,z,a+Math.PI];}return home();}
+const standAt=([x,z,y])=>{pl.p.set(x,footY(x,z),z);pl.v=0;orient(y);};
+introPage=()=>{pageI();if(!on)return;const i=intro.i,k=i>3?3:i;if(introPage.k!==k){introPage.k=k;jump(()=>standAt(introSpot(k)));}};
+endIntro=()=>{endI();if(!on)return;jump(()=>{standAt(home());toast('Nosta vasen käsi: siinä lukee seuraava tehtävä');});};
+
+/* ---- Taulut ---- */
+function panel(w,h,px){const c=document.createElement('canvas');c.width=Math.round(w*px);c.height=Math.round(h*px);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.generateMipmaps=true;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,fog:false}));m.visible=false;m.renderOrder=20;scene.add(m);return{m,c,g:c.getContext('2d'),t,w,h,px,text:null};}
+const F=(s,b)=>(b?'700 ':'500 ')+s+'px system-ui,sans-serif';
+function wrap(g,t,w){const L=[];for(const p of String(t).split('\n')){let l='';for(const x of p.split(' ')){if(l&&g.measureText(l+' '+x).width>w){L.push(l);l=x;}else l=l?l+' '+x:x;}L.push(l);}return L;}
+const face=m=>{m.lookAt(head.x,head.y,head.z);};
+function small(p,key,draw){if(p.text===key)return;p.text=key;const g=p.g;g.fillStyle='#2a1c14';g.fillRect(0,0,p.c.width,p.c.height);g.strokeStyle='#e8641c';g.lineWidth=6;g.strokeRect(3,3,p.c.width-6,p.c.height-6);draw(g,p.c.width,p.c.height);p.t.needsUpdate=true;}
+let uiBig,uiSay;
+function makeUI(){uiBig=ui=panel(1.12,.84,1000);uiSay=panel(1.06,.46,1000);wrist=panel(.27,.17,2400);label=panel(.26,.06,2400);note=panel(.95,.17,900);cloud=panel(.62,.24,900);
+  beam=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,7,10,1,true),new THREE.MeshBasicMaterial({color:'#ff8a3c',transparent:true,opacity:.38,depthWrite:false,fog:false,toneMapped:false}));beam.visible=false;scene.add(beam);
+  const s=new THREE.Shape();s.moveTo(0,.2);s.lineTo(.17,-.12);s.lineTo(0,-.03);s.lineTo(-.17,-.12);s.closePath();const g=new THREE.ShapeGeometry(s).rotateX(Math.PI/2);for(let i=0;i<3;i++){const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#ff8a3c',side:THREE.DoubleSide,toneMapped:false,transparent:true,opacity:.95-.2*i}));m.visible=false;scene.add(m);steps3.push(m);}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));laser=new THREE.Line(lg,new THREE.LineBasicMaterial({color:'#ffd9b8',toneMapped:false}));laser.frustumCulled=false;laser.visible=false;dot=new THREE.Mesh(new THREE.SphereGeometry(.009,10,8),new THREE.MeshBasicMaterial({color:'#e8641c',toneMapped:false}));dot.visible=false;dot.renderOrder=21;scene.add(laser,dot);}
+let own=null;   // oma ilmoitus, esimerkiksi osan loppu
+function endPanel(){if(endShown||!on)return;endShown=true;own={who:'Osa 1 on valmis',text:'Sait airot Eerolta. Soutu erakon saareen tehdään seuraavassa osassa.\n\nTallennus säilyy, joten jatkat tästä myöhemmin.',btns:[{t:'Jää kylään',f:()=>own=null},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};}
+/* Mitä isossa taulussa pitää näkyä juuri nyt */
+function want(){
+  if(own)return{...own,kind:'oma'};
+  if(game.mode==='puhe'&&shown('talk'))return{kind:'puhe',who:DOM('who').textContent,text:DOM('line').textContent,btns:[]};
+  if(game.mode==='puhe'&&shown('ask'))return{kind:'puhe',who:DOM('askwho').textContent,text:DOM('askline').textContent,btns:[...DOM('askopts').children].map(b=>({t:b.firstChild?b.firstChild.textContent:'',n:b.querySelector('small')?.textContent||'',off:b.disabled,f:()=>b.click()}))};
+  if(game.mode==='intro')return{kind:'intro',who:DOM('it').textContent,text:DOM('ix').textContent,btns:[{t:DOM('in').textContent,f:()=>DOM('in').click()},...(intro.i?[{t:'Takaisin',f:()=>DOM('ib').click()}]:[]),{t:'Ohita intro',f:()=>DOM('is').click()}]};
+  if(game.mode==='kartta')return{kind:'kartta',who:'Kartta',text:goal()[0],btns:[...Object.keys(PLACES).filter(k=>game.been.has(k)&&byLand(k)&&Math.hypot(placePos(k)[0]-pl.p.x,placePos(k)[1]-pl.p.z)>30).map(k=>({t:'Kulje: '+placeName(k),f:()=>travel(k)})),{t:'Sulje kartta',f:()=>closeMap()}]};
+  return null;}
+function drawUI(w){const p=ui,g=p.g,W=p.c.width,H=p.c.height,map=w.kind==='kartta',L=map?556:44,R=W-44;g.fillStyle='#f0e6d0';g.fillRect(0,0,W,H);g.strokeStyle='#5b4632';g.lineWidth=12;g.strokeRect(6,6,W-12,H-12);
+  if(map){const c=DOM('mapc'),h=H-60,s=h/c.height,mw=c.width*s;g.drawImage(c,30,30,mw,h);g.textAlign='center';const X=x=>30+(x-MX)/MW*mw,Y=z=>30+(z-MZ)/MH*h;for(const k of['valumo','saari','pattoo','pato','tuikkula','sanna','ranta']){const q=SPOTS.find(s=>s[0]===k);g.font=F(23,1);const t=placeName(k),tw=g.measureText(t).width+12,x=clamp(X(q[1]+(({pato:30,pattoo:14,tuikkula:-18,sanna:10})[k]||0)),34+tw/2,26+mw-tw/2),y=Y(q[2]+q[3])+10;g.fillStyle='#fbf4e0';g.fillRect(x-tw/2,y-20,tw,29);g.fillStyle='#2a1c10';g.fillText(t,x,y+2);}
+    const x=X(clamp(pl.p.x,MX+6,MX+MW-6)),y=Y(clamp(pl.p.z,MZ+6,MZ+MH-6));g.fillStyle='#e8641c';g.strokeStyle='#fff6e6';g.lineWidth=4;g.beginPath();g.arc(x,y,10,0,7);g.fill();g.stroke();g.font=F(20,1);g.lineWidth=5;g.strokeText('Sinä',x,y-15);g.fillText('Sinä',x,y-15);g.textAlign='left';}
+  let y=70;g.fillStyle='#8a3210';g.font=F(42,1);for(const l of wrap(g,w.who,R-L)){g.fillText(l,L,y);y+=46;}y+=10;g.fillStyle='#1f1712';
+  const n=w.btns.length,bh=n>4?64:76,bt=H-34-n*(bh+10);let fs=map?34:52,T;do{g.font=F(fs);T=wrap(g,w.text,R-L);if(y+T.length*fs*1.28<(n?bt-8:H-66)||fs<24)break;fs-=2;}while(true);for(const l of T){g.fillText(l,L,y+fs*.75);y+=fs*1.28;}
+  if(map){g.fillStyle='#6d5a3c';g.font=F(24);g.fillText('Sujuvuus '+Math.round(fps.avg)+', hitain '+Math.round(fps.worst)+', laskenta '+(fps.js||0).toFixed(1).replace('.',',')+' ms',L,bt-22);}
+  if(!n){g.fillStyle='#8a3210';g.font=F(27,1);g.fillText('Jatka: liipaisin tai A',L,H-30);}
+  w.btns.forEach((b,i)=>{const Y0=bt+i*(bh+10);b.r=[L,Y0,R-L,bh];g.fillStyle=b.off?'#b9ad97':i===hover?'#e8641c':'#2b231d';g.fillRect(...b.r);g.fillStyle=b.off?'#5b4f42':i===hover?'#1a0d05':'#fff6e6';g.font=F(30,1);g.fillText(b.t,L+22,Y0+bh/2+(b.n?-1:11));if(b.n){g.font=F(21);g.fillText(b.n,L+22,Y0+bh/2+25);}});
+  p.t.needsUpdate=true;}
+/* Puhetaulu tulee puhujan viereen niin, että kasvot jäävät näkyviin. Muut taulut tulevat eteen oikealle */
+function placeUI(kind){let ux=hf.x,uz=hf.z,D=1.75,side=.82;const A=kind==='puhe'?(talkWho&&talkWho!==player?talkWho:talkWith):null;if(A){ux=A.position.x-head.x;uz=A.position.z-head.z;const d=Math.hypot(ux,uz)||1;D=clamp(d*.92,1.35,2.0);side=.86;}else if(kind==='kartta'||kind==='oma')side=0;
+  const l=Math.hypot(ux,uz)||1;ux/=l;uz/=l;ui.m.position.set(head.x+ux*D-uz*side,head.y-.06,head.z+uz*D+ux*side);const g=meshY(ui.m.position.x,ui.m.position.z)+.55;if(ui.m.position.y<g)ui.m.position.y=g;face(ui.m);}
+let cur=null;
+function runUI(l){
+  const w=fade>.5||after?null:want(),key=w?w.kind+'|'+w.who+'|'+w.text+'|'+w.btns.map(b=>b.t+b.n+b.off).join():'';
+  if(w){const q=w.kind==='puhe'&&!w.btns.length?uiSay:uiBig;if(q!==ui){ui.m.visible=false;ui=q;uiPlace='';}const pk=w.kind+'|'+(w.kind==='puhe'?(talkWith&&talkWith.uuid):w.kind==='intro'?introPage.k:'');if(pk!==uiPlace){uiPlace=pk;placeUI(w.kind);uiKey='';}if(key!==uiKey){uiKey=key;hover=-1;cur=w;drawUI(w);}}else{cur=null;uiKey=uiPlace='';}
+  ui.m.visible=!!w;let hit=null,H=null;
+  if(w){ui.m.updateMatrixWorld(true);for(const h of hands.slice().sort((a,b)=>(b.side==='right')-(a.side==='right'))){if(!h.side)continue;const[o,d]=ray(h.c);caster.set(o,d);caster.far=6;caster.layers.set(0);const q=caster.intersectObject(ui.m,false)[0];if(q){hit=q;H=o;break;}}}
+  laser.visible=dot.visible=!!hit;if(hit){const a=laser.geometry.attributes.position;a.setXYZ(0,H.x,H.y,H.z);a.setXYZ(1,hit.point.x,hit.point.y,hit.point.z);a.needsUpdate=true;dot.position.copy(hit.point);}
+  if(cur){let i=-1;if(hit){const x=hit.uv.x*ui.c.width,y=(1-hit.uv.y)*ui.c.height;i=cur.btns.findIndex(b=>!b.off&&b.r&&x>b.r[0]&&x<b.r[0]+b.r[2]&&y>b.r[1]&&y<b.r[1]+b.r[3]);}if(i!==hover){hover=i;drawUI(cur);if(i>=0)buzz(.15,15);}}
+  /* ranteen taulu, toiminnon nimi ohjaimen päällä, ilmoitukset ja tervehdykset */
+  const play=game.mode==='peli'&&!w,LH=hands.find(h=>h.side==='left'),RH=hands.find(h=>h.side==='right'),act=play?action():null;
+  wrist.m.visible=!!(play&&LH);label.m.visible=!!(act&&RH);
+  const G=play?goal():null,T=G&&G[1],d=T?Math.hypot(T.x-pl.p.x,T.z-pl.p.z):0;let far=null;if(T&&d>85)for(const k in PLACES)if(game.been.has(k)&&byLand(k)){const p=placePos(k);if(Math.hypot(p[0]-T.x,p[1]-T.z)<60&&Math.hypot(p[0]-pl.p.x,p[1]-pl.p.z)>40)far=k;}
+  if(wrist.m.visible){const t=G[0]+(far?`\nPaina B ja valitse kartalta ${placeName(far)}.`:'');small(wrist,t+(T?Math.round(d):''),(g,W,H0)=>{g.fillStyle='#ffb27a';g.font=F(32,1);g.fillText(T?'Tehtävä, '+Math.round(d)+' m':'Tehtävä',26,48);g.fillStyle='#fff6e6';let fs=40,L;do{g.font=F(fs);L=wrap(g,t,W-52);if(L.length*fs*1.2<H0-128||fs<24)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,26,92+fs*.4+i*fs*1.2));g.fillStyle='#d9c9b4';g.font=F(28);g.fillText('B: kartta',26,H0-24);});v.setFromMatrixPosition(LH.g.matrixWorld);wrist.m.position.set(v.x,v.y+.18,v.z);face(wrist.m);}
+  if(label.m.visible){small(label,act.t,(g,W,H0)=>{g.fillStyle='#e8641c';g.beginPath();g.arc(66,H0/2,40,0,7);g.fill();g.fillStyle='#1a0d05';g.textAlign='center';g.font=F(50,1);g.fillText('A',66,H0/2+18);g.textAlign='left';g.fillStyle='#fff6e6';let fs=50;do{g.font=F(fs,1);fs-=2;}while(g.measureText(act.t).width>W-150&&fs>22);g.fillText(act.t,126,H0/2+16);});v.setFromMatrixPosition(RH.g.matrixWorld);label.m.position.set(v.x,v.y+.11,v.z);face(label.m);}
+  const nt=shown('toast')&&fade<.5&&story?DOM('toast').textContent:'';if(nt!==noteT){noteT=nt;if(nt){small(note,nt,(g,W,H0)=>{g.fillStyle='#fff6e6';let fs=42,L;do{g.font=F(fs,1);L=wrap(g,nt,W-60);if(L.length*fs*1.2<H0-26||fs<22)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,30,H0/2-(L.length*fs*1.2)/2+fs*.95+i*fs*1.2));});const q=Math.hypot(hf.x,hf.z)||1;note.m.position.set(head.x+hf.x/q*1.6,head.y-.42,head.z+hf.z/q*1.6);const gy=meshY(note.m.position.x,note.m.position.z)+.25;if(note.m.position.y<gy)note.m.position.y=gy;face(note.m);}}note.m.visible=!!nt&&!w;
+  const B=mk.bub,bo=story&&play&&B&&B.t>0&&B.p&&B.p.visible&&B.p.position.distanceTo(head)<28;cloud.m.visible=!!bo;if(bo){small(cloud,B.x,(g,W,H0)=>{g.fillStyle='#fff6e6';let fs=40,L;do{g.font=F(fs);L=wrap(g,B.x,W-44);if(L.length*fs*1.2<H0-24||fs<22)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,22,H0/2-(L.length*fs*1.2)/2+fs*.9+i*fs*1.2));});const s=clamp(B.p.position.distanceTo(head)/3.2,.8,5);cloud.m.scale.setScalar(s);cloud.m.position.set(B.p.position.x,B.p.position.y+2.0*B.p.scale.y+.16*s,B.p.position.z);face(cloud.m);}
+  const showDir=story&&play&&T&&!far&&d>3.2;steps3.forEach((m,i)=>{m.visible=!!showDir;if(!showDir)return;const a=Math.atan2(T.x-pl.p.x,T.z-pl.p.z),r=1.5+i*.5,x=pl.p.x+Math.sin(a)*r,z=pl.p.z+Math.cos(a)*r;m.position.set(x,Math.max(footY(x,z),pl.p.y-.25)+.07,z);m.rotation.y=a;});
+  beam.visible=!!(showDir&&d>7);if(beam.visible)beam.position.set(T.x,T.y+3.6,T.z);
+  if(play&&story&&(noteN=(noteN+1)%30)===0)notePlaces();
+  if(story&&play&&game.quest>3&&!endShown&&!nt&&!after)endPanel();}
+const canMove=()=>game.mode==='peli'&&!own&&!after;
+/* true = painallus kuului taululle */
+function uiPress(){if(!cur)return false;const t=frame.last;if(t-lastClick<260)return true;lastClick=t;if(hover>=0){const b=cur.btns[hover];buzz(.4,25);sound.pluck?.(520,0,.12);b.f();}else if(cur.kind==='puhe'&&!cur.btns.length){nextLine();}return true;}
+function pressA(){if(!story)return breakDam();if(cur){if(hover>=0||cur.kind==='puhe'&&!cur.btns.length)return uiPress();if(cur.kind==='intro'){lastClick=frame.last;return cur.btns[0].f();}return;}if(!canMove())return;const a=action();if(a){lastClick=frame.last;buzz(.4,25);a.f();}}
+function pressB(){if(!story||own||after)return;if(game.mode==='kartta')closeMap();else if(game.mode==='peli'&&!inPie()){openMap();game.mapT=0;}}
+/* katse haluttuun suuntaan, seisoi pelaaja huoneessaan miten päin tahansa */
+function orient(yaw){const l=lastL;if(!l)return void(facing=yaw);off.set(l.x,0,l.z);const f=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().copy(rig.matrixWorld).invert().multiply(hm)));rigYaw=yaw-Math.atan2(f.x,f.z);setRig();}
+
 function controls_(dt,l){const L=pads.left,R=pads.right,dz=x=>Math.abs(x)<.18?0:x;
-  let x=0,y=0;if(L){x=dz(L.axes[2]??L.axes[0]??0);y=-dz(L.axes[3]??L.axes[1]??0);}const run=L?.buttons[1]?.pressed?1:.5;joy.x=after?0:x*run;joy.y=after?0:y*run;moving+=((Math.hypot(x,y)>.05?1:0)-moving)*Math.min(1,dt*6);game.yaw=Math.atan2(hf.x,hf.z);
+  let x=0,y=0;if(L){x=dz(L.axes[2]??L.axes[0]??0);y=-dz(L.axes[3]??L.axes[1]??0);}const run=L?.buttons[1]?.pressed?1:.5;const go=canMove();joy.x=go?x*run:0;joy.y=go?y*run:0;moving+=((go&&Math.hypot(x,y)>.05?1:0)-moving)*Math.min(1,dt*6);game.yaw=Math.atan2(hf.x,hf.z);
   if(R){const rx=dz(R.axes[2]??R.axes[0]??0),ry=dz(R.axes[3]??R.axes[1]??0);if(Math.abs(rx)>.6&&!snap&&!aim){snap=true;turnBy(-Math.sign(rx)*Math.PI/6,l);}if(Math.abs(rx)<.3)snap=false;
-    if(ry<-.6&&!aim&&!aiming&&!snap){aim=true;aiming=hands.find(h=>h.side==='right')?.c;}if(aim&&ry>-.3){aim=false;endArc();}
-    const A=!!(R.buttons[4]?.pressed);if(A&&!wasA)breakDam();wasA=A;}
+    if(ry<-.6&&!aim&&!aiming&&!snap&&canMove()){aim=true;aiming=hands.find(h=>h.side==='right')?.c;}if(aim&&ry>-.3){aim=false;endArc();}
+    const A=!!(R.buttons[4]?.pressed);if(A&&!wasA)pressA();wasA=A;const Bb=!!(R.buttons[5]?.pressed);if(Bb&&!wasB)pressB();wasB=Bb;}
   if(aiming)traceArc(aiming);}
 /* kun pelaaja kävelee oikeasti huoneessaan, hahmo seuraa ja korkeus elää maaston mukaan */
 function roomWalk(l){const dx=head.x-pl.p.x,dz=head.z-pl.p.z;if(dx*dx+dz*dz<.0004)return;if(canStand(head.x,head.z,pl.p.y)){pl.p.x=head.x;pl.p.z=head.z;off.set(l.x,0,l.z);}}
@@ -87,30 +173,35 @@ function frame(t,fr){
   const ms=frame.last?Math.min(100,t-frame.last):14;frame.last=t;const dt=ms/1000;if(!game.ready)return;
   if(!on||!fr){if(document.hidden)return;tick(dt);draw();return;}
   const js0=performance.now();frameNo++;ref=renderer.xr.getReferenceSpace();setRig();const l=readHead(fr);
-  if(l){lastL=l;if(goSpot.first){goSpot.first=false;goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
-  tick(dt);setRig();if(l)readHead(fr);
+  if(l){lastL=l;if(goSpot.first){goSpot.first=false;if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
+  tick(dt);player.visible=false;setRig();if(l)readHead(fr);
   if(after){fade=Math.min(1,fade+dt/.13);if(fade>=1){const f=after;f();after=null;fadeTo=0;if(l)readHead(fr);culling(true);}}else fade=Math.max(0,fade-dt/.2);
   veil.material.uniforms.f.value=fade;veil.material.uniforms.v.value=moving*.92;veil.visible=fade>0||moving>.02;
-  damState();if(dam.state==='murtuu'&&frameNo%8===0)buzz(Math.min(.7,game.shake),60);
+  if(l)runUI(l);if(!story)damState();if(dam.state==='murtuu'&&frameNo%8===0)buzz(Math.min(.7,game.shake),60);
   culling();resting(false);const busy=dam.state==='murtuu';renderer.shadowMap.needsUpdate=frameNo%(busy?20:60)===0||fade===1;
   WU.uHasR.value=0;const bl=renderer.xr.getSession()?.renderState,cam=renderer.xr.getCamera().cameras[0];if(cam&&cam.viewport)mist.mesh.material.uniforms.uH.value=cam.viewport.w*cam.projectionMatrix.elements[5]*.5;
-  if(dam.state!=='ehjä'){fps.t+=ms;fps.n++;if(fps.t>1000){const f=fps.n*1000/fps.t;fps.avg=fps.avg?fps.avg*.9+f*.1:f;fps.worst=fps.worst?Math.min(fps.worst,f):f;fps.t=fps.n=0;}}
-  renderer.render(scene,xrCam);if(dam.state!=='ehjä')fps.js=(fps.js||0)*.97+(performance.now()-js0)*.03;}
+  if(story||dam.state!=='ehjä'){fps.t+=ms;fps.n++;if(fps.t>1000){const f=fps.n*1000/fps.t;fps.avg=fps.avg?fps.avg*.9+f*.1:f;fps.worst=fps.worst?Math.min(fps.worst,f):f;fps.t=fps.n=0;}}
+  renderer.render(scene,xrCam);if(story||dam.state!=='ehjä')fps.js=(fps.js||0)*.97+(performance.now()-js0)*.03;}
 
 function setup(){
   // kivi ja betoni käyttävät samaa koodipohjaa: erilliset avaimet, ettei kiviin tule betonin halkeamia
   {const rock=stoneMat(0);rock.customProgramCacheKey=()=>'kivi';DMAT.customProgramCacheKey=()=>'betoni';dam.inst.forEach(m=>m.material=rock);}
   rig=new THREE.Group();xrCam=new THREE.PerspectiveCamera(80,1,.12,1100);rig.add(xrCam);scene.add(rig);renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');renderer.xr.setFramebufferScaleFactor(SCALE);
-  makeVeil();makeBoard();makeArc();const skin=std('#d9a07c'),cloth=std('#2b2a2e');
-  for(let i=0;i<2;i++){const c=renderer.xr.getController(i),g=renderer.xr.getControllerGrip(i),h={c,side:''};hands.push(h);const m=new THREE.Group();const a=new THREE.Mesh(new THREE.SphereGeometry(.043,14,10),skin);a.scale.set(.8,.75,1.25);const s=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.16,14),cloth);s.rotation.x=Math.PI/2;s.position.z=.12;m.add(a,s);g.add(m);rig.add(c,g);
+  makeVeil();makeBoard();makeArc();makeUI();if(!mapCv)drawMap();const skin=std('#d9a07c'),cloth=std('#2b2a2e');
+  for(let i=0;i<2;i++){const c=renderer.xr.getController(i),g=renderer.xr.getControllerGrip(i),h={c,g,side:''};hands.push(h);const m=new THREE.Group();const a=new THREE.Mesh(new THREE.SphereGeometry(.043,14,10),skin);a.scale.set(.8,.75,1.25);const s=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.16,14),cloth);s.rotation.x=Math.PI/2;s.position.z=.12;m.add(a,s);g.add(m);rig.add(c,g);
     c.addEventListener('connected',e=>{h.side=e.data.handedness;if(h.side in pads)pads[h.side]=e.data.gamepad||null;});c.addEventListener('disconnected',()=>{if(h.side in pads)pads[h.side]=null;h.side='';});
-    c.addEventListener('selectstart',()=>{if(onBoard(c))breakDam();else if(!aiming&&!after)aiming=c;});c.addEventListener('selectend',()=>{if(aiming===c&&!aim)endArc();});}
+    c.addEventListener('selectstart',()=>{if(uiPress())return;if(!story&&onBoard(c))breakDam();else if(!aiming&&canMove())aiming=c;});c.addEventListener('selectend',()=>{if(aiming===c&&!aim)endArc();});}
   resize();renderer.setAnimationLoop(frame);}
-async function enter(){sound.init();const b=el('vrgo');b.disabled=true;let s;try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});}catch(e){b.disabled=false;el('vrmsg').textContent='VR ei käynnistynyt. Salli VR, kun selain kysyy, ja yritä uudestaan. ('+(e.name||e)+')';return;}
-  resume({hero:'munkki',quest:10,stage:1,fl:['vaittely','rock','tyokalut']});placeBoard();boardTex(HELP,'A-nappi: murra pato');goSpot.first=true;rigYaw=0;off.set(0,0,0);pl.p.set(SPOT[0],footY(SPOT[0],SPOT[1]),SPOT[1]);collect();startWorker();bg.ep++;bg.full=true;bg.n=0;
-  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;on=true;scene.matrixAutoUpdate=false;/* muuten koko maailma laskettaisiin uudelleen joka ruudussa */frame.last=0;fade=1;fadeTo=0;after=null;
-  s.addEventListener('end',()=>{on=false;scene.matrixAutoUpdate=true;b.disabled=false;joy.x=joy.y=0;aiming=null;arc.visible=ring.visible=false;cull.forEach(c=>c.o.layers.set(0));people.forEach(c=>{c.g.matrixWorldAutoUpdate=true;c.m.forEach(o=>o.layers.set(0));});rest.forEach(c=>{c.g.matrixWorldAutoUpdate=true;if(c.f){scene.remove(c.f);c.f.children.forEach(m=>m.geometry.dispose());}});renderer.shadowMap.autoUpdate=true;resetDam();game.stage=1;game.mode='alku';player.visible=true;setTimeout(resize,50);el('vrmsg').textContent='Miltä tuntui? Kerro Claudelle, pyörikö kuva sujuvasti ja tuliko huono olo.';});
+async function enter(kind,hero){sound.init();const B=[...document.querySelectorAll('#vrbtn button')];B.forEach(b=>b.disabled=true);let s;try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});}catch(e){B.forEach(b=>b.disabled=false);el('vrmsg').textContent='VR ei käynnistynyt. Salli VR, kun selain kysyy, ja yritä uudestaan. ('+(e.name||e)+')';return;}
+  story=kind!=='pato';own=null;endShown=false;fps={n:0,t:0,worst:0,avg:0,js:0};introPage.k=undefined;goSpot.first=true;rigYaw=0;off.set(0,0,0);lastL=null;facing=null;resetDam();
+  if(kind==='pato'){resume({hero:'munkki',quest:10,stage:1,fl:['vaittely','rock','tyokalut']});placeBoard();boardTex(HELP,'A-nappi: murra pato');pl.p.set(SPOT[0],footY(SPOT[0],SPOT[1]),SPOT[1]);}
+  else if(kind==='jatka'){resume(vload());facing=game.yaw;}
+  else{begin(hero);const h=introSpot(0);pl.p.set(h[0],footY(h[0],h[1]),h[1]);facing=h[2];introPage.k=0;}
+  dryFeet();board.visible=!story;collect();startWorker();bg.ep++;bg.full=true;bg.n=0;
+  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;on=true;scene.matrixAutoUpdate=false;/* muuten koko maailma laskettaisiin uudelleen joka ruudussa */frame.last=0;fade=1;fadeTo=0;after=null;if(kind==='uusi')startIntro();
+  s.addEventListener('end',()=>{if(game.mode==='kartta')closeMap();save();on=false;story=false;own=null;cur=null;[uiBig,uiSay,wrist,label,note,cloud].forEach(p=>p.m.visible=false);laser.visible=dot.visible=beam.visible=false;steps3.forEach(m=>m.visible=false);for(const i of['talk','ask','intro','toast'])DOM(i).hidden=true;menu();scene.matrixAutoUpdate=true;B.forEach(b=>b.disabled=false);joy.x=joy.y=0;aiming=null;arc.visible=ring.visible=false;cull.forEach(c=>c.o.layers.set(0));people.forEach(c=>{c.g.matrixWorldAutoUpdate=true;c.m.forEach(o=>o.layers.set(0));});rest.forEach(c=>{c.g.matrixWorldAutoUpdate=true;if(c.f){scene.remove(c.f);c.f.children.forEach(m=>m.geometry.dispose());}});renderer.shadowMap.autoUpdate=true;resetDam();game.stage=1;game.mode='alku';player.visible=true;setTimeout(resize,50);el('vrmsg').textContent=vload()?'Tarina jatkuu samasta kohdasta, kun painat Jatka.':'';});
   await renderer.xr.setSession(s);renderer.xr.setFoveation(1);}
-window.VR={get on(){return on;},breakDam,hands,pads,SPOT,get cull(){return cull;},get rest(){return rest;},bg};
-const wait=setInterval(async()=>{if(!game.ready)return;clearInterval(wait);setup();const ok=navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);el('vrgo').hidden=!ok;el('vrgo').onclick=enter;el('vrmsg').textContent=ok?'Vesi virtaa kohti sinua, mutta rannalla olet turvassa. Lopeta heti, jos tulee huono olo.':'Tämä laite tai selain ei tue VR:ää. Avaa sama osoite Quest-lasien selaimella.';},100);
+window.VR={get ui(){return cur;},get panel(){return ui;},pressA,pressB,get story(){return story;},get wrist(){return wrist;},get label(){return label;},get on(){return on;},breakDam,hands,pads,SPOT,get cull(){return cull;},get rest(){return rest;},bg};
+function menu(){const v=vload();el('vcont').hidden=!v;if(v)el('vcont').textContent='Jatka: '+HEROES[v.hero].name;el('vwarn').hidden=!v;}
+const wait=setInterval(async()=>{if(!game.ready)return;clearInterval(wait);setup();const ok=navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);el('vrbtn').hidden=!ok;menu();el('vcont').onclick=()=>enter('jatka');el('vm').onclick=()=>enter('uusi','munkki');el('vn').onclick=()=>enter('uusi','nunna');el('vp').onclick=()=>enter('pato');el('vrmsg').textContent=ok?'Pidä vapaata tilaa ympärilläsi ja lopeta heti, jos tulee huono olo.':'Tämä laite tai selain ei tue VR:ää. Avaa sama osoite Quest-lasien selaimella.';},100);
 }

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fi"><head><meta charset="utf-8">
-<title>Pattoon kosket VR (kokeilu)</title>
+<title>Pattoon kosket VR</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VR-kokeilu: seiso Pattoon rannalla ja katso, kun pato murtuu.">
+<meta name="description" content="Pattoon kosket Quest-laseilla: tarinan alku ja padon murtuminen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
@@ -17,7 +17,7 @@ button.quiet{background:rgba(26,21,18,.62);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>#vanha>*:not(#view):not(style){display:none!important}
-#vrui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;align-items:flex-start;padding:28px max(24px,6vw) 40px;background:linear-gradient(transparent 30%,rgba(20,13,9,.88))}#vrui h1{margin:0;font:600 clamp(40px,7vw,68px)/1 "Grenze Gotisch",Georgia,serif}#vrui p{margin:0;max-width:52ch}#vrgo{background:var(--ember);font-size:22px;min-height:64px;padding:16px 34px}#vrui a{color:inherit}</style>
+#vrui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;align-items:flex-start;padding:28px max(24px,6vw) 40px;background:linear-gradient(transparent 30%,rgba(20,13,9,.88))}#vrui h1{margin:0;font:600 clamp(40px,7vw,68px)/1 "Grenze Gotisch",Georgia,serif}#vrui p{margin:0;max-width:52ch}#vrbtn{display:flex;flex-wrap:wrap;gap:12px}#vrbtn button{font-size:20px;min-height:60px;padding:14px 26px}#vcont{background:var(--ember)}#vrui a{color:inherit}</style>
 <div id="vanha">
 <div id="view"></div>
 <style>
@@ -95,8 +95,8 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 <div id="glow"></div>
 <div id="paper" hidden><article><h2>Karjalan Kaiku</h2><h3>Pato on purettu – taimen nousee taas Jukoveteen</h3><p>Pattoon kosket vapautuivat illalla ryminällä. Toimitusjohtaja Osinkosen mukaan vesi virtasi "täysin ilman hallituksen lupaa".</p><p><b>Räjähdys vältettiin maistajaisilla.</b> Raju-Rauno nukkui koko purun ajan.</p><div><button id="walk">Lähde koskijuhliin</button><button id="replay">Katso uudestaan</button></div></article></div>
 </div>
-<div id="vrui"><h1>Pattoon kosket VR</h1><p>Kokeilu Quest-laseille: seisot rannalla ja murrat padon. Tarina ei ole vielä mukana.</p><button id="vrgo" hidden>Siirry VR:ään</button><p id="vrmsg" role="status">Ladataan maailmaa…</p><p><a href="../3d/">Pelaa 3D-peliä</a></p></div>
-<script>window.NOLOOP=1;/* kokeilu ei lue eikä muuta pelien tallennuksia, ja vuodenaika on aina kesä */
+<div id="vrui"><h1>Pattoon kosket VR</h1><p>Osa 1: tarinan alku Quest-laseille. Puhu igumenille tai igumenialle, kulje Pattoon laiturille ja etsi Eeron verkko.</p><div id="vrbtn" hidden><button id="vcont" hidden>Jatka</button><button id="vm">Aloita: Veli Paavali</button><button id="vn">Aloita: Sisar Anna</button><button id="vp" class="quiet">Murra pato</button></div><p id="vwarn" hidden>Uusi peli korvaa VR-pelin vanhan tallennuksen. 2D- ja 3D-pelien tallennukset säilyvät.</p><p id="vrmsg" role="status">Ladataan maailmaa…</p><p><a href="../3d/">Pelaa 3D-peliä</a></p></div>
+<script>window.NOLOOP=1;/* VR-peli ei lue eikä muuta 2D- ja 3D-pelien tallennuksia, ja vuodenaika on aina kesä */
 {const g=Storage.prototype.getItem,s=Storage.prototype.setItem,r=Storage.prototype.removeItem,own=k=>String(k).startsWith('pattoon-');Storage.prototype.getItem=function(k){return k==='pattoon-kosket-3d-vuodenaika'?'kesa':own(k)?null:g.call(this,k);};Storage.prototype.setItem=function(k,v){if(!own(k))s.call(this,k,v);};Storage.prototype.removeItem=function(k){if(!own(k))r.call(this,k);};}</script>
 <script src="../3d/js/three.min.js?v=b2109dd9"></script>
 <script src="../3d/js/world.js?v=b2109dd9"></script>
@@ -110,5 +110,5 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 <script src="../3d/js/seasons.js?v=b2109dd9"></script>
 <script src="../3d/js/folk.js?v=b2109dd9"></script>
 <script src="../3d/js/game.js?v=b2109dd9"></script>
-<script src="vr.js?v=c5622c02"></script>
+<script src="vr.js?v=db244668"></script>
 </body></html>

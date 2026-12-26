@@ -51,9 +51,11 @@ function makeBoard(){board=new THREE.Group();const c=board.cv=document.createEle
 function placeBoard(){const a=Math.atan2(-SPOT[0],-SPOT[1]),b=a-.86,x=SPOT[0]+Math.sin(b)*BOARD[1]*.8,z=SPOT[1]+Math.cos(b)*BOARD[1]*.8;board.position.set(x,meshY(x,z),z);board.rotation.y=b+Math.PI;}
 
 /* ---- Paikka ja kääntyminen pään ympäri ---- */
-function setRig(){rig.rotation.y=rigYaw;v.copy(off).applyAxisAngle(UP,rigYaw);rig.position.set(pl.p.x-v.x,pl.p.y,pl.p.z-v.z);rig.updateMatrixWorld(true);}
+const row={x:0,y:0,fast:false,w:0,drop:0},SEAT=-1.0;
+const base=()=>game.boatOn?{x:bt.p.x+Math.sin(bt.yaw)*SEAT,y:bt.p.y+.085-row.drop,z:bt.p.z+Math.cos(bt.yaw)*SEAT}:pl.p;
+function setRig(){const b=base();rig.rotation.y=rigYaw;v.copy(off).applyAxisAngle(UP,rigYaw);rig.position.set(b.x-v.x,b.y,b.z-v.z);rig.updateMatrixWorld(true);}
 function readHead(frame){const p=ref&&frame.getViewerPose(ref);if(!p)return null;hm.fromArray(p.transform.matrix);const l=new THREE.Vector3().setFromMatrixPosition(hm);hm.premultiply(rig.matrixWorld);hm.decompose(head,hq,v);hf.set(0,0,-1).applyQuaternion(hq);return l;}
-function turnBy(a,l){rigYaw+=a;const w=new THREE.Vector3(head.x-pl.p.x,0,head.z-pl.p.z).applyAxisAngle(UP,-rigYaw);off.set(l.x-w.x,0,l.z-w.z);setRig();}
+function turnBy(a,l){rigYaw+=a;const b=base(),w=new THREE.Vector3(head.x-b.x,0,head.z-b.z).applyAxisAngle(UP,-rigYaw);off.set(l.x-w.x,0,l.z-w.z);setRig();}
 /* start-näkymässä katse käännetään kohti patoa, seisoi pelaaja huoneessaan miten päin tahansa */
 function goSpot(l,face){pl.p.set(SPOT[0],footY(SPOT[0],SPOT[1]),SPOT[1]);if(l){off.set(l.x,0,l.z);if(face){const f=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().copy(rig.matrixWorld).invert().multiply(hm)));rigYaw=Math.atan2(-SPOT[0],-SPOT[1])-Math.atan2(f.x,f.z);}}setRig();}
 const jump=f=>{if(after)return;after=f;fadeTo=1;};
@@ -86,12 +88,25 @@ talkCam=dt=>{if(!on)return talk0(dt);headCam();const A=talkWho&&talkWho!==player
 introCam=dt=>{if(!on)return intro0(dt);headCam();if(intro.i===2){const A=osinkonen;FILL.position.set(lerpN(A.position.x,head.x,.62),A.position.y+2.2,lerpN(A.position.z,head.z,.62));FILL.intensity=4;}};
 const lerpN=(a,b,t)=>a+(b-a)*t;
 const goalA=goal0,actA=action,travelA=travel,endI=endIntro,pageI=introPage;
-goal0=()=>story&&game.quest>3?['Osa 1 on valmis. Soutu erakon saareen tulee seuraavassa osassa. Kylässä saa vielä kulkea.']:goalA();
-action=()=>{const a=actA();if(!story||!a)return a;if(/vene/i.test(a.t))return{t:'Katso venettä',f:()=>{endShown=false;endPanel();}};return a;};
+goal0=()=>story&&game.quest>5?['Osa 2 on valmis. Kunnanjohtaja ja Pieleksa tulevat seuraavassa osassa. Saat vielä kulkea ja soudella.']:goalA();
+action=()=>{const a=actA();if(!story||!a)return a;if(a.t==='Nouse veneeseen')return{t:a.t,f:()=>boardBoat(a.f)};if(a.t==='Nouse maihin')return{t:a.t,f:()=>leaveBoat(a.f)};if(game.quest>5&&a.t==='Puhu kunnanjohtajalle')return{t:a.t,f:()=>{endShown=false;endPanel();}};return a;};
 travel=k=>{if(!on)return travelA(k);if(!game.been.has(k)||!byLand(k))return;closeMap();sound.bell();jump(()=>{goPlace(k);orient(game.yaw);toast((game.hero==='munkki'?'Rukouspolku':'Tuohuksen valo')+': '+placeName(k));});};
 INTRO[4][1]=()=>'Vasemman käden taulu kertoo aina seuraavan tehtävän, ja maassa näkyvät nuolet osoittavat suunnan. A-nappi puhuu ja toimii. B, X ja Y avaavat kartan. Vasen tikku kävelee, oikea kääntää, ja oikea tikku eteen tai liipaisin hyppää. Kaikki pelin henkilöt, yhtiöt ja paikat ovat kuvitteellisia.';
 /* rantavedessä seisovat siirretään lähimpään kuivaan kohtaan: laseissa jalat näkyvät läheltä */
 function dryFeet(){for(const g of[eero,matti,town.p.turisti,town.p.aino]){const X=g.position.x,Z=g.position.z,ok=(x,z)=>{for(let a=0;a<6.28;a+=.785)if(meshY(x+Math.cos(a)*.45,z+Math.sin(a)*.45)<water.level+.06)return false;return!onPier(x,z)&&steep(x,z)<.5&&!SOLID.some(s=>Math.hypot(x-s[0],z-s[1])<s[2]+.3)&&Math.hypot(x-rack.position.x,z-rack.position.z)>1.6;};if(ok(X,Z))continue;let b=null;for(let q=.3;q<6&&!b;q+=.3)for(let a=0;a<6.28;a+=.3){const x=X+Math.cos(a)*q,z=Z+Math.sin(a)*q;if(ok(x,z)){b=[x,z];break;}}if(b)g.position.set(b[0],meshY(b[0],b[1]),b[1]);}}
+/* Soutu: vene kiihtyy ja kääntyy hitaasti, ja pelaaja kääntyy veneen mukana. Vene ei käänny itsestään rannassa, vaan pysähtyy pehmeästi */
+const move0=movePlayer;
+movePlayer=dt=>{if(!on||!game.boatOn)return move0(dt);const go=canMove(),x=go?row.x:0,y=go?row.y:0,k=rowK();
+  bt.v+=((y>0?y*(row.fast?7:4.8)*k:y*1.8)-bt.v)*Math.min(1,dt*.7);row.w+=(-x*.36*(y<-.2?-1:1)-row.w)*Math.min(1,dt*2);const a=row.w*dt;bt.yaw+=a;rigYaw+=a;
+  const S=Math.sin(bt.yaw),C=Math.cos(bt.yaw),d=Math.sign(bt.v)||1,nx=bt.p.x+S*bt.v*dt,nz=bt.p.z+C*bt.v*dt;if(nz<-43&&waterAt(nx,nz).d>.5&&waterAt(nx+S*2.4*d,nz+C*2.4*d).d>.3){bt.p.x=nx;bt.p.z=nz;}else bt.v*=Math.max(0,1-dt*5);
+  bt.ph+=dt*(Math.abs(bt.v)*.42+Math.abs(row.w)*2.2);if(Math.abs(bt.v)>1&&Math.random()<dt*7){const s=Math.random()<.5?-1:1;puff(bt.p.x+C*s*2.6,water.level+.1,bt.p.z-S*s*2.6,0,1.2,0,.09,.5,.8,1);}
+  pl.p.set(bt.p.x,bt.p.y,bt.p.z);pl.yaw=bt.yaw;pl.v=0;};
+/* keula valmiiksi avoveteen, mieluiten kohti seuraavaa kohdetta */
+function boardBoat(f){jump(()=>{f();const T=goal()[1],w=T?Math.atan2(T.x-bt.p.x,T.z-bt.p.z):bt.yaw;let best=bt.yaw;for(const a of[0,.3,-.3,.6,-.6,.9,-.9,1.3,-1.3,1.7,-1.7,2.2,-2.2,2.7,-2.7,3.1]){let ok=true;for(let q=2;q<16;q+=1.5){const x=bt.p.x+Math.sin(w+a)*q,z=bt.p.z+Math.cos(w+a)*q;if(z>-43||waterAt(x,z).d<.6){ok=false;break;}}if(ok){best=w+a;break;}}
+  bt.yaw=best;bt.v=0;row.w=0;row.drop=lastL?Math.max(0,lastL.y-1.05):0;pl.p.copy(bt.p);orient(bt.yaw);toast('Vasen tikku eteen: souda. Sivulle: käännä venettä.');});}
+function leaveBoat(f){jump(()=>{f();row.drop=0;row.w=0;const T=goal()[1];orient(T?Math.atan2(T.x-pl.p.x,T.z-pl.p.z):bt.yaw);});}
+/* Pattoossa vene odottaa aina laiturin pään vieressä */
+const place0=goPlace;goPlace=k=>{place0(k);if(on||story)if(k==='pattoo'){const[sx,sz,dx,dz]=game.shore;bt.p.set(sx+dx*10+dz*-2.3,water.level,sz+dz*10+dx*2.3);bt.yaw=Math.atan2(dx,dz);bt.v=0;}};
 /* introssa seisotaan paikoissa, joista kerrotaan */
 const home=()=>{const h=homeGate(),a=abbot().position;return[h[0],h[1],Math.atan2(a.x-h[0],a.z-h[1])];};
 function introSpot(i){if(i===0){const p=placePos('pattoo');return[p[0],p[1],p[2]];}if(i===1)return[SPOT[0],SPOT[1],Math.atan2(-SPOT[0],-SPOT[1])];if(i===2){const o=osinkonen,a=o.home,x=o.position.x+Math.sin(a)*2.1,z=o.position.z+Math.cos(a)*2.1;return[x,z,a+Math.PI];}return home();}
@@ -111,27 +126,28 @@ function makeUI(){uiBig=ui=panel(1.12,.84,1000);uiSay=panel(1.06,.46,1000);wrist
   const s=new THREE.Shape();s.moveTo(0,.2);s.lineTo(.17,-.12);s.lineTo(0,-.03);s.lineTo(-.17,-.12);s.closePath();const g=new THREE.ShapeGeometry(s).rotateX(Math.PI/2);for(let i=0;i<3;i++){const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#ff8a3c',side:THREE.DoubleSide,toneMapped:false,transparent:true,opacity:.95-.2*i}));m.visible=false;scene.add(m);steps3.push(m);}
   const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));laser=new THREE.Line(lg,new THREE.LineBasicMaterial({color:'#ffd9b8',toneMapped:false}));laser.frustumCulled=false;laser.visible=false;dot=new THREE.Mesh(new THREE.SphereGeometry(.009,10,8),new THREE.MeshBasicMaterial({color:'#e8641c',toneMapped:false}));dot.visible=false;dot.renderOrder=21;scene.add(laser,dot);}
 let spot=null,own=null;   // oma ilmoitus, esimerkiksi osan loppu
-function endPanel(){if(endShown||!on)return;endShown=true;own={who:'Osa 1 on valmis',text:'Sait airot Eerolta. Soutu erakon saareen tehdään seuraavassa osassa.\n\nTallennus säilyy, joten jatkat tästä myöhemmin.',btns:[{t:'Jää kylään',f:()=>own=null},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};}
+function endPanel(){if(endShown||!on)return;endShown=true;own={who:'Osa 2 on valmis',text:'Sait Sannalta tutkimusraportin. Kunnanjohtaja ja Pieleksa tehdään seuraavassa osassa.\n\nTallennus säilyy, joten jatkat tästä myöhemmin.',btns:[{t:'Jää rannoille',f:()=>own=null},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};}
 /* Mitä isossa taulussa pitää näkyä juuri nyt */
 function want(){
   if(own)return{...own,kind:'oma'};
   if(game.mode==='puhe'&&shown('talk'))return{kind:'puhe',who:DOM('who').textContent,text:DOM('line').textContent,btns:[]};
   if(game.mode==='puhe'&&shown('ask'))return{kind:'puhe',who:DOM('askwho').textContent,text:DOM('askline').textContent,btns:[...DOM('askopts').children].map(b=>({t:b.firstChild?b.firstChild.textContent:'',n:b.querySelector('small')?.textContent||'',off:b.disabled,f:()=>b.click()}))};
+  if(game.mode==='lehti'&&shown('news'))return{kind:'lehti',who:'Karjalan Kaiku',head:DOM('nh').textContent,text:[DOM('nl').textContent,...[...DOM('nb').children].map(e=>e.textContent)].join('\n\n'),btns:[{t:'Sulje lehti',f:()=>DOM('nx').click()}]};
   if(game.mode==='intro')return{kind:'intro',who:DOM('it').textContent,text:DOM('ix').textContent,btns:[{t:DOM('in').textContent,f:()=>DOM('in').click()},...(intro.i?[{t:'Takaisin',f:()=>DOM('ib').click()}]:[]),{t:'Ohita intro',f:()=>DOM('is').click()}]};
   if(game.mode==='kartta')return{kind:'kartta',who:'Kartta',text:story?goal()[0]:'Valitse paikka, johon haluat kulkea.',btns:[...Object.keys(PLACES).filter(k=>game.been.has(k)&&byLand(k)&&Math.hypot(placePos(k)[0]-pl.p.x,placePos(k)[1]-pl.p.z)>30).map(k=>({t:'Kulje: '+placeName(k),f:()=>travel(k)})),{t:'Sulje kartta',f:()=>closeMap()}]};
   return null;}
-function drawUI(w){const p=ui,g=p.g,W=p.c.width,H=p.c.height,map=w.kind==='kartta',L=map?556:44,R=W-44;g.fillStyle='#f0e6d0';g.fillRect(0,0,W,H);g.strokeStyle='#5b4632';g.lineWidth=12;g.strokeRect(6,6,W-12,H-12);
+function drawUI(w){const p=ui,g=p.g,W=p.c.width,H=p.c.height,map=w.kind==='kartta',L=map?556:44,R=W-44;g.fillStyle='#f0e6d0';g.fillRect(0,0,W,H);g.strokeStyle='#5b4632';g.lineWidth=12;g.strokeRect(6,6,W-12,H-12);ui.m.scale.setScalar(w.head?1.45:1);
   if(map){const c=DOM('mapc'),h=H-60,s=h/c.height,mw=c.width*s;g.drawImage(c,30,30,mw,h);g.textAlign='center';w.spots=[];const X=x=>30+(x-MX)/MW*mw,Y=z=>30+(z-MZ)/MH*h;for(const k of['valumo','saari','pattoo','pato','tuikkula','sanna','ranta']){const q=SPOTS.find(s=>s[0]===k);g.font=F(23,1);const t=placeName(k),tw=g.measureText(t).width+12,x=clamp(X(q[1]+(({pato:30,pattoo:14,tuikkula:-18,sanna:10})[k]||0)),34+tw/2,26+mw-tw/2),y=Y(q[2]+q[3])+10;w.spots.push({k,r:[x-tw/2-8,y-44,tw+16,62]});g.fillStyle=spot===k?'#e8641c':'#fbf4e0';g.fillRect(x-tw/2,y-20,tw,29);g.fillStyle='#2a1c10';g.fillText(t,x,y+2);}
     const x=X(clamp(pl.p.x,MX+6,MX+MW-6)),y=Y(clamp(pl.p.z,MZ+6,MZ+MH-6));g.fillStyle='#e8641c';g.strokeStyle='#fff6e6';g.lineWidth=4;g.beginPath();g.arc(x,y,10,0,7);g.fill();g.stroke();g.font=F(20,1);g.lineWidth=5;g.strokeText('Sinä',x,y-15);g.fillText('Sinä',x,y-15);g.textAlign='left';}
   let who=w.who,body=w.text;if(map&&spot){const q=SPOTS.find(s=>s[0]===spot),here=Math.hypot(pl.p.x-q[1],pl.p.z-q[2]);who=placeName(spot);body=q[4]+' '+(here<34?'Olet täällä.':Math.round(here)+' m. '+(game.been.has(spot)&&PLACES[spot]&&byLand(spot)?'Paina liipaisinta, niin kuljet sinne.':q[5]()));}
-  let y=70;g.fillStyle='#8a3210';g.font=F(42,1);for(const l of wrap(g,who,R-L)){g.fillText(l,L,y);y+=46;}y+=10;g.fillStyle='#1f1712';
-  const n=w.btns.length,bh=n>4?64:76,bt=H-34-n*(bh+10);let fs=map?34:52,T;do{g.font=F(fs);T=wrap(g,body,R-L);if(y+T.length*fs*1.28<(map?bt-46:n?bt-8:H-66)||fs<24)break;fs-=2;}while(true);for(const l of T){g.fillText(l,L,y+fs*.75);y+=fs*1.28;}
+  let y=70;g.fillStyle='#8a3210';g.font=F(42,1);for(const l of wrap(g,who,R-L)){g.fillText(l,L,y);y+=46;}if(w.head){g.fillStyle='#1f1712';g.font='700 38px Georgia,serif';for(const l of wrap(g,w.head,R-L)){g.fillText(l,L,y+4);y+=44;}}y+=10;g.fillStyle='#1f1712';
+  const n=w.btns.length,bh=n>4||w.head?60:76,bt=H-34-n*(bh+10);let fs=map?34:52,T;do{g.font=F(fs);T=wrap(g,body,R-L);if(y+T.length*fs*1.28<(map?bt-46:n?bt-8:H-66)||fs<24)break;fs-=2;}while(true);for(const l of T){g.fillText(l,L,y+fs*.75);y+=fs*1.28;}
   if(map){g.fillStyle='#6d5a3c';g.font=F(24);g.fillText('Sujuvuus '+Math.round(fps.avg)+', hitain '+Math.round(fps.worst)+', laskenta '+(fps.js||0).toFixed(1).replace('.',',')+' ms',L,bt-22);}
   if(!n){g.fillStyle='#8a3210';g.font=F(27,1);g.fillText('Jatka: liipaisin tai A',L,H-30);}
   w.btns.forEach((b,i)=>{const Y0=bt+i*(bh+10);b.r=[L,Y0,R-L,bh];g.fillStyle=b.off?'#b9ad97':i===hover?'#e8641c':'#2b231d';g.fillRect(...b.r);g.fillStyle=b.off?'#5b4f42':i===hover?'#1a0d05':'#fff6e6';g.font=F(30,1);g.fillText(b.t,L+22,Y0+bh/2+(b.n?-1:11));if(b.n){g.font=F(21);g.fillText(b.n,L+22,Y0+bh/2+25);}});
   p.t.needsUpdate=true;}
 /* Puhetaulu tulee puhujan viereen niin, että kasvot jäävät näkyviin. Muut taulut tulevat eteen oikealle */
-function placeUI(kind){let ux=hf.x,uz=hf.z,D=1.75,side=.82;const A=kind==='puhe'?(talkWho&&talkWho!==player?talkWho:talkWith):null;if(A){ux=A.position.x-head.x;uz=A.position.z-head.z;const d=Math.hypot(ux,uz)||1;D=clamp(d*.92,1.35,2.0);side=.86;}else if(kind==='kartta'||kind==='oma')side=0;
+function placeUI(kind){let ux=hf.x,uz=hf.z,D=1.75,side=.82;const A=kind==='puhe'?(talkWho&&talkWho!==player?talkWho:talkWith):null;if(A){ux=A.position.x-head.x;uz=A.position.z-head.z;const d=Math.hypot(ux,uz)||1;D=clamp(d*.92,1.35,2.0);side=.86;}else if(kind!=='intro')side=0;
   const l=Math.hypot(ux,uz)||1;ux/=l;uz/=l;ui.m.position.set(head.x+ux*D-uz*side,head.y-.06,head.z+uz*D+ux*side);const g=meshY(ui.m.position.x,ui.m.position.z)+.55;if(ui.m.position.y<g)ui.m.position.y=g;face(ui.m);}
 let cur=null,hoverSpot=false;
 function runUI(l){
@@ -144,15 +160,15 @@ function runUI(l){
   /* ranteen taulu, toiminnon nimi ohjaimen päällä, ilmoitukset ja tervehdykset */
   const play=game.mode==='peli'&&!w,LH=hands.find(h=>h.side==='left'),RH=hands.find(h=>h.side==='right'),act=play&&story?action():null;
   wrist.m.visible=!!(play&&LH);label.m.visible=!!(act&&RH);
-  const G=play?goal():null,T=G&&G[1],d=T?Math.hypot(T.x-pl.p.x,T.z-pl.p.z):0;let far=null;if(T&&d>85)for(const k in PLACES)if(game.been.has(k)&&byLand(k)){const p=placePos(k);if(Math.hypot(p[0]-T.x,p[1]-T.z)<60&&Math.hypot(p[0]-pl.p.x,p[1]-pl.p.z)>40)far=k;}
+  const G=play?goal():null,T=G&&G[1],d=T?Math.hypot(T.x-pl.p.x,T.z-pl.p.z):0;let far=null;if(T&&d>85&&!game.boatOn)for(const k in PLACES)if(game.been.has(k)&&byLand(k)){const p=placePos(k);if(Math.hypot(p[0]-T.x,p[1]-T.z)<60&&Math.hypot(p[0]-pl.p.x,p[1]-pl.p.z)>40)far=k;}
   if(wrist.m.visible){const t=story?G[0]+(far?`\nPaina B ja valitse kartalta ${placeName(far)}.`:''):dam.state==='ehjä'?'Murra pato A-napista.':'Kosket ovat vapaat!';small(wrist,t+(T?Math.round(d):'')+story,(g,W,H0)=>{g.fillStyle='#ffb27a';g.font=F(32,1);g.fillText(!story?'Pattoon kosket':T?'Tehtävä, '+Math.round(d)+' m':'Tehtävä',26,48);g.fillStyle='#fff6e6';let fs=40,L;do{g.font=F(fs);L=wrap(g,t,W-52);if(L.length*fs*1.2<H0-168||fs<24)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,26,92+fs*.4+i*fs*1.2));g.fillStyle='#e8641c';g.fillRect(20,H0-74,W-40,56);g.fillStyle='#1a0d05';g.font=F(32,1);g.fillText('Kartta: B, X tai Y',38,H0-35);});v.setFromMatrixPosition(LH.g.matrixWorld);wrist.m.position.set(v.x,v.y+.18,v.z);face(wrist.m);}
   if(label.m.visible){small(label,act.t,(g,W,H0)=>{g.fillStyle='#e8641c';g.beginPath();g.arc(66,H0/2,40,0,7);g.fill();g.fillStyle='#1a0d05';g.textAlign='center';g.font=F(50,1);g.fillText('A',66,H0/2+18);g.textAlign='left';g.fillStyle='#fff6e6';let fs=50;do{g.font=F(fs,1);fs-=2;}while(g.measureText(act.t).width>W-150&&fs>22);g.fillText(act.t,126,H0/2+16);});v.setFromMatrixPosition(RH.g.matrixWorld);label.m.position.set(v.x,v.y+.11,v.z);face(label.m);}
   const nt=shown('toast')&&fade<.5&&story?DOM('toast').textContent:'';if(nt!==noteT){noteT=nt;if(nt){small(note,nt,(g,W,H0)=>{g.fillStyle='#fff6e6';let fs=42,L;do{g.font=F(fs,1);L=wrap(g,nt,W-60);if(L.length*fs*1.2<H0-26||fs<22)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,30,H0/2-(L.length*fs*1.2)/2+fs*.95+i*fs*1.2));});const q=Math.hypot(hf.x,hf.z)||1;note.m.position.set(head.x+hf.x/q*1.6,head.y-.42,head.z+hf.z/q*1.6);const gy=meshY(note.m.position.x,note.m.position.z)+.25;if(note.m.position.y<gy)note.m.position.y=gy;face(note.m);}}note.m.visible=!!nt&&!w;
   const B=mk.bub,bo=story&&play&&B&&B.t>0&&B.p&&B.p.visible&&B.p.position.distanceTo(head)<28;cloud.m.visible=!!bo;if(bo){small(cloud,B.x,(g,W,H0)=>{g.fillStyle='#fff6e6';let fs=40,L;do{g.font=F(fs);L=wrap(g,B.x,W-44);if(L.length*fs*1.2<H0-24||fs<22)break;fs-=2;}while(true);L.forEach((x,i)=>g.fillText(x,22,H0/2-(L.length*fs*1.2)/2+fs*.9+i*fs*1.2));});const s=clamp(B.p.position.distanceTo(head)/3.2,.8,5);cloud.m.scale.setScalar(s);cloud.m.position.set(B.p.position.x,B.p.position.y+2.0*B.p.scale.y+.16*s,B.p.position.z);face(cloud.m);}
-  const showDir=story&&play&&T&&!far&&d>3.2;steps3.forEach((m,i)=>{m.visible=!!showDir;if(!showDir)return;const a=Math.atan2(T.x-pl.p.x,T.z-pl.p.z),r=1.5+i*.5,x=pl.p.x+Math.sin(a)*r,z=pl.p.z+Math.cos(a)*r;m.position.set(x,Math.max(footY(x,z),pl.p.y-.25)+.07,z);m.rotation.y=a;});
-  beam.visible=!!(showDir&&d>7);if(beam.visible)beam.position.set(T.x,T.y+3.6,T.z);
+  const showDir=story&&play&&T&&!far&&d>3.2;steps3.forEach((m,i)=>{m.visible=!!showDir;if(!showDir)return;const a=Math.atan2(T.x-pl.p.x,T.z-pl.p.z),B=game.boatOn,r=B?14+i*3.2:1.5+i*.5,x=pl.p.x+Math.sin(a)*r,z=pl.p.z+Math.cos(a)*r;m.position.set(x,B?water.level+.16:Math.max(footY(x,z),pl.p.y-.25)+.07,z);m.scale.setScalar(B?6:1);m.rotation.y=a;});
+  beam.visible=!!(showDir&&d>7);if(beam.visible){const q=Math.max(1,d*.045);beam.scale.set(q,Math.max(1,q*.7),q);beam.position.set(T.x,T.y+.1+3.5*beam.scale.y,T.z);}
   if(play&&story&&(noteN=(noteN+1)%30)===0)notePlaces();
-  if(story&&play&&game.quest>3&&!endShown&&!nt&&!after)endPanel();}
+  if(story&&play&&game.quest>5&&!endShown&&!nt&&!after)endPanel();}
 const canMove=()=>game.mode==='peli'&&!own&&!after;
 /* true = painallus kuului taululle */
 function uiPress(){if(!cur)return false;const t=frame.last;if(t-lastClick<260)return true;lastClick=t;if(hover>=0){const b=cur.btns[hover];buzz(.4,25);sound.pluck?.(520,0,.12);b.f();}else if(cur.kind==='kartta'&&hoverSpot&&spot){const k=spot;if(PLACES[k]&&game.been.has(k)&&byLand(k)&&Math.hypot(placePos(k)[0]-pl.p.x,placePos(k)[1]-pl.p.z)>30)travel(k);}else if(cur.kind==='puhe'&&!cur.btns.length){nextLine();}return true;}
@@ -164,20 +180,20 @@ function onWrist(c){if(!wrist.m.visible)return false;const[o,d]=ray(c);caster.se
 function orient(yaw){const l=lastL;if(!l)return void(facing=yaw);off.set(l.x,0,l.z);const f=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().copy(rig.matrixWorld).invert().multiply(hm)));rigYaw=yaw-Math.atan2(f.x,f.z);setRig();}
 
 function controls_(dt,l){const L=pads.left,R=pads.right,dz=x=>Math.abs(x)<.18?0:x;
-  let x=0,y=0;if(L){x=dz(L.axes[2]??L.axes[0]??0);y=-dz(L.axes[3]??L.axes[1]??0);}const run=L?.buttons[1]?.pressed?1:.5;const Lb=!!(L&&(L.buttons[4]?.pressed||L.buttons[5]?.pressed));if(Lb&&!wasL)pressB();wasL=Lb;const go=canMove();joy.x=go?x*run:0;joy.y=go?y*run:0;moving+=((go&&Math.hypot(x,y)>.05?1:0)-moving)*Math.min(1,dt*6);game.yaw=Math.atan2(hf.x,hf.z);
+  let x=0,y=0;if(L){x=dz(L.axes[2]??L.axes[0]??0);y=-dz(L.axes[3]??L.axes[1]??0);}const run=L?.buttons[1]?.pressed?1:.5;const Lb=!!(L&&(L.buttons[4]?.pressed||L.buttons[5]?.pressed));if(Lb&&!wasL)pressB();wasL=Lb;const go=canMove();row.x=x;row.y=y;row.fast=run===1;joy.x=go?x*run:0;joy.y=go?y*run:0;moving+=((game.boatOn?clamp(Math.abs(bt.v)*.06+Math.abs(row.w)*1.6,0,.8):go&&Math.hypot(x,y)>.05?1:0)-moving)*Math.min(1,dt*6);game.yaw=Math.atan2(hf.x,hf.z);
   if(R){const rx=dz(R.axes[2]??R.axes[0]??0),ry=dz(R.axes[3]??R.axes[1]??0);if(Math.abs(rx)>.6&&!snap&&!aim){snap=true;turnBy(-Math.sign(rx)*Math.PI/6,l);}if(Math.abs(rx)<.3)snap=false;
-    if(ry<-.6&&!aim&&!aiming&&!snap&&canMove()){aim=true;aiming=hands.find(h=>h.side==='right')?.c;}if(aim&&ry>-.3){aim=false;endArc();}
+    if(ry<-.6&&!aim&&!aiming&&!snap&&canMove()&&!game.boatOn){aim=true;aiming=hands.find(h=>h.side==='right')?.c;}if(aim&&ry>-.3){aim=false;endArc();}
     const A=!!(R.buttons[4]?.pressed);if(A&&!wasA)pressA();wasA=A;const Bb=!!(R.buttons[5]?.pressed);if(Bb&&!wasB)pressB();wasB=Bb;}
   if(aiming)traceArc(aiming);}
 /* kun pelaaja kävelee oikeasti huoneessaan, hahmo seuraa ja korkeus elää maaston mukaan */
-function roomWalk(l){const dx=head.x-pl.p.x,dz=head.z-pl.p.z;if(dx*dx+dz*dz<.0004)return;if(canStand(head.x,head.z,pl.p.y)){pl.p.x=head.x;pl.p.z=head.z;off.set(l.x,0,l.z);}}
+function roomWalk(l){if(game.boatOn)return;const dx=head.x-pl.p.x,dz=head.z-pl.p.z;if(dx*dx+dz*dz<.0004)return;if(canStand(head.x,head.z,pl.p.y)){pl.p.x=head.x;pl.p.z=head.z;off.set(l.x,0,l.z);}}
 
 function frame(t,fr){
   const ms=frame.last?Math.min(100,t-frame.last):14;frame.last=t;const dt=ms/1000;if(!game.ready)return;
   if(!on||!fr){if(document.hidden)return;tick(dt);draw();return;}
   const js0=performance.now();frameNo++;ref=renderer.xr.getReferenceSpace();setRig();const l=readHead(fr);
   if(l){lastL=l;if(goSpot.first){goSpot.first=false;if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
-  tick(dt);player.visible=false;setRig();if(l)readHead(fr);
+  tick(dt);player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;}setRig();if(l)readHead(fr);
   if(after){fade=Math.min(1,fade+dt/.13);if(fade>=1){const f=after;f();after=null;fadeTo=0;if(l)readHead(fr);culling(true);}}else fade=Math.max(0,fade-dt/.2);
   veil.material.uniforms.f.value=fade;veil.material.uniforms.v.value=moving*.92;veil.visible=fade>0||moving>.02;
   if(l)runUI(l);if(!story)damState();if(dam.state==='murtuu'&&frameNo%8===0)buzz(Math.min(.7,game.shake),60);
@@ -193,7 +209,7 @@ function setup(){
   makeVeil();makeBoard();makeArc();makeUI();if(!mapCv)drawMap();const skin=std('#d9a07c'),cloth=std('#2b2a2e');
   for(let i=0;i<2;i++){const c=renderer.xr.getController(i),g=renderer.xr.getControllerGrip(i),h={c,g,side:''};hands.push(h);const m=new THREE.Group();const a=new THREE.Mesh(new THREE.SphereGeometry(.043,14,10),skin);a.scale.set(.8,.75,1.25);const s=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.16,14),cloth);s.rotation.x=Math.PI/2;s.position.z=.12;m.add(a,s);g.add(m);rig.add(c,g);
     c.addEventListener('connected',e=>{h.side=e.data.handedness;if(h.side in pads)pads[h.side]=e.data.gamepad||null;});c.addEventListener('disconnected',()=>{if(h.side in pads)pads[h.side]=null;h.side='';});
-    c.addEventListener('selectstart',()=>{if(uiPress())return;if(onWrist(c))return pressB();if(!story&&onBoard(c))breakDam();else if(!aiming&&canMove())aiming=c;});c.addEventListener('selectend',()=>{if(aiming===c&&!aim)endArc();});}
+    c.addEventListener('selectstart',()=>{if(uiPress())return;if(onWrist(c))return pressB();if(!story&&onBoard(c))breakDam();else if(!aiming&&canMove()&&!game.boatOn)aiming=c;});c.addEventListener('selectend',()=>{if(aiming===c&&!aim)endArc();});}
   resize();renderer.setAnimationLoop(frame);}
 async function enter(kind,hero){sound.init();const B=[...document.querySelectorAll('#vrbtn button')];B.forEach(b=>b.disabled=true);let s;try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});}catch(e){B.forEach(b=>b.disabled=false);el('vrmsg').textContent='VR ei käynnistynyt. Salli VR, kun selain kysyy, ja yritä uudestaan. ('+(e.name||e)+')';return;}
   story=kind!=='pato';own=null;endShown=false;fps={n:0,t:0,worst:0,avg:0,js:0};introPage.k=undefined;goSpot.first=true;rigYaw=0;off.set(0,0,0);lastL=null;facing=null;resetDam();
@@ -204,7 +220,7 @@ async function enter(kind,hero){sound.init();const B=[...document.querySelectorA
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;on=true;scene.matrixAutoUpdate=false;/* muuten koko maailma laskettaisiin uudelleen joka ruudussa */frame.last=0;fade=1;fadeTo=0;after=null;if(kind==='uusi')startIntro();
   s.addEventListener('end',()=>{if(game.mode==='kartta')closeMap();save();on=false;story=false;own=null;cur=null;[uiBig,uiSay,wrist,label,note,cloud].forEach(p=>p.m.visible=false);laser.visible=dot.visible=beam.visible=false;steps3.forEach(m=>m.visible=false);for(const i of['talk','ask','intro','toast'])DOM(i).hidden=true;menu();scene.matrixAutoUpdate=true;B.forEach(b=>b.disabled=false);joy.x=joy.y=0;aiming=null;arc.visible=ring.visible=false;cull.forEach(c=>c.o.layers.set(0));people.forEach(c=>{c.g.matrixWorldAutoUpdate=true;c.m.forEach(o=>o.layers.set(0));});rest.forEach(c=>{c.g.matrixWorldAutoUpdate=true;if(c.f){scene.remove(c.f);c.f.children.forEach(m=>m.geometry.dispose());}});renderer.shadowMap.autoUpdate=true;resetDam();game.stage=1;game.mode='alku';player.visible=true;setTimeout(resize,50);el('vrmsg').textContent=vload()?'Tarina jatkuu samasta kohdasta, kun painat Jatka.':'';});
   await renderer.xr.setSession(s);renderer.xr.setFoveation(1);}
-window.VR={get ui(){return cur;},get panel(){return ui;},pressA,pressB,get story(){return story;},get wrist(){return wrist;},get label(){return label;},get on(){return on;},breakDam,hands,pads,SPOT,get cull(){return cull;},get rest(){return rest;},bg};
+window.VR={row,get ui(){return cur;},get panel(){return ui;},pressA,pressB,get story(){return story;},get wrist(){return wrist;},get label(){return label;},get on(){return on;},breakDam,hands,pads,SPOT,get cull(){return cull;},get rest(){return rest;},bg};
 function menu(){const v=vload();el('vcont').hidden=!v;if(v)el('vcont').textContent='Jatka: '+HEROES[v.hero].name;el('vwarn').hidden=!v;}
 const wait=setInterval(async()=>{if(!game.ready)return;clearInterval(wait);setup();const ok=navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);el('vrbtn').hidden=!ok;menu();el('vcont').onclick=()=>enter('jatka');el('vm').onclick=()=>enter('uusi','munkki');el('vn').onclick=()=>enter('uusi','nunna');el('vp').onclick=()=>enter('pato');el('vrmsg').textContent=ok?'Pidä vapaata tilaa ympärilläsi ja lopeta heti, jos tulee huono olo.':'Tämä laite tai selain ei tue VR:ää. Avaa sama osoite Quest-lasien selaimella.';},100);
 }

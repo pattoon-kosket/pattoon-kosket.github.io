@@ -3,7 +3,7 @@
 const DECK={x0:23.5,x1:33.2,z0:30.6,z1:37.4,y:12.86};
 const onDeck=(x,z)=>game.stage===3&&x>DECK.x0+.35&&x<DECK.x1+.3&&z>DECK.z0+.35&&z<DECK.z1-.35;
 const festOn=()=>game.stage===3&&game.quest>10&&!ST.epi;
-const fest={g:null,cut:0,letter:null,conf:null,beat:0,fish:0,extra:{},home:new Map()};
+const fest={g:null,cut:0,letter:null,conf:null,beat:0,fish:0,extra:{},home:new Map(),dancers:new Set()};
 Object.assign(CAST,{
   ylipaimen:{robe:'#33473a',suit:1,pants:'#2c3a31',hairdo:1,hair:'#b5b3ae',brow:1.3,nose:1.15,old:1,ruddy:1.3,belly:1.18,jaw:1.2,eye:'#5d6b52',skin:'#dba786'},
   joutsen:{robe:'#26262b',pants:'#1c1c20',boots:'#121214',hairdo:1,pony:1,hair:'#1d1a19',brow:1.5,nose:1.05,jaw:.95,stubble:.6,shades:1,skin:'#d6a07e',size:1.02},
@@ -96,7 +96,7 @@ function makeFest(scene){
 }
 const folk=n=>({kaarina,osinkonen,eero,matti,sanna,sergei,marina,ilarion})[n];
 /* Vieraat juhlapaikalle tai takaisin omiin paikkoihinsa */
-function placeGuests(on){if(fest.placed===on)return;fest.placed=on;for(const n in GUESTS){const p=folk(n);if(on){const[x,z,a]=GUESTS[n];p.position.set(x,meshY(x,z),z);p.home=p.rotation.y=a;}else{const h=fest.home.get(n);p.position.set(h[0],h[1],h[2]);p.home=p.rotation.y=h[3];}}}
+function placeGuests(on){if(fest.placed===on)return;fest.placed=on;fest.dancers=new Set(on?[...Object.keys(GUESTS).map(folk),...festPeople()]:[]);for(const n in GUESTS){const p=folk(n);if(on){const[x,z,a]=GUESTS[n];p.position.set(x,meshY(x,z),z);p.home=p.rotation.y=a;}else{const h=fest.home.get(n);p.position.set(h[0],h[1],h[2]);p.home=p.rotation.y=h[3];}}}
 
 /* ---- Tapahtumat ---- */
 function talkYlipaimen(){const Y='Kansanedustaja Ylipaimen',h=hn();

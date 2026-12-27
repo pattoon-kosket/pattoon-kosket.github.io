@@ -10,7 +10,7 @@ Object.assign(CAST,{
   luhu2:{robe:'#1c2c3e',pants:'#1c2c3e',boots:'#d6503a',hat:'skufia',hatC:'#16202c',brow:.7,nose:.8,jaw:.86,lip:'#b9645a',eye:'#4e7a5a',skin:'#e3b192',size:.94},
   tikari:{robe:'#6a8aa8',pants:'#4c4a44',hairdo:1,hair:'#5b4230',brow:1.1,nose:1.05,eye:'#59493a',skin:'#dba786'},
   piirakka:{robe:'#3a5a8a',pants:'#2c4468',bib:1,boots:'#2a2420',hat:'cap',hatC:'#e0b43a',beard:'#b8b8b8',beardLen:.11,hair:'#b0aca4',hairdo:1,brow:1.8,nose:1.25,old:1,belly:1.16,eye:'#5b8bab',skin:'#d39a78',size:.97},
-  kakkarainen:{robe:'#56683a',vest:0,pants:'#6a5c40',bib:1,boots:'#3a3a28',hat:'cap',hatC:'#c8a050',beard:'#a8a8a8',beardLen:.09,hair:'#9a958a',hairdo:1,brow:1.6,nose:1.2,old:1,eye:'#6f9ab0',skin:'#cf9672'},
+  kakkarainen:{robe:'#56683a',vest:0,pants:'#6a5c40',bib:1,boots:'#3a3a28',hat:'cap',hatC:'#c8a050',hair:'#5a4028',hairdo:1,brow:1.05,nose:1.0,jaw:1.05,glasses:'#2a2320',eye:'#6f9ab0',skin:'#dba786'},
   etsija:{robe:'#c0262a',pants:'#1e2a3a',hat:'cap',hatC:'#1a1a1a',hair:'#3a2a1c',hairdo:1,brow:1.2,nose:1.05,stubble:.35,ruddy:2.2,eye:'#59493a',skin:'#e0a585'}});
 /* g: tervehdys [munkille, nunnalle], l: repliikit vaiheittain, f: juhlissa, wg ja w: talvella */
 const MK={

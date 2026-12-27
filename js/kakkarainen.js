@@ -7,7 +7,7 @@
      ostamaan toisen.
    - Kakkarainen antaa koskien puolustajalle yhden perhon ilman jonotusta. */
 
-LOOKS.kakkarainen={robe:'#56683a',hat:'cap',hatC:'#c8a050',beard:'#a8a8a8'};
+LOOKS.kakkarainen={robe:'#56683a',hat:'cap',hatC:'#c8a050'};
 NAMES.kakkarainen='Kakkarainen';
 J_SPOTS.kakkarainen=[56,10];
 PLACES.jukonen.push({id:'perhokoju',name:'Kakkaraisen perhokoju',x:56,y:9});

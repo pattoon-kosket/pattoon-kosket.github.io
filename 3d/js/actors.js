@@ -86,6 +86,9 @@ function buildHead(o,mat){
     l.add(Lb.build(mat));h.lids.push(l);
     H.add(new THREE.SphereGeometry(.0160,18,8,0,6.283,2.12,1.0),o.skin||'#d8a583',{p:[s*.0315,.0115,.0745]});}
   h.mouth=new THREE.Mesh(new THREE.SphereGeometry(.011,16,10),new THREE.MeshBasicMaterial({color:'#2a0f0d'}));h.mouth.position.set(0,-.0555,.0985);h.mouth.scale.set(1,.01,.35);h.mouth.visible=false;h.add(h.mouth);
+  /* hymy: suupielet ylhäällä, ylähampaat näkyvissä */
+  {const G=new THREE.Group(),Fz=x=>.1012-x*x*9,top=x=>-.0590+x*x*17,arc=(w,h0,h1,dz)=>surf(20,5,(u,v)=>{const x=(u*2-1)*w,k=1-(x/w)**2;return[x,top(x)-lerp(h0,h1,v)*k,Fz(x)+dz];});
+   const M=(g,c,s)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.6,side:THREE.DoubleSide}));m.castShadow=false;G.add(m);};M(arc(.0255,0,.0135,0),'#5a1a18');M(arc(.0225,.0006,.0062,.0008),'#f4efe4');G.visible=false;h.smile=G;h.add(G);}
   // päähineet
   if(o.hat==='klobuk'){const k='#30303a';H.add(surf(36,8,(u,v)=>{const a=u*6.283,r=lerp(.099,.112,v);return[Math.sin(a)*r,.056+v*.155,Math.cos(a)*r*1.10-.012];},true),k).add(new THREE.CircleGeometry(.112,36),k,{s:[1,1.10,1],r:[-Math.PI/2,0,0],p:[0,.211,-.012]});
     H.add(surf(44,26,(u,v)=>{const q=u*2-1,a=Math.PI+q*2.05,d=v*.60,r=.118+.030*v+.055*Math.max(0,v-.32)+.008*Math.sin(q*17)*v;return[Math.sin(a)*r*(1+v*.25),.175-d,Math.cos(a)*r*(v>.35?1.05:1.1)-.014-.045*sstep(.35,.75,v)];}),k,{w:(x,y)=>[0,sstep(-.05,-.42,y)]});
@@ -96,6 +99,8 @@ function buildHead(o,mat){
     H.add(surf(56,6,(u,v)=>{const a=u*6.283,b=v*6.283,p=R(a,edge(a),1.075),r=.0042;return[p[0]*(1+Math.cos(b)*r*9),p[1]*(1+Math.cos(b)*r*9),p[2]+Math.sin(b)*r];},true),'#4a4a56');
     H.add(surf(40,16,(u,v)=>{const q=u*2-1,a=Math.PI+q*1.9,r=.105+.05*v+.008*Math.sin(q*15)*v;return[Math.sin(a)*r*(1+v*.35),.075-v*.50,Math.cos(a)*r-.012-.05*sstep(.3,.8,v)];}),k,{w:(x,y)=>[0,sstep(-.05,-.4,y)]});}
   if(o.hat==='helmet'){const y=o.hatC||'#f0bd28';H.add(surf(40,14,(u,v)=>{const a=u*6.283,t=v*1.62;return[Math.sin(t)*Math.sin(a)*.122,.045+Math.cos(t)*.108+(Math.abs(Math.sin(a))<.16?.006:0),Math.sin(t)*Math.cos(a)*.138-.008];},true),y).add(surf(40,3,(u,v)=>{const a=u*6.283,r=1+v*(.10+.22*Math.max(0,Math.cos(a)));return[Math.sin(a)*.122*r,.042-v*.010,Math.cos(a)*.138*r-.008];},true),y);}
+  if(o.glasses){const k=o.glasses;for(const s of[-1,1])H.add(new THREE.TorusGeometry(.0225,.0021,8,30),k,{s:[1.08,.92,1],p:[s*.0325,.0095,.1045]}).add(new THREE.BoxGeometry(.0032,.0045,.112),k,{r:[0,s*.20,0],p:[s*.068,.013,.050]});
+    H.add(new THREE.BoxGeometry(.018,.0032,.0035),k,{p:[0,.0135,.1075]});}
   if(o.shades){const k='#0b0b0d';for(const s of[-1,1])H.add(new THREE.SphereGeometry(1,16,10),k,{s:[.0265,.0195,.007],p:[s*.032,.012,.0985]}).add(new THREE.BoxGeometry(.004,.006,.10),k,{p:[s*.076,.016,.045],r:[0,s*-.10,0]});H.add(new THREE.BoxGeometry(.022,.005,.005),k,{p:[0,.016,.107]});}
   if(o.hat==='veil2')H.add(surf(48,20,(u,v)=>{const a=u*6.283,e=.86+.12*Math.max(0,-Math.cos(a)),t=lerp(e,2.7,v),x=Math.sin(t)*Math.sin(a),y=Math.sin(t)*Math.cos(a),z=Math.cos(t),p=headPt(x,y,Math.min(z,.75),{}),m=1.09+.04*Math.sin(v*2.6);return[p[0]*m,p[1]*m+.004,p[2]*m];},true),(x,y,z)=>c.set(o.hatC).multiplyScalar(Math.sin(x*190)*Math.sin(y*190)*Math.sin(z*190)>.35?1.9:.95)).add(new THREE.SphereGeometry(.022,10,8),o.hatC,{s:[1.6,1,.8],p:[0,-.128,.075]});
   if(o.hat==='skufia')H.add(surf(36,12,(u,v)=>{const a=u*6.283,t=v*1.62,p=1-v;return[Math.sin(t)*Math.sin(a)*.104,.036+Math.cos(t)*.125,Math.sin(t)*Math.cos(a)*.122-.008];},true),o.hatC);
@@ -153,7 +158,7 @@ function pose(g,ph,k,dt,o={}){
   const u=g.u;u.uTm.value+=dt;u.uPh.value=ph;u.uK.value=k;const sit=o.sit?1:0,nap=o.sleep?1:0;u.uSit.value=sit;const t=u.uTm.value,s=Math.sin(ph),br=Math.sin(t*1.5);
   g.legs.forEach((l,i)=>{const q=i?Math.PI:0,a=Math.sin(ph+q),c=Math.cos(ph+q);if(o.chair){l.rotation.set(-1.52,0,(i?1:-1)*.05);g.shin[i].rotation.x=1.50;}else if(nap){l.rotation.set(-1.38,0,(i?1:-1)*.16);g.shin[i].rotation.x=1.18;}else if(sit){l.rotation.set(-1.70,0,(i?-1:1)*-.06);g.shin[i].rotation.x=.88;}
     else{const m=g.long?.46:1;l.rotation.set((-a*.50*m-.05)*k,0,0);g.shin[i].rotation.x=k*(.08+(g.long?.42:.95)*Math.max(0,c)*(.55+.45*Math.max(0,-a+.6)));}});
-  g.body.position.y=sit?0:k*(Math.abs(Math.cos(ph))*.040-.035);g.body.position.x=sit?0:-s*.014*k;
+  g.body.position.z=0;  g.body.position.y=sit?0:k*(Math.abs(Math.cos(ph))*.040-.035);g.body.position.x=sit?0:-s*.014*k;
   g.body.rotation.set((sit?o.lean||0:.045*k),s*-.07*k,s*.018*k);
   const talk=o.talk?1:0,ge=talk*(.5+.5*Math.sin(t*2.3))*sstep(-.2,.5,Math.sin(t*.9));
   g.arms.forEach((a,i)=>{const d=i?1:-1,q=i?0:Math.PI;let x=Math.sin(ph+q)*-.42*k+br*.012,z=d*(.13+.02*br),e=-.16-.30*k-.12*Math.max(0,-Math.sin(ph+q))*k;
@@ -173,17 +178,25 @@ function pose(g,ph,k,dt,o={}){
     else if(o.paddle!=null){const q=Math.sin(o.paddle)*d;x=-1.08+q*(q<0?.20:.40);z=d*(.20-q*.04);e=-.62-Math.max(0,-q)*.22+Math.max(0,q)*.30;}
     else if(o.rod){x=i?-.72:-.62;z=d*-.16;e=i?-.95-(o.pull||0)*.35:-1.15;}
     else if(o.snip&&i===1){x=-.85;z=-.05;e=-.75;}
+    else if(o.dance!=null&&!talk){const b=o.beat*Math.PI,S=o.dance;
+      if(S===0){const k=Math.abs(Math.sin(b));x=-2.62;z=d*(-.10+k*.34);e=-.62;}                       // taputus pään yllä
+      else if(S===1){const k=Math.sin(b+q);x=-.55+k*.42;z=d*.24;e=-1.55-k*.25;}                        // twisti kyynärpäät koukussa
+      else if(S===2){x=-2.75;z=d*.20+Math.sin(b*.5)*.36;e=-.22-.12*Math.sin(b);}                       // kädet ilmassa puolelta toiselle
+      else{const k=Math.max(0,Math.cos(b*2));x=-.98;z=d*(.02-k*.24);e=-1.12;}}                         // taputus rinnan edessä
     else if(o.cheer&&!talk){const k=Math.max(0,Math.sin(o.beat*Math.PI));x=-1.05-k*.10;z=d*(-.20+k*.20);e=-1.35;}
     else if(talk&&i===1){x-=.45*ge;e-=1.0*ge;z+=.10*ge;}
-    a.rotation.set(x,o.drink&&i===1?a.rotation.y:0,z);g.fore[i].rotation.set(e,0,0);});
+    const K=o.dance!=null&&!talk?1-Math.exp(-dt*15):1,R=a.rotation;a.rotation.set(lerp(R.x,x,K),o.drink&&i===1?a.rotation.y:0,lerp(R.z,z,K));g.fore[i].rotation.set(lerp(g.fore[i].rotation.x,e,K),0,0);});
+  /* tanssiaskel: polvet joustavat iskulla, paino siirtyy jalalta toiselle ja vuorotellen jalka nousee. Jalkaterät pysyvät maassa */
+  if(o.groove&&!sit&&!nap){const b=o.beat*Math.PI,G=o.groove,dn=g.long?0:G*(.005+.024*(.5+.5*Math.cos(b*2))),t0=Math.acos(1-dn/.415),sx=G*.055*Math.sin(b);g.body.position.y=-dn;g.body.position.z=-.415*Math.sin(t0);g.body.position.x=sx;g.body.rotation.y=G*.20*Math.sin(b);g.body.rotation.x=.03*G;
+    g.legs.forEach((l,i)=>{const up=(g.long?0:G)*.42*Math.max(0,(i?-1:1)*Math.sin(b));l.rotation.set(-t0-up,-g.body.rotation.y,-Math.asin(sx/.885));g.shin[i].rotation.x=t0+up*1.7;});}
   // pää: katse, räpäytys ja puhe
   const h=g.head,lx=clamp(o.lookX||0,-1,1),ly=clamp(o.lookY||0,-.4,.4);h.rotation.y+=((lx+Math.sin(t*.37)*.10*(1-talk)-g.body.rotation.y)-h.rotation.y)*Math.min(1,dt*5);h.rotation.x+=((ly+(talk?Math.sin(t*4.1)*.035:0)+Math.sin(t*.6)*.015-(sit?o.lean||0:0))-h.rotation.x)*Math.min(1,dt*6);h.rotation.z=talk*Math.sin(t*2.1)*.03;
   g.blink-=dt;if(g.blink<-.16)g.blink=1.4+Math.random()*3.8;const b=g.blink<0?Math.sin(clamp(-g.blink/.16,0,1)*Math.PI):0;h.lids.forEach(l=>l.rotation.x=lerp(-.02,1.02,Math.max(b,nap,o.tipsy?.45:0)));
   if(o.play){const bt=o.beat*Math.PI;h.rotation.x=.10+Math.abs(Math.sin(bt))*.22;g.body.rotation.z=Math.sin(bt*.5)*.06;g.body.rotation.x=-.05;g.legs[1].rotation.x=-.12;g.shin[1].rotation.x=.12+Math.max(0,Math.sin(bt))*.12;}
-  else if(o.sway){g.body.rotation.z+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.035;g.body.position.x+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.02;}
+  else if(o.sway&&!o.groove){g.body.rotation.z+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.035;g.body.position.x+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.02;}
   if(nap){h.rotation.set(.27+Math.sin(t*1.1)*.04,.12,.10);g.body.rotation.set(-.10+Math.sin(t*1.1)*.018,0,.05);}else if(o.tipsy){const k=1-(o.sip||0);g.body.rotation.z+=Math.sin(t*1.4)*.05;h.rotation.z+=Math.sin(t*1.4+.6)*.09*k;}if(o.sip){const k=1-o.sip;h.rotation.x*=k;h.rotation.y*=k;h.rotation.z*=k;}
   h.eyes.forEach(e=>{e.rotation.y=Math.sin(Math.floor(t*.7)*12.9)*.13;e.rotation.x=0;});h.brows.position.y=talk*.004*Math.max(0,Math.sin(t*3.1))+(o.panic?.007:0);
-  const m=talk&&!(o.sip>.3)?Math.max(0,Math.sin(t*13)*.6+Math.sin(t*19.7)*.5):o.panic?.9:0;h.mouth.visible=m>.05;h.mouth.scale.set(1.75-m*.5,.10+m*.50,.35);
+  const m=talk&&!(o.sip>.3)?Math.max(0,Math.sin(t*13)*.6+Math.sin(t*19.7)*.5):o.panic?.9:0;h.smile.visible=!!o.happy&&!(m>.05);if(o.happy)h.brows.position.y+=.0022;if(o.groove&&!talk&&!o.play){h.rotation.x+=.05*Math.cos(o.beat*Math.PI*2)*o.groove;h.rotation.z+=.10*Math.sin(o.beat*Math.PI)*o.groove;}h.mouth.visible=m>.05;h.mouth.scale.set(1.75-m*.5,.10+m*.50,.35);
 }
 /* suojakypärä pelaajan päähineen päälle */
 function hardHat(hat){const g=new THREE.Group(),m=std('#f0bd28',{roughness:.35,side:THREE.DoubleSide});mesh(g,surf(40,14,(u,v)=>{const a=u*6.283,t=v*1.62;return[Math.sin(t)*Math.sin(a)*.122,.045+Math.cos(t)*.108+(Math.abs(Math.sin(a))<.16?.006:0),Math.sin(t)*Math.cos(a)*.138-.008];},true),m);mesh(g,surf(40,3,(u,v)=>{const a=u*6.283,r=1+v*(.10+.22*Math.max(0,Math.cos(a)));return[Math.sin(a)*.122*r,.042-v*.010,Math.cos(a)*.138*r-.008];},true),m);if(hat==='klobuk'){g.scale.setScalar(1.1);g.position.y=.066;}else{g.scale.setScalar(1.14);g.position.y=.004;}return g;}

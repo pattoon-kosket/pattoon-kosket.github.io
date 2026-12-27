@@ -1,0 +1,405 @@
+5|VALUMO CELLAR
+6|DYNAMITE
+12|NO ENTRY
+13|TROUT INCLUDED
+14|Clonk! Good thing you're wearing a helmet.
+16|Brother Paavali
+17|Sister Anna
+20|Aged 12 · Single Malt
+21|Mayor Lehtonen
+22|Granny Hilja
+23|Hiker Aino
+24|Angler on holiday
+25|Ville the lumberjack
+26|Sister Ksenia
+27|Chair of the council
+28|Raili from the market
+29|Pertti the pensioner
+30|Jonna the entrepreneur
+31|Reporter from Karjalan Kaiku
+32|Lohiniemi the driver
+33|Councillor Ahonen
+34|Councillor Kärkkäinen
+35|Chairman of the board
+36|Board member
+38|CANDLES AND HERBAL TEA
+39|DISTILLERY
+40|LATE
+41|COUNTY BUS LINES
+42|BUS
+43|TIMETABLE
+44|1 × a day
+45|late
+46|OLD STOREHOUSE
+47|PIELEKSA TOWN HALL
+48|PKV SUBSTATION
+49|RAILI'S MARKET STALL
+50|WELCOME
+51|TO PI  LEKSA
+52|TOWN HALL
+53|SUPPLY SECURITY!
+54|CEO Osinkonen
+56|Welcome to the festival! This riff is dedicated to the trout. It isn't listening, but it's jumping in time.
+58|FREE RAPIDS! The banner finally tells the truth. It used to be wishful thinking.
+60|The dog barks at jumping trout as if they were wood grouse. I haven't the heart to tell her they're fish.
+62|The rapids roar so loudly that I can't hear Ylipaimen's speech. Perfect. Coffee?
+63|Kaarina the engineer
+64|Everything went according to my calculations. Except that I cried a little.
+65|Pihi-Karjalan Voima has always been a friend of the rapids. We already have badges that say so.
+66|Eero the fisherman
+67|Thirty years I waited for that sound. The nets can rest now.
+68|Matti from the cottage
+69|The waterline moved two metres. I got a sandy beach for free.
+70|Sanna the biologist
+71|I've counted three trout already. The fourth one jumped before I could write it down.
+72|Brother Ilarion
+73|Rauno is still asleep. I saved him a drop, in case he wakes up before next week.
+74|FREE
+75|RAPIDS
+76|RIVER DECK
+77|RAPIDS FESTIVAL
+78|COFFEE AND RINKELI
+79|Ylipaimen MP
+80|Ylipaimen, Member of Parliament, from Ilottomantsi. I have always been on the side of the rapids.
+81|So you said.
+82|Ylipaimen, Member of Parliament, from Ilottomantsi.
+83|Dear listeners. I have always been on the side of the rapids.
+84|What about the letter where you told the councils to keep the dam?
+85|What letter?
+86|…That was a general reminder. To private individuals.
+87|The river deck is open.
+88|The ribbon is cut. The Rapids Festival is open!
+90|It came up to show itself. Next year it'll bring a friend.
+91|Afternoon! Haven't had a trout on me lure in decades.
+92|The dam is gone now. Care to try again?
+93|Shh… The line twitched.
+94|A TROUT! First one in decades!
+95|Where did it go?
+96|Back in the rapids. That's what we did all this for.
+97|Support ${d>0?'+':''}${d}%
+98|Pattoo power station
+99|State offers 40 million – PKV: “Not enough, perhaps”
+100|According to Pihi-Karjalan Voima Oy, the Pattoo power station is worth “well over twice as much”. The company refuses to show its calculations. “They are such good calculations that it would be a shame to spoil them by looking,” says CEO Voitto Osinkonen.
+101|The state has offered to buy the power station and take down the dam. The old station produces well under 0.1 per cent of Finland's electricity. Osinkonen says it is vital all the same. “Supply security!” he explains, without elaborating.
+102|Most of the company is owned by the towns of the province. Some are for the sale, some against it, and Ilottomantsi has not yet taken a position on whether it will take a position.
+103|Poll: 80% would free the rapids
+104|Kanto-Kustaa, district boss of the Clover Party, doubts the result. “This is how it has always been done, and no poll will change that.”
+105|Transport
+106|Fare dodger hit on the head with a salmon
+107|An unusual ticket inspection took place at the Pattoo bus stop. ${hn()} tried to board the county bus without a ticket, and Lohiniemi the driver responded with a rainbow trout.
+108|“Ticket or salmon,” Lohiniemi commented.
+109|The fish was farmed. Thanks to the dam, there are no wild ones left.
+110|The public feels sorry for you
+111|Support for freeing the rapids is now ${ST.support}%.
+112|Tour of the towns
+113|Pieleksa changes its mind: “The dividends come from the grid after all”
+114|The Pieleksa council now supports selling the Pattoo power station. What tipped the scales were the facts brought by the monastery folk, and four pots of coffee. The chair of the council says she knew it all along.
+115|CEO Voitto Osinkonen declined to comment. He says the calculations still exist, but showing them would endanger supply security.
+116|The tour continues. Next in line are the towns whose bus service has been cancelled to save money.
+117|Support is now ${ST.support}%
+118|District boss Kanto-Kustaa handed out clover badges in the market square, but nobody took one.
+119|Clover Party
+120|Pastoral letter leaked – the flock strayed
+121|Ylipaimen, MP from Ilottomantsi, sent the clover brothers and sisters in the other towns a letter telling them how to decide on the sale of the Pattoo power station. The flock voted otherwise.
+122|The letter was also read aloud to the board of Pihi-Karjalan Voima. “Who was pressuring whom?” asked the chairman. Osinkonen studied the ceiling.
+123|CEO Osinkonen complained at the board meeting that the company is being pressured. About the letter he said nothing.
+124|The Ilottomantsi council takes no position on whether it will take a position on the letter.
+125|Board approves the sale
+126|Pihi-Karjalan Voima is selling the Pattoo power station to the state, and the dam will come down. The engineer is only waiting for tools.
+129|whisky
+130|Monastery wine
+131|wine
+132|Church candle
+133|Herbal tea
+134|herbal tea
+135|Lovely day, isn't it? Come over for coffee some time.
+136|Peace and quiet. That's what I come to the cottage for.
+137|Hello! You can see the whole lake from up here.
+138|I came here to fish, but there's nothing but a dam. I'll buy some souvenirs, at least.
+139|Welcome to the Pieleksa market! The new paving has gone wrong twice already.
+140|Pattoon Kohina! Single malt, no blend. They say it flows from the still straight to the heart.
+141|Monastery wine for the Sunday table. Thank you!
+142|A Tuikkula candle. That'll light up a dark autumn evening.
+143|Herbal tea! More soothing than the minutes of the town council.
+144| or 
+145|I have to see the abbot first.
+146|I have to see the abbess first.
+147|The previous batch isn't finished yet. You can start the next one in about ${w} seconds.
+148|Valumo distillery
+149|Tuikkula herb garden
+150|What shall we make?
+151|The still is heating up. Listen to it hiss for a moment.
+152|You made ${BATCH} × ${GOODS[p][0]}
+153|Not now
+154|You made ${BATCH} × ${GOODS.viski[0]}
+155|Single malt, my brother. No blend.
+156|The shop opens once the project is under way. First go and see the head of your own monastery.
+157|${line} There is €${ST.fund} in the Rapids Fund.
+158|Buy ${GOODS[p][0]}, €${GOODS[p][2]}
+159|not enough money
+160|You bought: ${GOODS[p][0]}
+161|No thanks
+162|I just bought some. Come back later!
+163|I'd gladly buy some ${orL(w.map(p=>GOODS[p][3]))}, if the monastery had any.
+164|${greet} What do you have for sale?
+165|Sell ${GOODS[p][0]}, €${GOODS[p][2]}
+166|you have ${stock(p)}
+167|Not this time
+169|Home: Jukovesi, the monasteries of Valumo and Tuikkula, and the Pattoo dam.
+171|The provincial capital. Supports the sale and learns about the company's decisions from press releases.
+173|“Our dividends! Half a million a year!” In Finnish, “pieleen” means wrong, and here everything goes wrong.
+175|“The price is too low!” Grumbles and turns everything upside down.
+177|“We are being pressured!” Stuck in place, as the name says.
+179|Form missing.
+181|Takes no position. Not even on whether to take a position.
+183|The council shouts down every speech.
+185|Plenty of fuss, no results.
+186|supports the sale
+187|opposes the sale
+188|takes no position
+189|You are here
+190|Travel home (return ticket)
+191|Bus service cancelled to save money
+192|Try to board without a ticket (€${ST.fund} in the fund)
+193|Travel (return ticket €${FARE})
+194|Back in Pattoo
+195|Pieleksa. A letter falls off the welcome sign before the bus has even stopped.
+196|Ticket, please. Ten euros return.
+197|The Rapids Fund is a little empty. I thought that perhaps, just this once, monastery folk could…
+198|No ticket, no ride!
+199|You again!
+200|Ticket or salmon.
+201|This salmon remembers you.
+202|Pihi-Karjalan Liikenne gives no credit. Not even to monasteries.
+203|It was a farmed rainbow trout. Thanks to the dam, there are no wild ones left.
+204|, the public felt sorry for you
+205|Ouch. I think I'll sell something from the monastery shop first.
+206|My habit smells of fish now.
+207|Stars. I see stars.
+208|The salmon was a little saltier this time.
+209|A research report… Hmm. Impressive.
+210|But the dam doesn't belong to the town. It belongs to Pihi-Karjalan Voima, and the company belongs to the towns of the province.
+211|The towns are afraid of losing their dividends, so the board won't agree to the sale.
+212|Tour the towns on the county bus and win them over. Start with Pieleksa, they talk about dividends the most.
+213|A ticket costs €10. Sell monastery goods to the villagers first.
+214|The bus leaves from near the town hall.
+215|The town has always been behind this project. Almost always.
+216|The permit has been granted. The engineer at the power station is waiting for you.
+217|Pieleksa has changed its mind! Now the PKV board has to listen.
+218|The county bus leaves from the Pattoo stop. Start with Pieleksa.
+219|Take down the dam? It's not that simple. I need research before I can take this to the council.
+220|Dear clover brothers and sisters,
+221|You make up your own minds, as long as you decide what it says here.
+222|– Ylipaimen, Member of Parliament
+223|One more thing. This letter came before the meeting from Ylipaimen MP, of Ilottomantsi. To all clover brothers and sisters.
+224|The council just decided the exact opposite of what the letter says, so I don't know what use it is any more. You take it.
+225|“As long as you decide what it says here.” This could come in handy if anyone still claims that he is the one being pressured.
+226|Someone is walking around the dam with a crate of dynamite!
+227|Pieleksa supports the sale. Of course. I said so from the very beginning.
+228|I won't call a council meeting without evidence. There's a reporter from Karjalan Kaiku wandering around the market, try asking him.
+229|The council is assembled and the coffee is ready. Shall we begin?
+230|Start the council meeting
+231|Not yet
+232|Aha, monastery folk. Have you come about the sale of the power station?
+233|The Pattoo rapids should be set free. The state will pay well for the power station.
+234|And Pieleksa loses its dividends! Half a million a year! That's what keeps this town on its feet.
+235|Where do those dividends actually come from?
+236|From the power station, of course. Or… from the company. Same thing. CEO Osinkonen said so, and he is an expert.
+237|Put the facts on the table and I'll call the council. The coffee is already made.
+238|Karjalan Kaiku, good afternoon. I'm waiting for something to go wrong here. I usually don't have to wait long.
+239|The Pieleksa story made the front page. Thanks for the tips!
+240|Do tell me how the meeting went. The story is already half written.
+241|Karjalan Kaiku, good afternoon. I'm writing a story about Pieleksa's dividends.
+242|The council thinks the dividends come from the Pattoo power station.
+243|I went through the company's accounts. The dividends are paid out of electricity transmission, that is, the grid. One small power station has next to nothing to do with them.
+244|And another thing: the dividend hasn't been raised in over ten years. Take these notes, you're welcome to use them.
+245|You got 2 fact cards about dividends
+246|The way is clear. The storehouse is old, but the tools are sound.
+247|Afternoon. I'm guarding that boulder. It rolled in front of the gate last autumn and hasn't moved since.
+248|A boulder in the way? It rolled down the hill last autumn.
+249|Could you help? I need the tools in the storehouse to take down the dam.
+250|To take down the dam? Well, since you ask so nicely, Sister, I'll shift it.
+251|My back isn't up to it any more. But you're a sturdy fellow, Brother. Roll it yourself.
+252|Hnngh! A little more…
+253|The boulder is far too heavy for me. Ville the lumberjack might help.
+254|You found the crowbar and the sledgehammer
+255|I heard about Pieleksa. I'm not worried. I always sweat like this.
+256|This dam is an excellent investment. It isn't going anywhere.
+257|The company has always supported the welfare of fish. It says so in our press release.
+258|Our calculations exist. They are just… in safe keeping. If you want to argue, the board is meeting in the turbine hall.
+259|Challenge the PKV board to a debate
+260|Try it yourself, if you don't believe the press release.
+261|Swim through Mutalampi as a trout
+262|Later
+263|Voitto Osinkonen, Pihi-Karjalan Voima. Supply security!
+264|I heard that Pieleksa changed its mind. No matter. We have a compromise: the Mutalampi fishway!
+265|The fish go round the power station through a forest pond. The name means Mud Pond. It is warm and peaceful. No current, no stress.
+266|Trout need cool, flowing water.
+267|Details. According to our press release, the fishway works splendidly.
+268|Y-you see! The fishway works!
+269|One trout got through, and even that one nearly suffocated.
+270|Our press release still stands.
+271|The fish are just… bad swimmers. Our press release still stands.
+272|Fish don't read press releases.
+273|Fact card: Fish don't read press releases
+274|The trout is critically endangered
+275|The power station produces well under 0.1% of Finland's electricity
+276|The dividends come mainly from electricity transmission
+277|The dividend hasn't been raised in over ten years
+278|Fish don't read press releases
+279|The MP's letter: “as long as you decide what it says here”
+280|Pieleksa council meeting
+281|“What does that have to do with dividends?” asks the chair. Coffee is consumed.
+282|Pieleksa gets half a million euros a year in dividends. That money comes from the Pattoo power station! Prove otherwise, if you can.
+283|Councillor Ahonen's coffee cup stops halfway. “Transmission? You mean the grid that brings electricity to our homes?”
+284|“Trout pay no dividends,” snorts the chair. Coffee is consumed.
+285|“A small power station and a big dividend. That proves the station is efficient!” The council nods contentedly.
+286|“The dividends haven't gone up? That doesn't tell us where they come from.”
+287|Very well. If the dividends are paid out of transmission and the company sells only the Pattoo power station, how much of Pieleksa's €500,000 disappears?
+288|“All of it? But the company keeps the grid,” someone points out from the back row.
+289|“Half? Where did you get half from?” The chair asks for more coffee.
+290|Next to nothing, the company keeps the grid
+291|“The company keeps the grid, and it earns the same as before,” Ahonen reckons aloud. “And we'd get the price of the station on top.”
+292|But the dividends have grown every year! Without the power station, growth will stop!
+293|“The same dividend for over ten years…” Kärkkäinen leafs through old minutes. “It's true. Why did nobody tell us?”
+294|“We know, they come from transmission. But what about growth?” asks Kärkkäinen.
+295|“Even a small power station can grow!” Kärkkäinen insists.
+296|What about supply security? CEO Osinkonen says that without the Pattoo station the lights go out! The station produces well under 0.1% of Finland's electricity. How many stations like it would it take to make even one per cent?
+297|Two or three
+298|“Two or three? Count again,” says the youngest member of the council, pulling out a calculator.
+299|Dozens
+300|“Dozens of Pattoos for one per cent,” the chair repeats quietly. “Perhaps the lights won't go out after all.”
+301|One is enough
+302|“One? Then Pattoo would produce a whole per cent, and it certainly doesn't.” Coffee is consumed.
+303|The coffee ran out and the council went home. Come back when you've thought things through.
+304|The council has voted. Pieleksa supports the sale of the power station!
+305|All right, let's vote. Pieleksa supports the sale of the power station! I think.
+306|And if anyone asks, I've supported it from the very beginning.
+307|Pieleksa changed its mind! 
+308|Turbine hall: the PKV board
+309|“What does that have to do with the matter?” asks the chairman of the board. Osinkonen sighs with relief.
+310|The dividends! If the station is sold, the towns that own us will lose their dividends. Think of the towns!
+311|“The dividends are paid out of transmission, and they haven't been raised in over ten years.” A board member leafs through the accounts. “This is correct, Voitto.”
+312|“Trout own no shares,” chuckles Osinkonen.
+313|“A small station, a great significance!” cries Osinkonen. The board nods, just in case.
+314|“The fishway has nothing to do with dividends,” says Osinkonen. And for once he is right.
+315|“Party politics have no place on this board,” says Osinkonen. “We are talking about dividends now. Save the letter for later.”
+316|Supply security! Finland's competitiveness! Every kilowatt is the backbone of the nation!
+317|“Well under a thousandth of Finland's electricity,” reckons the youngest member of the board. “Supply security won't collapse over this.”
+318|“We've already done dividends. Now we're talking about supply security!” Osinkonen wipes his forehead.
+319|“We've already done dividends. Now we're talking about supply security!”
+320|“Letters don't generate electricity,” says Osinkonen. The board agrees.
+321|And the fish are taken care of! We have the Mutalampi fishway. According to our press release it works splendidly.
+322|“Fish don't read press releases.” The board looks at pictures of the pond: warm, brown and without oxygen. One of the members coughs.
+323|“That is exactly why we built the fishway!” smiles Osinkonen. “A luxury pond for an endangered fish.”
+324|“Fish don't read letters either,” says Osinkonen. For once he is right.
+325|The CEO says that the company is being pressured, and that nobody really wants the dam gone. Do you have evidence to the contrary?
+326|The trout wants it gone
+327|“The trout has not been invited to this meeting,” says the chairman drily.
+328|Public support is ${ST.support}%, and Pieleksa has come round
+329|“Even Pieleksa?” The chairman turns to Osinkonen. “You told us the towns were on our side.”
+330|The monasteries are praying for it
+331|“Prayers don't show in the accounts,” the chairman remarks.
+332|Show the MP's letter: “Who was pressuring whom?”
+333|The chairman reads the letter aloud and lays it on the table. “Who was pressuring whom?” Osinkonen studies the ceiling.
+334|But the station is worth over 80 million! The state's 40 million is an insult!
+335|True, 80 million is more
+336|“Thank you,” says Osinkonen and straightens his tie.
+337|Show us the calculations.
+338|Silence. Osinkonen opens his briefcase, closes it and opens it again. A drop of sweat falls on the table. “The calculations are… in safe keeping. For reasons of supply security.”
+339|Let's ask for 80 million, then
+340|“Exactly!” Osinkonen brightens. The board looks confused.
+341|The coffee has run out and the meeting is over. Supply security wins today!
+342|You are welcome back when your facts are in better order.
+343|The board has voted. The station will be sold to the state, and the dam will come down. Supply secur… yes. The company has always supported the welfare of fish. I'll put out a press release.
+344|I just got the demolition permit! Now I need tools. They're in the old storehouse in Pattoo village.
+345|Demolition permit granted! 
+346|Round ${mt.i+1}/${M.r.length}, coffee ${mt.cups}/3
+347|Play a fact card:
+348|Choose an answer:
+349|Next
+350|To the vote
+351|Try again
+352|The coffee ran out
+354|TO JUKOVESI
+355|Swim north to Jukovesi. Watch out for logs, weeds and the pike.
+356| The third trout has given up. That is evidence enough.
+357|Continue
+358|New trout
+359|No current. The trout doesn't know which way to swim…
+360|The trout got caught in the weeds.
+361|The trout made it through Mutalampi! The pond is warm, airless and still, but it got through. A wiser trout wouldn't even have tried.
+362|The water is warm and has no oxygen. The trout sank exhausted into the mud.
+363|A pike!
+364|The pike was waiting in the reeds. “Thanks for the fishway,” it says.
+365|Trout ${Math.min(3,pond.fails+1)}/3
+366|Take the bus back home.
+367|Go to the Pattoo shore. Open the map and choose Pattoo.
+368|The chair of the council wants another word with you.
+369|Talk to the chair of the Pieleksa council.
+370|Where do the dividends come from? Ask the Karjalan Kaiku reporter in the market square.
+371|Take the facts to the council meeting.
+372|The whisky is distilling. Wait a moment and the bottles will be ready.
+373|The bus ticket costs €10. Make whisky or wine at the Valumo distillery and sell it to the villagers.
+374|The bus ticket costs €10. Make candles or tea in the Tuikkula herb garden and sell them to the villagers.
+375|Go back to Pattoo village. The Map button is the fastest way.
+376|Take the report to the mayor in Pattoo village. The Map button is the fastest way.
+377|Take the report to Mayor Lehtonen outside the town hall.
+378|Take the county bus to Pieleksa. A ticket costs €10.
+379|the angler on the shore
+380|Granny Hilja
+381|Matti
+382|Aino
+383|Raise €10 for the bus ticket: sell monastery goods
+384| to the villagers.
+385|Take the county bus to Pieleksa.
+386|Challenge the PKV board to a debate. Talk to Osinkonen.
+387|CEO Osinkonen is waiting at the power station.
+388|Go back to Osinkonen at the dam. The Map button is the fastest way.
+389|Fetch the tools from the old storehouse in Pattoo village. The Map button is the fastest way.
+390|Get the tools from the chest in the storehouse.
+391|Fetch the tools from the old storehouse. There's a boulder in front of the gate!
+392|Get on the bus
+393|Talk to the chair
+394|Talk to the reporter
+395|Sell to Raili
+396|Talk to Raili
+397|Talk to Pertti
+398|Everything goes wrong here. First the bank left, then the post office, and now they're after our dividends.
+399|But if someone showed me in black and white that the dividends come from the grid and not from that little power station, I would listen.
+400|Talk to Jonna
+401|If the Pattoo rapids are set free, I'll start a river tour company. Visiting anglers need guides!
+402|The council is afraid of change. They once laughed at Koli and Ruunaa too, and now those are the top sights in the province.
+403|Move the boulder
+404|Open the chest
+405|Make whisky or wine
+406|Make candles or tea
+407|Talk to Marina
+408|Talk to Sergei
+409|Peace be with you, ${hn()}. Welcome.
+410|Talk to Ksenia
+411|The sisters sell candles and herbal tea in aid of the Rapids Fund.
+412|The wax is warm and so is the mood. Take herbs from the beds, and I'll pour the candles.
+413|Talk to the mayor
+414|Sell to Hilja
+415|Talk to Hilja
+416|Sell to Aino
+417|Talk to Aino
+418|Sell to the angler
+419|Talk to the angler
+420|Talk to Ville
+421|Read the timetable
+422|According to the timetable, the bus runs once a day. Below, someone has written in pencil: “always late”.
+423|I have no business in the province yet.
+424|Talk to Ilarion
+425|The brothers sell single malt and wine in aid of the Rapids Fund.
+426|Talk to Osinkonen
+428|The Valumo monastery, home to monks, stands on the shore of lake Jukovesi. The Tuikkula convent, home to nuns, stands by the rapids that flow out of the lake. The rapids once roared, and lake trout swam up them to spawn in Jukovesi.
+429|The Pattoo dam
+430|Then the Pattoo dam was built across the rapids. The trout can no longer reach Jukovesi, and by the shores of Tuikkula the rapids have run dry.
+432|The power station in the dam belongs to Pihi-Karjalan Voima Oy. The towns of the province receive dividends from the company. CEO Voitto Osinkonen swears that the lights will go out without the station, although it produces well under 0.1% of Finland's electricity.
+433|Your task
+434|You are ${game.hero==='munkki'?'Brother Paavali, a monk of Valumo':'Sister Anna, a nun of Tuikkula'}. Gather evidence, fill the Rapids Fund by selling monastery goods, win the towns over and set the rapids free.
+435|How to play
+436|The text in the top left corner always tells you the next step, and the orange arrow shows the way. The orange button talks and acts. All people, companies and places in the game are fictional.
+437|Begin

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pattoon kosket – seikkailu Jukovedellä</title>
 <link rel="stylesheet" href="css/style.css">
+<style>.kieli{display:flex;gap:8px;margin:0 0 14px;align-items:center}.kieli a,.kieli b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:92px;padding:8px 16px;border-radius:6px;border:2px solid #f0e6d0;font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;color:#fff6e6;background:rgba(26,21,18,.7)}.kieli b{background:#f0e6d0;color:#1a1512}.kieli{justify-content:center}</style>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -35,6 +36,7 @@
 <div id="title" class="overlay">
   <div class="box">
     <h1>Pattoon kosket</h1>
+    <nav class="kieli" aria-label="Kieli – Language"><b lang="fi">Suomi</b><a href="en/2d.html" lang="en" hreflang="en" onclick="try{localStorage.setItem('kieli','en')}catch(e){}">English</a></nav>
     <div class="sub" id="titleSub">Seikkailu Jukovedellä. Valitse sankarisi.</div>
     <div id="contWrap"></div>
     <div class="cards">

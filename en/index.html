@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="fi" href="https://pattoon-kosket.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pattoon kosket</title>
+<meta name="description" content="A satirical adventure on lake Jukovesi. Choose the 3D or the 2D game and set the Pattoo rapids free.">
+<meta property="og:title" content="Pattoon kosket">
+<meta property="og:description" content="A satirical adventure on lake Jukovesi. Choose the 3D or the 2D game.">
+<meta property="og:image" content="https://pattoon-kosket.github.io/kuvat/3d.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e6;--dark:#1a1512;--ember:#e8641c;--paper:#f0e6d0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--dark);color:var(--ink);font:500 18px/1.45 "Alegreya Sans",system-ui,sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top,0px)) 20px 16px;text-align:center}
+h1{margin:0;font:600 clamp(42px,8vw,72px)/1 "Grenze Gotisch",Georgia,serif}
+header p{margin:6px 0 0}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:420px}
+a.peli{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,3vw,40px);color:inherit;text-decoration:none;background-size:cover;background-position:center;overflow:hidden}
+a.peli::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 12%,rgba(20,13,9,.78) 50%,rgba(20,13,9,.94))}
+a.peli>*{position:relative}
+#p3{background-image:url(../kuvat/3d.jpg)}#p2{background-image:url(../kuvat/2d.jpg)}
+h2{margin:0;font:600 clamp(34px,5vw,52px)/1 "Grenze Gotisch",Georgia,serif}
+.peli p{margin:8px 0 14px;max-width:36ch}
+.nappi{display:inline-block;padding:13px 24px;min-height:48px;border-radius:6px;background:var(--paper);color:var(--dark);font-weight:700}
+#p3 .nappi{background:var(--ember);color:#1a0d05}
+a.peli:hover .nappi{filter:brightness(1.1)}
+a.peli:focus-visible{outline:4px solid var(--ember);outline-offset:-4px}
+footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px}
+@media (max-width:640px),(orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:540px}}
+@media (max-height:480px) and (min-width:641px){header{padding:10px 20px}h1{font-size:38px}header p{margin:0}main{min-height:230px}a.peli{padding:14px 20px}h2{font-size:32px}.peli p{margin:4px 0 10px;font-size:16px;line-height:1.3}footer{padding:8px 20px}}
+.kieli{display:flex;gap:8px;margin:0 0 14px;align-items:center}.kieli a,.kieli b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:92px;padding:8px 16px;border-radius:6px;border:2px solid #f0e6d0;font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;color:#fff6e6;background:rgba(26,21,18,.7)}.kieli b{background:#f0e6d0;color:#1a1512}.kieli{justify-content:center;margin:12px 0 0!important}
+</style>
+</head>
+<body>
+<header><h1>Pattoon kosket</h1><p>The Pattoo rapids are dammed. One story, two games. Which will you play?</p><nav class="kieli" aria-label="Kieli – Language"><a href="../" lang="fi" hreflang="fi" onclick="try{localStorage.setItem('kieli','fi')}catch(e){}">Suomi</a><b lang="en">English</b></nav></header>
+<main>
+  <a class="peli" id="p3" href="3d/"><h2>3D game</h2><p>Walk the shores of lake Jukovesi and watch the dam break up close. Works best on a fairly new device.</p><span class="nappi" data-uusi="Play the 3D game" data-jatka="Continue the 3D game">Play the 3D game</span></a>
+  <a class="peli" id="p2" href="2d.html"><h2>2D game</h2><p>The original adventure, seen from above. Loads quickly and works on older devices too.</p><span class="nappi" data-uusi="Play the 2D game" data-jatka="Continue the 2D game">Play the 2D game</span></a>
+</main>
+<footer>The games are saved separately. All people, companies, parties and places are fictional.</footer>
+<script>
+try{for(const [id,key] of [['p3','pattoon-kosket-3d-v1'],['p2','pattoon-kosket-v1']])if(localStorage.getItem(key)){const n=document.querySelector('#'+id+' .nappi');n.textContent=n.dataset.jatka;}}catch(e){}
+</script>
+</body>
+</html>

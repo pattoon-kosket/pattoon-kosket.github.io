@@ -1,0 +1,684 @@
+5|To summer
+6|To winter
+7|Jukovesi is frozen. You can walk on the ice.
+8|Summer is here. Time to row on Jukovesi again.
+9|Ice fishing. The perch are biting, but nobody has seen a trout since the dam was built.
+10|I drilled a hole and made coffee. Now we wait. Just like at the town council, except that here something does bite.
+11|The most important thing in ice fishing is patience. And woollen socks. Especially woollen socks.
+12|Thirty centimetres of ice. Three perch. An even sort of day.
+13|A winter trout bit! First one in decades. The dam is gone, and the fish remember the way.
+14|The rapids roar all winter. In spring the trout will come up to spawn again.
+15|Perch for Christmas dinner. Santa just flew over, and the reindeer took a long look at my fishing hole.
+16|I asked Santa for a trout. He said I have to ask the town council.
+17|Ice fisher
+18|Never go on the ice without ice picks! 
+19|First talk to ${game.hero==='munkki'?'Abbot Sergei':'Abbess Marina'}.
+20|Open the map, go to the Pattoo shore and ask Eero for them.
+21|Ask Eero the fisherman for them on the pier.
+22|First find Eero's net on the beach.
+23|Take the net to Eero and he'll give you some.
+24|Santa and his reindeer are flying over Jukovesi!
+25|The sun is out.
+26|A clear, frosty day. The villagers are off ice fishing.
+27|Evening sun. The saunas are warming up.
+28|A winter evening. The saunas are warming up.
+29|It's raining. The fish are biting!
+30|It's snowing. The perch are biting!
+31|Fog is rising. It's easy to lose your way on the water.
+32|Freezing fog. It's easy to lose your way on the ice.
+33|It's windy. Rowing is slower.
+34|Drifting snow. The ice fishers turn their backs to the wind.
+35|Thunder is coming.
+36|Blizzard and thunder! Rare, but it happens.
+39|Lightning struck the power station! The power is out.
+40|…In the village the lights are on as usual. Nobody noticed a thing.
+41|Fact card: The station went dark in a thunderstorm and nobody noticed
+42|The station went dark in a thunderstorm and nobody noticed
+43|“The station was down and nobody noticed?” asks the youngest member of the board. Osinkonen says it was a drill.
+44|“Thunder pays no dividends,” says the chair. Coffee is consumed.
+45|Fishing permits
+46|Accommodation
+47|Food
+48|Candles and souvenirs
+56|Fishing guide
+57|River guiding
+58|Guided fishing trips to the rapids
+59|River boat
+60|River boats
+61|River boat trips and paddling courses
+62|Monastery guest house
+63|Silent retreats and morning porridge
+64|The Rapids Festival has been beautiful. Shall we let the years go by? Let's see what the free river brings.
+65|Shall we let more years go by?
+66|Let a year go by
+67|Let the years go by (${y} years after the festival)
+68|Not yet
+69|Five years have passed. The rapids roar and the village is alive. Shall we tell how the story ended?
+70|End the story
+71|I still want to start a business
+72|The business adviser is waiting on the east bank, at the end of the suspension bridge.
+73|1 year later
+74|${to} years later
+75|The rapids roar, and a free river runs through all nine of them again.
+76|The first trout have come up to the spawning beds.
+77|A bridge has been built across the rapids. Paddlers shoot the rapids all summer long.
+78|Visiting anglers line the banks from morning till night.
+79|A canoe rental and the Rapids Café have opened on the east bank.
+80|The bus now runs twice a day. It is still late.
+81|Rapids Village has got a guest house and a visitor centre, and every summer there is a rapids music festival.
+82|The brothers of Valumo have opened a whisky bar, and the sisters of Tuikkula a herb shop and candle workshop.
+83|The trout are jumping, and Savolainen's spitz still barks at them.
+84|Tourism has overtaken the lost dividends! It now brings in ${eur(tourY(A.to))} a year, while the station's dividend to the towns was ${eur(DIVI)}. The money also reaches the towns that were against it: 
+85|Tourism brings in ${eur(tourY(A.to))} a year. The station's dividend to the towns was ${eur(DIVI)}. That line hasn't moved.
+86|A suspension bridge now crosses the rapids
+87|There is a café and a canoe rental on the east bank
+88|Rapids Village is finished, and the Rapids Music Festival is in full swing
+89|Rapids Village
+90|Rapids run free – nobody remembers being against it
+91|Tens of thousands of visitors come to the Pattoo rapids every summer. In five years the province has earned ${eur(kassa(5))}. Nobody who was ever against taking down the dam can be found.
+92|The Nurinmes council demands a share of the tourist income. “The price is too low!” it now says about its own share.
+93|The Ilottomantsi council has finally taken a position: “We support things that have already been decided.”
+94|Ylipaimen MP reminds everyone that he was always on the side of the rapids. His old letter has not been seen since the Rapids Festival. The wind took it.
+95|The chair of the Pieleksa council says she knew from the very beginning that the dividends came from electricity transmission.
+96|Spitz becomes festival mascot
+97|The mascot of the Rapids Music Festival is Savolainen's Finnish spitz, who barks at trout as if they were wood grouse.
+98|Tourism income
+99|Power station dividend
+100|CANOE RENTAL
+101|RAPIDS CAFÉ
+102|VISITOR CENTRE
+103|RAPIDS GUEST HOUSE
+104|VALUMO WHISKY BAR
+105|HERBS AND CANDLES
+106|RAPIDS MUSIC FESTIVAL
+107|Visiting angler
+108|Business adviser
+109|Talk to the ice fisher
+110|Talk to Sergei
+111|Talk to Marina
+112|Talk to the angler
+113|I drove four hours to get here. Nothing was biting, but the rapids were roaring. I'll be back next summer.
+114|A trout came by. I let it go, as one should around here.
+115|Talk to the business adviser
+116|${BIZ[ST.biz][1]}: business is booming. Just what Rapids Village needed.
+117|This plot is waiting for an entrepreneur. More visitors come to Rapids Village every summer. What would you start?
+118|You started a business: ${b[1]}, ${b[4]} jobs
+119|I'll think about it
+120|Celebrate with the village. When you're ready, talk to ${abbotTo()}.
+121|The rapids are free. Explore Rapids Village.
+122|${ST.epi===1?'One year':ST.epi+' years'} after the festival. Explore Rapids Village, then talk to ${abbotTo()} at the monastery. The Map button is the fastest way.
+123|Dance at the Rapids Music Festival. 
+124|Tell ${abbotTo()} how the story ended.
+125|Start a business in Rapids Village or talk to ${abbotTo()}.
+126|${hn()} set the Pattoo rapids free. Five years later, this is what remains:
+127| trout
+128|come up to the spawning beds every year
+129| visitors
+130|come to the rapids every summer
+131| jobs
+132|in Rapids Village and the province
+133|earned by the province in five years
+134|is your own business in Rapids Village
+135|public support
+136|Playing time: ${Math.max(1,Math.round(ST.time/60))} min. The rapids roar, and nobody remembers being against it.
+137|Walk across the ice to the hermit's island.
+138|Fetch the Koskenkuohu whisky from the Valumo cellar. Walk across the ice.
+139|Fetch Brother Ilarion from Valumo. Walk across the ice.
+140|Take the log-driving map to Sanna the biologist. Walk across the ice to the right bank by the dam.
+141|Walk across the ice to the right bank by the dam.
+142|Row across the lake to the monastery shore.
+143|Walk across the ice.
+144|Row across the lake to the Valumo shore.
+145|Row to the dam shore
+146|Walk to the dam shore
+148|An island cottage on the east side of the lake. Home to Putti and her partner.
+149|Hello, Brother! Row carefully!
+150|Afternoon, Sister! Come to the island for coffee!
+151|We live here on this island, me and my partner. The dam took the fish, but the peace stayed.
+152|My partner says that if even Pieleksa comes round, he'll swim to the mainland for joy. Let's hope it doesn't come to that.
+153|A demolition permit! He's already making the party coffee, though the party is still to come.
+154|Can you hear it? The roar carries all the way to the island. My partner sits on the pier and says nothing. That's a good sign.
+155|My partner promised to swim to the mainland for joy. And here he is, still a little wet!
+156|Hello, Brother! Careful on the ice!
+157|Afternoon, Sister! Come to the island for coffee, the ice will hold!
+158|My partner drilled a hole in the ice. Now he sits next to it and says it's meditation.
+160|Saappo's cabin on a tiny island. He's usually out for a spin on the lake.
+161|Ahoy, Brother! Out of the way, coming through!
+162|Hey, Sister! Hop in, if you dare!
+163|Saappo Hullonen, afternoon! Just out for a spin. No fish, but the petrol goes down nicely.
+164|I went all the way to the Pieleksa shore. Everything goes wrong there. Even my engine died.
+165|When the dam goes, I'll be the first one out to see the rapids. Slowly. Maybe.
+166|I drove below the rapids! A trout jumped over the boat. Or maybe it was me.
+167|A lap of honour! Slowly… no, make that fast!
+168|Ahoy, Brother! Out of the way, snowmobile coming through!
+169|Hey, Sister! Hop on the snowmobile, if you dare!
+170|I swapped the boat for a snowmobile. I drive to the fishing hole slowly. Almost always.
+172|The cottage of Huiska, a net fisherman, on the west shore. You'll know him by his green boat.
+173|Hello, Brother! The nets are out.
+174|Afternoon, Sister! You'll know me by the green boat.
+175|Huiska, net fisherman. The nets come up empty, but at least they're clean.
+176|Fish bite when it rains. Or would, if there were any.
+177|I heard about the permit. I'm mending my nets already.
+178|Yesterday there was whitefish and perch in the net. A trout swam past and stuck its tongue out. I don't mind.
+179|The nets can rest now. Today we celebrate.
+180|Hello, Brother! The jig's in the water.
+181|Afternoon, Sister! You'll know me by the green boat, even in winter.
+182|The nets are put away for the winter, but the jig is going. Perch, yes. Trout, no. The dam sees to that.
+184|Joutsen's cottage by the pond. You can hear the guitar all the way to the road.
+185|Hello, Brother! Listen to this blues!
+186|Hello, Sister! This one's for the rapids!
+187|Joutsen. I play the blues by the pond. The rapids are silent, so I'm not.
+188|I wrote a song called Dividend Blues. It has only one chord, and it hasn't been raised in ten years.
+189|A demolition permit! I'm tuning up for the Rapids Festival.
+190|Hear that? The rapids are on bass now, and I play the solo.
+191|The amp doesn't like the frost, but I play anyway. Winter blues. The ice fishers tap along on the ice.
+193|Savolainen's hunting cabin, east of the dam. A Finnish spitz barks at all comers.
+194|Afternoon, Brother! She barks, but she don't bite.
+195|Hello, Sister! The dog likes you.
+196|Savolainen. I hunt birds with my spitz, and fish when the dog's asleep.
+197|The dog barked at Osinkonen yesterday as if he were a wood grouse. She knows something.
+198|When the dam goes, the dog can bark at trout. They're easier to find than grouse.
+199|The spitz barks at jumping trout as if they were wood grouse. I haven't had the heart to tell her they're fish.
+200|The dog is barking at the hole in the ice. She thinks there's a grouse down there.
+202|Marski's cottage between Pattoo and the dam. FREE RAPIDS flies from the flagpole.
+203|Free rapids, Brother!
+204|Free rapids, Sister!
+205|Marski. I come to the cottage every weekend, and every weekend I hoist that banner. FREE RAPIDS!
+206|Ilottomantsi takes no position? I'll take one for everybody. And so does the banner.
+207|A demolition permit! I've ordered another banner. A bigger one.
+208|I told you so! The rapids are free! Every weekend I said it!
+209|The banner has frozen to the pole. It still says FREE RAPIDS, even with the lake under ice.
+210|The Luhuvainens
+211|The Luhuvainens' cottage on the east shore. The couple dive and fish.
+212|Hello, Brother! We've just been diving!
+213|Afternoon, Sister! The water's clear today!
+214|We're the Luhuvainens. We dive and we fish. There are plenty of stones on the bottom of the lake, and not many fish.
+215|We dived to the foot of the dam. The trout are waiting there, but the door is shut.
+216|When the dam goes, we'll be the first to dive in the rapids. We've already bought the helmets.
+217|We dived in the rapids! A trout looked at us as if we were tourists.
+218|We dived in the rapids! Helmets on and big smiles. A trout looked at us as if we were tourists.
+219|Hello, Brother! One of us is under the ice right now!
+220|Afternoon, Sister! It's clear under the ice today!
+221|Ice diving is the best. One dives through the hole, the other holds the rope. We swap when the coffee gets cold.
+223|A pensioner's cottage by the road, with a woodpile in the yard. He's often out trolling on the lake.
+224|Afternoon, Brother! Haven't had a trout on me lure in decades, but when that dam goes…
+225|Afternoon, Sister! Haven't had a trout on me lure in decades, but when that dam goes…
+226|Jussi Ulappa, pensioner. Summers I do forest work and go trolling. I get firewood, but no fish.
+227|Trolled all morning. Caught two leaves and a rubber boot.
+228|I sharpened my chainsaw and my lure on the same day. Both are ready.
+229|The rapids are free. I fish below them every day. That trout will bite yet.
+230|Afternoon, Brother! Haven't had a trout on me jig in decades, but when that dam goes…
+231|Afternoon, Sister! Haven't had a trout on me jig in decades, but when that dam goes…
+232|The lure's put away for winter, the jig's on the ice. Perch are biting. I'll go for trout when the dam is down.
+234|Tikari's cottage by the road. A perfectly ordinary cottage.
+235|Good afternoon, Brother!
+236|Good afternoon, Sister!
+237|Tikari. A perfectly ordinary cottager. I support taking down the dam, as ordinary people generally do.
+238|I read about it in Karjalan Kaiku. Good that someone is dealing with it.
+239|A demolition permit, well now! I'll heat the sauna.
+240|The rapids are free. Very nice. Perfectly ordinarily nice.
+241|A nice party. Perfectly ordinarily nice.
+242|I drilled a hole for every child in the village. The ice fishing contest is on Saturday.
+244|Outilainen's cottage by the Tuikkula road. There's usually coffee on the stove.
+245|Hello, Brother! Lovely day!
+246|Hello, Sister! Lovely day!
+247|Outilainen, from the next cottage. If you need help, shout. I'll hear you, the rapids aren't roaring yet.
+248|I went to the monastery shop. The money goes to the Rapids Fund, they said.
+249|I heard the board approved the sale. How odd, something going right.
+250|Now that the rapids are roaring, I can't hear the neighbours. Perfect.
+251|Thirty centimetres of ice. I measured. Twice.
+252|The sun is out and the amp is warm. Today we play loud!
+253|Sunshine! We'll sit on the pier until the pier gets too hot.
+254|Rain! Now the fish will bite. Nets out, green boat away!
+255|Rainy weather! The fish are biting, and I drive faster so I don't get wet.
+256|In fog you can't see the mainland from the island. My partner claims there is no mainland.
+257|In fog I troll in circles. Twice I ended up at my own pier.
+258|The wind is tearing at the banner, but FREE RAPIDS stays up!
+259|The wind blew somebody's letter into my yard. It had a clover on it. I used it to light the sauna.
+260|I don't go trolling in thunder. Lightning likes metal, and I've got a lure.
+261|The dog is afraid of thunder. I'm afraid of her being afraid.
+262|A year ago I caught a trout. Now there are more of them than I have lures.
+263|The rapids are now a permanent member of the band.
+264|The canoe rental gets all the customers, but the café gets its fish. From my nets.
+265|The banner now hangs on the wall of the Rapids Café. Tourists take pictures of it.
+266|I guide river boaters now. Slowly. Almost always.
+267|The dog is the festival mascot. She still barks at trout.
+268|Rapids Village has grown. It grew perfectly ordinarily.
+269|I used to play for the pond. Now the pond has come to watch.
+270|FREE RAPIDS! There's no need to shout it any more. I shout it anyway.
+271|My partner is dancing. I marked the date in the calendar.
+272|My nets are drying and I'm dancing. Neither of us is in a hurry.
+273|I could hear the bass in my yard. So I closed the window and came here.
+274|from Norway
+276|I drove twelve hours for a single fly.
+278|from Japan
+280|One, please! If you would be so kind!
+282|from Montana
+284|He takes his hat off as he says it.
+286|from Germany
+288|I've been standing here since six o'clock. It's worth it.
+290|from Scotland
+292|He scratches his neck.
+294|from France
+296|Magnificent! This is not a fly, this is art.
+298|Kaarina the engineer
+299|I calculated what the stage can carry. It can take the band. I can't vouch for the neighbours' nerves.
+300|Kaarina
+301|CEO Osinkonen
+302|I have always been against dams. Ask anyone.
+303|Osinkonen
+304|Eero the fisherman
+305|Five years, and the nets are still hanging on their nail. I haven't missed them.
+306|Eero
+307|Matti from the cottage
+308|There are two hundred people on my beach. Nobody has asked whose beach it is.
+309|Matti
+310|Sanna the biologist
+311|The trout don't care for the blues. They do care for the drum solo. I made a note of it.
+312|Sanna
+313|Bass player
+314|Drummer
+315|Festival visitor
+316|I came for three days. That was a week ago.
+317|I sat in the car for five hours. I haven't sat down once since I got here.
+318|I thought the roar was part of the song. It was the river.
+319|Was there ever a dam here? Hard to believe.
+320|Talk to 
+321|Talk to the festival visitor
+322|Talk to the bass player
+323|Nobody notices the bass until it stops. With the dam it was the other way round.
+324|Hemmo Piirakka, inventor of the machine
+325|KAKKARAINEN'S FLIES
+327|Buyer 
+328|QUEUE STARTS HERE
+329|Etsijä Man, the video maker
+330|Achievement: Friend of the village! All ten cottagers have said hello to you.
+331|Putti's partner
+332|That means good afternoon.
+333|The spinner is broken. Hemmo Piirakka is repairing it. You can get candles in about ${waxLeft()+30} seconds.
+334|The wax is being spun. You can get candles in about ${waxLeft()} seconds.
+335|Oh no, we're out of beeswax! No wax, no candles.
+336|Let's spin wax from the stubs of burnt candles. Then we can make a new batch.
+337|But did you hear that? The spinner coughed up smoke and stopped. Let's call the inventor of the machine, Hemmo Piirakka.
+338|Hemmo Piirakka has come to repair the spinner next to the Tuikkula herb garden
+339|Wax is being spun from the stubs. Just a moment.
+340|Hemmo Piirakka, inventor of the machine. This spinner is my invention, so it also breaks down in ways that I invented.
+341|Found it! It was this belt. Or that screw. I'll fix both to be on the safe side.
+342|Still looking for the fault. The machine knows what's wrong with it, but it won't say.
+343|The spinner will be running again in about ${waxLeft()} seconds.
+344|Hear that? It's humming. That's a machine's way of saying thank you.
+345|The spinner works. I stayed anyway, because it always breaks the moment I leave.
+346|Kakkarainen, good afternoon. I tie flies. By hand, of course, and at night, because in the daytime there's a queue.
+347|That man came from Montana. That woman from France. I've never advertised. Nobody knows where they heard about me.
+348|Festival day! I sold three hundred flies this morning, and the queue didn't get any shorter.
+349|I raised the price twice. The queue got longer both times.
+350|The trout are running! The queue now reaches almost to the monastery. Well, almost to the forest.
+351|These days my flies are used elsewhere, because the Pattoo rapids are under the dam. If the rapids are freed, even more buyers will come.
+352|What can I do for you?
+353|Ask about the flies
+354|A top fly has squirrel tail, mallard feather and one secret.
+355|The secret stays secret. Even my wife doesn't know. She thinks it's the squirrel tail.
+356|Buy a fly
+357|You already have a Rapids Fairy. You can have another when you go to the back of the queue.
+358|Get in the queue, like everyone else.
+359|…Wait. You're the one defending the rapids. Defenders of the rapids don't have to queue.
+360|Here: the Rapids Fairy. My best fly. Don't tell the queue.
+361|You got Kakkarainen's Rapids Fairy. 
+362|Nothing
+363|Hi everybody, Etsijä Man here! Today we're swimming in a hole in the ice of Jukovesi.
+364|Oh, hi! You're in the shot. Never mind, viewers like surprises.
+365|I heard the Pattoo dam came down. We'll shoot the next video at the rapids. At least the water moves there.
+366|The water is zero degrees and the air is minus fifteen. The water feels warm once you're in.
+367|Would you like to say something to the viewers?
+368|Wave to the camera
+369|You were in the last video already, ${game.hero==='munkki'?'Brother':'Sister'}! The viewers keep asking about you in the comments.
+370|Hello to everyone! Free rapids!
+371|Free rapids! You heard it, everybody. I'll put this at the start of the video.
+372|You made it into Etsijä Man's video. 
+373|Not now
+374|Putti
+375|Saappo
+376|Huiska
+377|Joutsen
+378|Savolainen
+379|Marski
+380|the Luhuvainens
+381|Jussi
+382|Tikari
+383|Outilainen
+384|Talk to the drummer
+385|I practised on the banks of the rapids. The river played louder, but I kept the beat.
+386|Talk to Hemmo Piirakka
+387|Talk to Kakkarainen
+388|Talk to Etsijä Man
+389|Talk to the person in the queue
+390|Talk to Putti's partner
+391|Hi everybody!
+392|Zero degrees!
+394|Remember to subscribe!
+395|The water's warm!
+396|Like the video!
+397|Hemmo Piirakka repaired the spinner. Now the wax is being spun.
+398|Fresh beeswax has been spun. You can make candles again!
+399|Shaping the shores of Jukovesi…
+400|Growing the forest…
+401|Rolling rocks into the rapids…
+402|Building Pattoo and Valumo…
+403|Building Tuikkula and Pieleksa…
+404|Pouring the dam…
+405|Filling the lake…
+406|Abbot Sergei
+407|Abbess Marina
+408|Go ashore
+409|Talk to Ylipaimen
+410|Talk to Jussi
+411|Talk to Joutsen
+412|Talk to Marski
+413|Talk to Savolainen
+414|Talk to Outilainen
+415|Talk to Kaarina
+416|Talk to Osinkonen
+417|Talk to Eero
+418|Talk to Matti
+419|Talk to Sanna
+420|Talk to Ilarion
+421|Sell to Matti
+422|Pick up the net
+423|Start the tasting
+424|Talk to Raju-Rauno
+425|Talk to Suni the hermit
+426|Can you hear it? That is the sound of a free river.
+427|The dividend just flowed past. I saw it myself.
+428|This dam is an excellent investment. It isn't going anywhere.
+429|Give the net to Eero
+430|Get in the boat
+431|The Rapids Festival is starting! Row to the dam shore or travel from the map.
+432|The Rapids Festival is starting! Talk to Ylipaimen by the river.
+433|The river deck is open. Talk to Jussi Ulappa on the deck.
+434|The rapids are free. Enjoy the festival!
+435|Row to the hermit's island and go ashore.
+436|Talk to Suni the hermit by the campfire.
+437|Raju-Rauno is going to blow up the dam! Stop him.
+438|Fetch the Koskenkuohu whisky from the Valumo cellar. Row across the lake to the monastery shore.
+439|Fetch Brother Ilarion to help. Row across the lake to the Valumo shore.
+440|Fetch the Koskenkuohu whisky from the Valumo cellar. Get in the boat.
+441|Fetch Brother Ilarion from Valumo. Get in the boat.
+442|Give Rauno a whisky tasting.
+443|Go back to the dam. The Map button is the fastest way.
+444|Tell Kaarina that the dam can be opened.
+445|Go back to Kaarina at the dam. The Map button is the fastest way.
+446|Take the log-driving map to Sanna the biologist. Walk downstream past the power station to the white table.
+447|Take the log-driving map to Sanna the biologist below the dam. First get in the boat.
+448|Take the map to Sanna. Row to the dam and go ashore on the right bank, by the buoys.
+449|Row up to the dam and go ashore on the right bank.
+450|Talk to Kaarina the engineer next to the power station.
+451|Talk to Abbot Sergei.
+452|Talk to Abbess Marina.
+453|Find Eero the fisherman on the pier.
+454|Find Eero's net on the western beach.
+455|Take the net back to Eero.
+456|Get in the boat at the end of the pier.
+457|Peace be with you, ${h}. I have been expecting you.
+458|The Pattoo dam has cut off the path of the lake trout. The fish can no longer swim up the river to spawn in Jukovesi.
+459|The town is willing to consider taking down the dam, if someone sees the matter through from start to finish.
+460|I will see to it. Where do I begin?
+461|Begin at the Pattoo pier. Eero the fisherman knows these waters better than anyone.
+462|One more thing: a project like this costs money. We have set up the Rapids Fund, and you'll need it for your travels and for restoring the rapids.
+463|The distillery is right there by the cellar. Make whisky and wine and sell them to the villagers.
+464|The herb garden is right there by the church. Make candles and herbal tea and sell them to the villagers.
+465|The prayer path takes you to the village and back. Open the map, choose a place and press Go.
+466|The light of a candle takes you to the village and back. Open the map, choose a place and press Go.
+467|The monastery shop is open!
+468|I heard the rapids all the way here. First I took it for thunder, then for a hymn of thanks.
+469|Eero is on the pier. Give him my regards.
+470|So first you help Eero. That is how things move forward: one knot at a time.
+471|Suni the hermit doesn't say much. That is why he is worth listening to.
+472|God keep you on your way. Remember: ${goal()[0].charAt(0).toLowerCase()+goal()[0].slice(1)}
+473|There it is! And hardly even tangled.
+474|The boat is frozen in. Here are some ice picks, you can get across on the ice. But first visit Suni the hermit on the island. He has an old log-driving map.
+475|Here are the oars, the boat is at the end of the pier. But first visit Suni the hermit on the island. He has an old log-driving map.
+476|Thank you, Eero. Come and watch when the water goes.
+477|I'll hear it from here.
+478|You got the ice picks. Now you can go out on the ice.
+479|You got the oars. Now you can row.
+480|The net is on the western shore, by Matti's cottage. It won't swim back by itself.
+481|Afternoon! From the monastery, I see.
+482|I need to get across the lake on the ice. I'm going to have the Pattoo dam taken down.
+483|I need a boat. I'm going to have the Pattoo dam taken down.
+484|Hah! I've waited for that all my life. But first: the storm took my net, and without my net I'm not lending any ice picks.
+485|Hah! I've waited for that all my life. But first: the storm took my net, and without my net I'm not lending any oars.
+486|It must have drifted to the western beach, by Matti's cottage. Bring it back and I'll give you 
+487|the ice picks. The boat is frozen in.
+488|Thirty years I waited for that sound.
+489|Suni the hermit lives on the island in the middle of the lake. You'll see the smoke from far away.
+490|Keep the ice picks round your neck and stay on this side of the buoys. There's open water by the dam.
+491|The boat is at the end of the pier. Stay on this side of the buoys.
+492|If you're after the net, it's right there on the shore. At first I took it for a hammock.
+493|Did you try it?
+494|No comment.
+495|The waterline moved two metres. I got a sandy beach for free.
+496|Say hello to Eero. And tell him it was a good hammock.
+497|Hmm, I wonder if my waterline will move when the dam comes down?
+498|Suni the hermit
+499|It's not often anyone walks here across the ice. Sit down for a moment, the tea is hot.
+500|It's not often anyone rows out here. Sit down for a moment, the tea is hot.
+501|I'm trying to have the Pattoo dam taken down. Eero said you have an old log-driving map.
+502|I remember the river before the dam. The rapids roared, and the trout leapt like silver.
+503|Here. It shows the old channel, the rocks and the spawning beds.
+504|Take it to Sanna the biologist. Papers speak to the council better than an old man's memories.
+505|Walk across the ice
+506|Row
+507| to the right bank by the dam, then walk downstream past the power station. Sanna is there by the white table.
+508|You got the old log-driving map.
+509|The lake is breathing again. Can you hear it?
+510|Peace be with you, traveller. One does not walk on ice without ice picks. Ask Eero for them and come back. Then I will have something for you.
+511|Peace be with you, traveller. Come back when Eero has given you the oars. Then I will have something for you.
+512|The map is in good hands now. Take the report to the mayor.
+513|A river remembers its way, when it is given room.
+514|The log-driving map! These are the very gravel beds I've been looking for.
+515|The old channel runs right through the middle of the dam. That's where it should be opened.
+516|Now I can show that the river has good spawning beds, if only the fish can get up there.
+517|Here's the finished report. Take it to Mayor Lehtonen in Pattoo village.
+518|Take these fact cards too. The trout is critically endangered, and the Pattoo station produces well under 0.1 per cent of Finland's electricity. They could be useful in debates.
+519|You got the research report and 2 fact cards
+520|I've counted three trout already. The fourth one jumped before I could write it down.
+521|Take the report to the mayor. The town hall is in Pattoo village, by the road.
+522|I'm studying the river below the dam. If I could find a map of the old channel, I could finish my research.
+524|A monks' monastery on the north shore of the lake. The green domes can be seen from afar. Home to Abbot Sergei and Brother Ilarion.
+525|Walk north across the ice, past the island.
+526|Row north, past the island.
+527|Suni the hermit lives in a cabin in the middle of the island. You can see his campfire smoke from the lake.
+528|Walk across the ice from the Pattoo pier.
+529|Row from the Pattoo pier.
+530|The village on the south shore of the lake: the pier and Eero, the town hall, the bus stop and the villagers.
+531|The village is by the road on the south shore of the lake.
+532|The power station and the dam. Kaarina and Osinkonen are here.
+533|Row to the right bank by the dam, near the buoys.
+534|A convent of nuns on the west bank of the rapids. Blue domes. Abbess Marina and Sister Ksenia are here.
+535|Walk east along the Pattoo road, it ends at the convent.
+536|The camp of Sanna the biologist on the east bank.
+537|Walk downstream from the power station.
+538|The festival site on the east bank.
+539|Matti's cottage and the western beach.
+540|Walk west along the shore from Pattoo.
+541|An old storehouse with tools in it. Ville the lumberjack is nearby.
+542|Walk west along the Pattoo road.
+543|The next town. The council meets in the town hall.
+544|You can only get there by bus from the Pattoo stop.
+545|Beach
+546|Storehouse
+548|${T[2]} is here. ${Math.round(Math.hypot(T[0]-pl.p.x,T[1]-pl.p.z))} m
+549|Go to: ${placeName(k)}
+550|You are here.
+551|You can't get there until you have ice picks. Ask Eero for them in Pattoo.
+552|You can't get there until you have oars. Ask Eero for them in Pattoo.
+553|Fast travel opens once you have been here. 
+557|You have met. 
+558|Walk close by and they will wave. 
+559|Cottagers met: ${waved()}/10.
+560|<span>You</span><svg viewBox="-14 -14 28 28" width="30" height="30" aria-hidden="true"><path d="M0-12 9 10 0 5-9 10Z" fill="#e8641c" stroke="#fff6e6" stroke-width="2.5" stroke-linejoin="round"/></svg>
+562|The net
+565|Distillery
+566|Herb garden
+567|Bus
+568|Mayor
+572|Tools
+577|…rapids… roaring… single malt…
+578|You again. The fuse is almost straight.
+579|Wait just a moment. I'll fetch something that would be a shame to blow up.
+580|Wait just a moment. I'll fetch Brother Ilarion.
+581|Raju-Rauno! Meetings, letters, coffee cups and boards. I'll settle this once and for all.
+582|A crate of dynamite against the dam, bang, and the rapids are free!
+583|The blast would kill the trout and bring down the whole project. The dam will be opened safely and with a permit.
+584|Permits! Coffee! You can wait, I won't.
+585|This calls for a special bottle. There's a 12-year-old Koskenkuohu in the Valumo cellar.
+586|This calls for the brothers of Valumo and their special bottle. I'll fetch Brother Ilarion.
+587|Brother Ilarion
+588|Brother Paavali! Have you come to inspect the barrels?
+589|Raju-Rauno is at the dam with a crate of dynamite.
+590|Good heavens. This calls for Koskenkuohu.
+591|Twelve years in the barrel. Pour slowly and speak calmly.
+592|Sister Anna! It's not often that anyone 
+593|walks all this way across the ice.
+594|Raju-Rauno and dynamite? Good heavens.
+595|This calls for Koskenkuohu. I'll fetch the special bottle from the cellar and come with you.
+596|You got the Koskenkuohu, aged 12 years.
+597|Brother Ilarion is coming with you, and so is the bottle.
+598|Pour slowly. He mustn't notice that you're the one in a hurry.
+599|The bottle is ready. Talk to Rauno and we'll begin.
+600|An empty bottle and a dam in one piece? A fair trade, my brother.
+601|He's sleeping like a baby. Single malt, Sister. No blend.
+602|Single malt, my friend. No blend.
+603|Before the bang, let's have a tasting. Valumo Single Malt, Koskenkuohu, twelve years old.
+604|Single malt? Well… just a taste. Then we blow it up.
+605|Smooth. Smoky. Like the rapids before the dam…
+606|One more drop. A tiny one. The dam isn't going anywhere…
+607|Raju-Rauno sits down on the crate of dynamite, sighs contentedly and falls asleep.
+608|Single malt, my brother. No blend.
+609|Single malt, Sister. No blend.
+610|Explosion averted!
+612|Hermit's island
+613|The dam
+614|Sanna's camp
+616|Rapids Festival
+618|${game.hero==='munkki'?'Prayer path':'Candlelight'}: ${placeName(k)}
+619|You found Eero's net.
+620|This dam has stood here for decades. I can't do anything without a decision by the company's board.
+621|Talk to Rauno. He won't listen to me, I have forms.
+622|I'm keeping an eye on Rauno. Do hurry.
+623|I heard what happened. Rauno is asleep, and the dynamite is being taken somewhere safe. Well done.
+624|But I need a demolition permit. Osinkonen is right over there, and the board is sitting in the turbine hall.
+625|The permit is in order, but we need tools. Fetch them from the old storehouse in Pattoo village.
+626|Rauno has been moved to safety. He didn't even wake up. His dynamite is now in the seam of the dam, with a permit.
+627|Demolition permit and tools. All in order!
+628|The machines are stopped, the fish have been moved to safety and the banks downstream are clear of people. The fuse burns for four seconds, then comes the bang.
+629|Take this helmet and do up the chin strap. When the pressure lets go, rocks will fly all the way to the bank.
+630|What about the dividends?!
+631|They're about to go with the flow.
+633|Map
+634|Rapids Fund €${ST.fund}
+638|The Rapids Festival is starting!
+639|Sound on
+640|Sound off
+641|The beginning and the monastery
+642|Eero's net
+643|The hermit's island and the log-driving map
+644|The map for Sanna the biologist
+645|The mayor and Pieleksa
+646|Raju-Rauno at the dam
+647|Mutalampi and the debate
+648|Tools from the old storehouse
+649|Taking down the dam
+650|The years go by
+651|3D graphics won't start in this browser. Try another browser or device.
+656|Left stick: walk
+657|Right stick sideways: turn
+658|Right stick forward or trigger:
+659|aim at the ground and jump there
+660|B, X or Y: map
+661|Watch the dam, a lot of water is coming!
+662|A button: break the dam
+663|The dam is breaking!
+664|Watch the dam. You can walk
+665|and jump at the same time,
+666|but stay high up on the bank.
+667|The dam is breaking…
+668|The rapids are free!
+669|Frame rate: 
+670| per second
+671|Slowest moment: 
+672|Processing: 
+673| ms per frame
+674|Thank you for playing.
+675|A button: again
+676|Fetch the Koskenkuohu whisky from the Valumo cellar.
+677|Fetch Brother Ilarion from Valumo.
+678| Press B and choose Valumo on the map, or row across the lake.
+679|Prayer path
+680|Candlelight
+681|Jukovesi is frozen. You can walk on the ice with ice picks round your neck.
+682|Town hall
+683|The chair of the council stands outside the town hall. Meetings are held inside.
+684|Reporter
+685|The Karjalan Kaiku reporter wanders around the market square.
+686|Market stall
+687|Raili buys monastery goods.
+689|A local who thinks everything goes wrong.
+691|Dreams of a river tour company.
+692|The bus takes you back to Pattoo.
+693|The panel on your left hand always tells you the next task, and the arrows on the ground show the way. The A button talks and acts. B, X and Y open the map. The left stick walks, the right one turns, and pushing the right stick forward or pulling the trigger jumps. All people, companies and places in the game are fictional.
+694|Left stick forward: row. Sideways: turn the boat.
+695|Raise your left hand: it shows the next task
+696|The story is complete
+697|Thank you for setting the rapids free! You can stay and wander around the village, and change the season from the map.
+698|\n\nFrame rate ${Math.round(fps.avg)}, slowest ${Math.round(fps.worst)}${fps.at?' ('+fps.at+')':''}${fps.boat?', in the boat '+Math.round(fps.boat):''}${fps.dam?', dam breaking '+Math.round(fps.dam):''}, processing ${(fps.js||0).toFixed(1)} ms.
+699|Stay by the river
+700|Exit VR
+701|Skip the meeting
+703|Steer the trout with the stick. The orange ring shows the trout, the green one the goal.
+704|Swim to the green ring at the top of the pond.
+705|Skip the swim
+707|Go to the festival
+708|Stay by the river
+709|Watch the dam break again
+710|Stay at the festival
+711|Legacy
+712|Go on in the village
+713|\n\nEarned by the province: 
+714|Continue
+715|Next
+716|The years go by…
+717|A letter
+718|Keep the letter
+719|Close
+720|Close map
+721|Close paper
+722|Next page
+723|Back
+724|Skip intro
+725|Choose where you want to go.
+726|Go to: 
+727|Change to summer
+728|Change to winter
+729|Swim in Mutalampi
+730|You
+731|Pull the trigger to go there.
+732|Point at a town and pull the trigger to see its details.
+733|Frame rate 
+735|Continue: trigger or A
+736|\nPress B and choose ${placeName(far)} on the map.
+737|Break the dam with the A button.
+739|Task, 
+740|Task
+741|Map: B, X or Y
+742|The game stumbled
+743|Details: 
+744|, task 
+745|The trout did not make it through Mutalampi. For the story, that too is proof that the fishway doesn't work.
+746|The trout's journey in Mutalampi is over.
+747|Swim again
+749|VR didn't start. Allow VR when the browser asks, and try again. (
+750|The story goes on from the same spot when you press Continue.
+751|Continue: 
+752|Keep the space around you clear, and stop at once if you feel unwell.
+753|This device or browser doesn't support VR. Open the same address in the browser of your Quest headset.

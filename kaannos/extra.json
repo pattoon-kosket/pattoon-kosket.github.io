@@ -1,0 +1,257 @@
+[
+[
+"town.js",
+"'aina'",
+"'always'"
+],
+[
+"story.js",
+"5,'tuohuksia']",
+"5,'candles']"
+],
+[
+"story.js",
+"`${GOODS[p][0]}, ${BATCH} kpl`",
+"`${GOODS[p][0]} × ${BATCH}`"
+],
+[
+"story.js",
+"`myyntihinta ${GOODS[p][2]} €`",
+"`sells for €${GOODS[p][2]}`"
+],
+[
+"story.js",
+"`+${GOODS[p][2]} € Koskirahastoon`",
+"`+€${GOODS[p][2]} to the Rapids Fund`"
+],
+[
+"story.js",
+"500 000 €, kaikki",
+"€500,000, all of it"
+],
+[
+"story.js",
+"250 000 €, puolet",
+"€250,000, half of it"
+],
+[
+"seasons.js",
+"'igumenille'",
+"'the abbot'"
+],
+[
+"seasons.js",
+"'igumenialle'",
+"'the abbess'"
+],
+[
+"seasons.js",
+"/Nouse (ensin )?veneeseen/",
+"/[Gg]et in the boat/"
+],
+[
+"seasons.js",
+"toLocaleString('fi-FI').replace(/\\s/g,' ')+' €'",
+"toLocaleString('en-GB').replace(/^/,'€')"
+],
+[
+"seasons.js",
+"toLocaleString('fi-FI').replace(/\\s/g,' ')",
+"toLocaleString('en-GB')"
+],
+[
+"folk.js",
+"`${m.n} vilkuttaa (${n}/10)`",
+"`${m.n} ${k==='luhuvaiset'?'wave':'waves'} (${n}/10)`"
+],
+[
+"game.js",
+"'veneen.'",
+"'the boat.'"
+],
+[
+"game.js",
+"'soudetaan.'",
+"'rows all this way.'"
+],
+[
+"game.js",
+"`. Kannatus ${ST.support} %`",
+"`. Support ${ST.support}%`"
+],
+[
+"vr.js",
+"', happi '",
+"', oxygen '"
+],
+[
+"vr.js",
+"', sivu '",
+"', page '"
+],
+[
+"vr.js",
+"', hitain '",
+"', slowest '"
+],
+[
+"vr.js",
+"', laskenta '",
+"', processing '"
+],
+[
+"vr.js",
+"' (tila '",
+"' (state '"
+],
+[
+"vr.js",
+".replace('.',',')",
+""
+],
+[
+"shop.js",
+"part:'tuohuksia'",
+"part:'candles'"
+],
+[
+"shop.js",
+"(${n} kpl)`",
+"× ${n}`"
+],
+[
+"shop.js",
+" Ostit: ",
+" You bought: "
+],
+[
+"shop.js",
+"`💰 +${price} € Koskirahastoon`",
+"`💰 +€${price} to the Rapids Fund`"
+],
+[
+"map.js",
+"−${fare} € Koskirahastosta",
+"−€${fare} from the Rapids Fund"
+],
+[
+"core.js",
+"Faktakortti: ",
+"Fact card: "
+],
+[
+"mutalampi.js",
+"↑ Jukoveteen",
+"↑ To Jukovesi"
+],
+[
+"pieleksa.js",
+"500 000 € – kaikki",
+"€500,000 – all of it"
+],
+[
+"pieleksa.js",
+"250 000 € – puolet",
+"€250,000 – half of it"
+],
+[
+"mokkilaiset.js",
+"vilkuttaa (",
+"waves ("
+],
+[
+"travel.js",
+"🔔 Rukouspolku",
+"🔔 Prayer path"
+],
+[
+"epilogi.js",
+"v.toLocaleString('fi-FI')",
+"v.toLocaleString('en-GB')"
+],
+[
+"epilogi.js",
+"'milj. € / vuosi'",
+"'€ million / year'"
+],
+[
+"epilogi.js",
+"'tulot'",
+"'income'"
+],
+[
+"epilogi.js",
+"t.replace('igumenille','igumenialle')",
+"t.replace('the abbot','the abbess')"
+],
+[
+"epilogi.js",
+"'igumenille':'igumenialle'",
+"'the abbot':'the abbess'"
+],
+[
+"epilogi.js",
+"} taimenta`",
+"} trout`"
+],
+[
+"epilogi.js",
+"} matkailijaa`",
+"} visitors`"
+],
+[
+"etsija.js",
+"'veli':'sisar'",
+"'Brother':'Sister'"
+],
+[
+"state.js",
+"kannatus ${d>0?'+':''}${d} %",
+"support ${d>0?'+':''}${d}%"
+],
+[
+"epilogi.js",
+".toLocaleString('fi-FI').replace(/ /g,' ')+' €'",
+".toLocaleString('en-GB').replace(/^/,'€')"
+],
+[
+"epilogi.js",
+"n.toLocaleString('fi-FI').replace(/ /g,' ')",
+"n.toLocaleString('en-GB')"
+],
+[
+"shop.js",
+"${n} kpl: ",
+"${n} × "
+],
+[
+"epilogi.js",
+"'osinko'],dy",
+"'dividend'],dy"
+],
+[
+"game.js",
+"MK[k].n.split(' ')[0]",
+"MK[k].n.replace('The ','').split(' ')[0]"
+],
+[
+"story.js",
+"'Au.'",
+"'Ow.'"
+],
+[
+"lohi.js",
+"Au.",
+"Ow."
+],
+[
+"seasons.js",
+"y?y+'. v':'purku'",
+"y?'yr '+y:'removal'"
+],
+[
+"epilogi.js",
+"y?`${y}. v`:'purku'",
+"y?`yr ${y}`:'removal'"
+]
+]

@@ -1,0 +1,92 @@
+use strict
+ehjä
+VALUMO
+Koskenkuohu
+TUIKKULA
+PATTOO
+PIHI-KARJALAN
+VOIMA OY
+Joutsen
+Marski
+Savolainen
+Outilainen
+Jussi Ulappa
+Pattoon Kohina
+single malt
+Pattoo
+Jokiperä
+Pieleksa
+Nurinmes
+Juuttuka
+Kaavake
+Ilottomantsi
+Rääkyylä
+Tohinajärvi
+Jukovesi
+Pihi-Karjalan Voima Oy
+Putti
+Saappo Hullonen
+Huiska
+Tikari
+Kakkarainen
+Jeg kjørte tolv timer for én flue.
+Takk!
+Hitotsu kudasai! Onegaishimasu!
+Arigatō!
+Back home we talk about these flies like they were legends.
+Thank you, sir!
+Ich stehe seit sechs Uhr hier. Das ist es wert.
+Danke!
+I came for the flies. The midges came for me.
+Cheers!
+Magnifique ! Ce n’est pas une mouche, c’est de l’art.
+Merci !
+Brrr!
+Pieleksa →
+target 
+been 
+ ok
+Eero
+Suni
+Sanna
+Rauno
+Ilarion
+Osinkonen
+Kaarina
+Ylipaimen
+Jussi
+Raju-Rauno
+Valumo
+Tuikkula
+Space
+Enter
+KeyE
+Pattoon kosket VR
+Pertti
+Jonna
+Mutalampi
+Karjalan Kaiku
+ ms
+Pattoon kosket
+#vrbtn button
+'use strict';const NX=
+ sel
+ here
+ locked
+.pad button
+Escape
+Patokellari
+BRRR!
+Jingle bells, jingle bells,
+jingle all the way!
+Oh, what fun it is to ride in a
+one-horse open sleigh, hey!
+one-horse open sleigh!
+Jeg kjørte tolv timer på isete veier for én flue.
+Ich stehe seit sechs Uhr hier. Bei minus zwanzig Grad. Das ist es wert.
+I came for the flies. At least the midges are frozen.
+Á Íslandi höfum við lax. En ekki svona flugur.
+Takk fyrir!
+Fourteen thousand kilometres. Worth every single one.
+It was summer when I left home. Fourteen thousand kilometres into the snow.
+Cheers, mate!

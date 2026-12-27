@@ -1,0 +1,447 @@
+1|Pieleksa town hall
+2|PKV substation
+3|Market kiosk
+4|🏛️ Start the council meeting
+5|The council won't change its mind without proper figures. Put the facts on the table and I'll call the council. The coffee is already made.
+6|🃏 You got 2 fact cards about dividends
+7|The chair of the council wants another word with you
+8|Talk to the chair of the Pieleksa council
+9|Where do the dividends come from? Ask the Karjalan Kaiku reporter in the market square
+10|Take the facts to the council meeting
+11|Mute sound (M)
+12|Turn sound on (M)
+13|Dividend Blues
+14|Rapids Blues
+15|Jingle Bells
+17|Canoe rental
+18|Rapids Café
+19|Rapids Guest House
+20|Visitor centre
+21|Valumo Whisky Bar
+22|Tuikkula herb shop and candle workshop
+23|The rapids roar so loudly that I can't hear Ylipaimen's speech. Perfect.
+24|My partner promised to swim to the mainland for joy. There he goes!
+25|🎉 The Rapids Festival is starting!
+26|The whole village has gathered by the rapids. The sun is shining.
+27|Ylipaimen, Member of Parliament, has come to cut the ribbon. After all, he has always been on the side of the rapids.
+28|What about the letter?
+29|✂️ The ribbon is cut! The Rapids Festival is open.
+30|💨 A gust of wind snatches an old letter from Ylipaimen's pocket!
+31|🐟 Jussi Ulappa caught the first trout in decades!
+32|${year} years later
+33|A canoe rental and the Rapids Café have opened on the north bank.
+34|📈 Tourism has overtaken the lost dividends! It now brings in ${eur(tourismYear(y))} a year, while the station's dividend to the towns was ${eur(DIVIDEND)}.
+35|Tourism brings in ${eur(tourismYear(y))} a year. The station's dividend to the towns was ${eur(DIVIDEND)}. That line hasn't moved.
+36|The money also reaches the towns that were against it:
+37|Tourism
+38|Station
+39|Rapids Village has grown. On the north bank, the business adviser is looking for entrepreneurs for an empty plot.
+40|When I'm ready, I'll tell the abbot how the story ends.
+41|Pattoo · June, five years later · Price €3
+42|Tens of thousands of visitors come to the Pattoo rapids every summer. In five years the province has earned ${eur(kassaTotal(5))}. Nobody who was ever against taking down the dam can be found.
+43|Tourism overtakes the dividends
+44|Tourism now brings in ${eur(tourismYear(5))} a year. The dividend the towns received from the Pattoo station was ${eur(DIVIDEND)} a year.
+45|PIHI-KARJALAN VOIMA – a friend of the rapids.
+46|VALUMO WHISKY BAR – single malt by the rapids. No blend.
+47|${BIZ[S.biz].label}: business is booming. Just what Rapids Village needed.
+48|🏗️ You started a business: ${b.label} · ${b.jobs} jobs
+49|⏳ Let a year go by
+50|⏳ Let the years go by (${y} years)
+51|📜 End the story
+52|I still want to start a business in Rapids Village
+53|The business adviser is waiting on the north bank, across the bridge.
+54|The Rapids Festival! Ylipaimen MP is cutting the ribbon
+55|Celebrate with the village. When you're ready, talk to ${abName}
+56|Year ${S.epi}: explore Rapids Village. Then talk to ${abName}
+57|Optional: start a business in Rapids Village · or talk to ${abName}
+58|Tell ${abName} how the story ended
+59|I have always been on the side of the rapids. I don't remember anything about any letters.
+60|FREE RAPIDS
+61|Woof! Woof!
+62|${fmt(L.jobs)} jobs
+63|Friend of the village
+64|all the cottagers waved
+65|Playing time: ${m} min. The rapids roar, and nobody remembers being against it.
+66|Swimming hole
+67|After every swim I say the same thing: that was the last time. Then I come back tomorrow.
+68|The camera once froze in the middle of a video. I didn't. It was a good video.
+69|What will you do?
+70|📹 Wave to the camera
+71|You were in the last video already, ${h}! The viewers keep asking about you in the comments.
+72|📹 You made it into Etsijä Man's video · ${addSupport(1)}
+74|${S&&S.hero?`You are ${S.hero==='munkki'?'Brother Paavali, a monk of Valumo':'Sister Anna, a nun of Tuikkula'}.`:'You play as a monk of Valumo or a nun of Tuikkula.'} Gather evidence, fill the Rapids Fund by selling monastery goods, win the towns over and beat the company board in a debate. Once you have the demolition permit, the dam comes down and the rapids run free.
+75|The task box in the top left corner always tells you the next step. Tap a place and your character walks there. Tap a person and your character goes over to talk. All people, companies and places in the game are fictional.
+76|Begin ▶
+77|Next ▶
+78|PATTOO DAM
+79|TASK
+80|Talk to the abbess
+81|Talk to the abbot
+82|Peace be with you!
+88|Hello, Brother! Christmas rock, nice and loud!
+89|Hello, Sister! This song is for you!
+90|Kakkarainen's fly stall
+92|I drove twelve hours on icy roads for a single fly.
+94|I've been standing here since six o'clock, at minus twenty. It's worth it.
+96|He knocks the ice off his hat.
+97|from Iceland
+99|We have salmon in Iceland. But no flies like these.
+101|from New Zealand
+103|He shows the ticket to prove it.
+105|He is still wearing shorts.
+107|That man came from Montana. That woman from Japan. I've never advertised. Nobody knows where they heard about me.
+108|The trout are running! The queue now reaches almost to the monastery. Well, almost to the guest house.
+109|In winter I tie flies for next summer, and make jigs in between. The queue still stands in the yard in the frost. The buyers say it's part of the experience.
+110|🎣 Ask about the jigs
+111|A good jig is like a good fly: it has one secret.
+112|A perch doesn't look at the price. Buyers do. That's why the price is high.
+113|🪶 Ask about the flies
+114|🪰 Buy a fly
+115|🌍 Chat with the people in the queue
+116|You already have a Rapids Fairy. You can have another when you go to the back of the queue. It's over there, by the guest house.
+117|A fly in the middle of winter? For the summer, of course. They buy now, because in summer the queue is even longer.
+118|🪰 You got Kakkarainen's Rapids Fairy · ${addSupport(1)}
+119|Buyer ${b.from}
+120|KAKKARAINEN'S
+121|FLIES · JIGS
+122|FLIES
+123| · the public felt sorry for you
+124|Pattoo · June · Price €3
+125|Public transport
+126|An incident took place at the Pattoo bus stop on Tuesday when ${hn()} tried to board the county bus without a ticket. Lohiniemi the driver says he followed the instructions. “The instructions say that a passenger without a ticket must be turned away. They don't say with what.”
+127|According to Pihi-Karjalan Liikenne, a salmon is standard equipment for its drivers. “The bus has no heating and no toilet, but there is always a salmon,” says the operator.
+128|The fish was a farmed rainbow trout. According to the biologist, no wild fish has been caught in the Pattoo river since the dam was finished.
+129|Voitto Osinkonen, CEO of Pihi-Karjalan Voima Oy, sees the incident as an example of how monasteries handle money. “If you can't afford a bus ticket, you can't afford rapids either.” There are ${S.fund} euros in the Rapids Fund.
+130|Kanto-Kustaa: “This is how it has always been done”
+131|According to the Clover Party's district boss, hitting people with a salmon is an old tradition of the province. “We used to hit them with a pike, but we ran out of pike because of the dam.”
+132|Salmon doing well
+133|According to the driver, the salmon survived the blow unharmed and was back at work the same afternoon.
+134|VALUMO WHISKY – forget the ticket price in three sips. Sold at the monastery distillery.
+135|PIHI-KARJALAN LIIKENNE – there before you can complain.
+136|Talk
+137|Take
+138|Make
+139|Buy
+140|Stop: county bus
+141|Push
+142|Look
+144|The bells of Valumo are ringing. The abbot has called for me. Something important is afoot.
+145|The bells of Tuikkula are ringing. The abbess has called for me. Something important is afoot.
+146|${hn()} had the Pattoo dam taken down! Lake trout can swim up the river to Jukovesi again, and canoes are shooting the rapids once more. Time taken: ${m} min ${s} s.
+147|Start a new game with ${heroName(pendingHero)}? The saved game (${heroName(sv.hero)}) will be deleted.
+148|▶ Continue game (${heroName(saved.hero)}${min?` · ${min} min`:''})
+149|Continue your saved game, or start a new one by choosing a hero.
+150|🚌 The county bus now runs from the Pattoo stop
+151|The county bus stop. According to the timetable, the bus runs once a day. Below, someone has written in pencil: “always late”.
+153|Try to board without a ticket (€${S.fund} in the fund)
+154|Travel (return ticket €${BUS_FARE})
+155|🚌 Back in Pattoo
+158|Round ${MG.round+1}/${MG.game.rounds.length} Coffee: ${'☕'.repeat(MG.cups)}${'·'.repeat(MAX_CUPS-MG.cups)}
+159|To the vote ▶
+160|Try again ▶
+161|The coffee ran out ▶
+162|Trout ${ML.fails+1}/3
+163|${text} The third trout has given up. That is evidence enough.
+164|Continue ▶
+165|New trout ▶
+166|The trout made it through Mutalampi! The pond is warm, airless and still – but it got through. A wiser trout wouldn't even have tried.
+167|Tailrace of the power station
+168|CEO Voitto Osinkonen
+169|⚔️ Challenge the PKV board to a debate
+170|🐟 Swim through Mutalampi as a trout
+171|🃏 Fact card: Fish don't read press releases${gain?' · '+gain:''}
+172|Next to nothing – the company keeps the grid
+173|🏛️ Pieleksa changed its mind! · ${addSupport(gain)}
+174|AGENDA
+175|Pieleksa · July · Price €3
+176|“The dividends are paid out of transmission, and the company keeps the grid. That much is obvious,” says the chair.
+177|Voitto Osinkonen, CEO of Pihi-Karjalan Voima, declined to comment. He says the calculations still exist, but showing them would endanger supply security.
+178|Support is now ${S.support}%
+179|Pieleksa's change of mind raised public support. Kanto-Kustaa, district boss of the Clover Party, handed out clover badges in the market square, but nobody took one.
+180|Coffee machine repaired
+181|The town hall coffee machine has finally been repaired. The repair cost more than a new machine.
+182|VALUMO SINGLE MALT – KOSKENKUOHU, AGED 12. The special bottle for important tastings.
+183|TUIKKULA HERBAL TEA – calms even the fiercest meeting.
+184|“The station was dark for the whole of the stormy evening, and nobody noticed a thing,” says the youngest member of the board. “Supply security won't collapse over this.”
+185|Public support is ${S.support}%, and Pieleksa has come round
+186|✉️ Show the MP's letter: “Who was pressuring whom?”
+187|The chairman reads the letter aloud: “You make up your own minds, as long as you decide what it says here. – Ylipaimen, Member of Parliament.” He lays it on the table. “Who was pressuring whom?” Osinkonen studies the ceiling.
+188|The board has voted. Pihi-Karjalan Voima will sell the Pattoo power station to the state, and the dam will come down.
+189|Supply secur… yes. The company has always supported the welfare of fish. I'll put out a press release.
+190|The engineer gets her demolition permit. You still need the tools.
+191|📋 The board approved the sale! Demolition permit granted · ${gain}
+192|Putti's cottage
+193|Saappo's cabin
+194|Huiska's cottage
+195|Joutsen's cottage
+196|Savolainen's cabin
+197|Marski's cottage
+198|The Luhuvainens' cottage
+199|Ulappa's cottage
+200|Tikari's cottage
+201|Outilainen's cottage
+202|Hear that? The rapids are on bass now, and I play the solo. I wrote a new song, Rapids Blues. It has three chords, because the river changes direction too.
+203|I bought whisky and tea from you. The money goes to the Rapids Fund, they said.
+204|🏅 Achievement: Friend of the village!
+205|🎸 Joutsen is playing ${BLUES_SONGS[song].name} by the pond
+206|A TROUT! First one in decades! This big! Well, a little smaller. But a trout!
+207|My lure is below the rapids. Today it'll bite, I can feel it.
+208|The state has offered to buy the power station and take down the dam to bring back the nine rapids of Pattoo. It is offering 40 million euros after a review period, or 30 million straight away.
+209|The old station produces well under 0.1 per cent of Finland's electricity. Osinkonen says it is vital all the same. “Supply security!” he explains, without elaborating.
+210|In a Karjalan Kaiku poll, a clear majority want the Pattoo rapids back. Kanto-Kustaa, district boss of the Clover Party, doubts the result. “This is how it has always been done, and no poll will change that.”
+211|Old map reveals spawning beds
+212|According to the biologist, the Pattoo river still has gravel beds where trout could spawn. The fish just can't get to them.
+213|VALUMO SINGLE MALT – PATTOON KOHINA. Flows straight to the heart. Sold at the monastery distillery.
+214|TUIKKULA CANDLES – light for even the darkest archive.
+215|Pattoo · September · Special issue
+216|The dam is down – trout return to Jukovesi
+217|The dam is down, and lake trout are swimming up to Jukovesi again. At the Rapids Festival, nobody could be found who had ever been against the project. ${hn()} thanks Eero the fisherman, the biologist and everyone who dared to ask where the dividends really come from.
+218|“I have always said that the rapids are the treasure of the province,” said many at the festival who had not.
+219|Before the dam, the rapids were an important spawning area for trout. Now the water runs again through nine rapids over a distance of six and a half kilometres.
+220|Locals compare the project to Koli and Ruunaa, which were once opposed but became the top sights in the province.
+221|Support rose to ${S.support} per cent
+222|The monasteries' Rapids Fund raised ${S.fund} euros. The money will be used to restore spawning beds and build a campfire site on the shore.
+223|The monasteries' Rapids Fund ran dry, but there were plenty of volunteers. The spawning beds will be restored with shovels and herbal tea.
+224|Badge sales pick up
+225|Clover badges are selling well as souvenirs for tourists.
+226|VALUMO SINGLE MALT – PATOKELLARI. A limited edition in honour of the dam's removal. 12 numbered bottles.
+227|TUIKKULA HERB STALL – tea for river anglers.
+228|The dam is down! Explore the free Jukovesi.
+229|Talk to the abbot of Valumo
+230|Talk to the abbess of Tuikkula
+231|Take the net to Eero the fisherman on the Pattoo pier
+232|Find Eero's net on the western beach
+233|Find Eero the fisherman on the Pattoo pier
+234|Walk across the ice to the hermit's island. Step onto the ice from the pier.
+235|Row to the hermit's island. Step into the water from the pier.
+236|Take the log-driving map to Sanna the biologist below the dam
+237|Take the report to the mayor at the town hall
+238|Take the county bus to Pieleksa
+239|CEO Osinkonen is waiting at the power station
+240|Fetch the tools from the old storehouse
+241|Fetch the tools from the storehouse south of Valumo. The road is blocked!
+242|Take the permit and the tools to the engineer at the power station
+243|My name is already on the list. Good luck on your journey!
+244|📜 Name on the petition (${S.names.length}/3) · ${addSupport(2)}
+245|Peace be with you, ${hn()}. I have been expecting you.
+246|One more thing: a project like this costs money. We have set up the Rapids Fund, and you'll need it for your travels and for restoring the rapids.
+247|The Valumo distillery is east of the monastery. Make whisky and wine and sell them to the villagers. From the sisters of Tuikkula you can buy candles and herbal tea.
+248|The Tuikkula herb garden is east of the convent. Make candles and herbal tea and sell them to the villagers. From the brothers of Valumo you can buy whisky and wine.
+249|🛒 The monastery shop is open!
+250|God keep you on your way. Remember: ${objective().t}.
+251|Safe journey on the ice! The hermit's island is in the middle of the lake, to the north. Don't go near the dam, there's open water.
+252|Happy rowing! The hermit's island is in the middle of the lake, to the north.
+253|There it is! Thank you.
+254|Hey, that's my net! Where did you find it?
+255|Take down the dam, you say? I've waited for that all my life.
+256|Here are some ice picks. The ice will hold, it's thirty centimetres thick. Step onto the ice from the end of the pier and you can walk out on the lake.
+257|Here are the oars. The boat is at the pier. Step into the water from the end of the pier and you can row.
+258|An old hermit lives on an island in Jukovesi. They say he has old log-driving maps that show where the trout used to spawn.
+259|🧊 You got the ice picks! Now you can walk on the ice.
+260|🛶 You got the oars! Now you can row.
+261|I need ice picks. I'm going to have the Pattoo dam taken down.
+262|Hah! I've waited for that all my life. But first: an autumn storm took my net before the lake froze.
+263|Hah! I've waited for that all my life. But first: the storm took my net.
+264|It must have drifted to the western beach, north of Matti's cottage. Bring it back and I'll lend you my ice picks.
+265|It must have drifted to the western beach, north of Matti's cottage. Bring it back and I'll lend you my boat.
+266|The net is on the western shore, under the snow. It won't come back by itself.
+267|The net is on the western shore. It won't swim back by itself.
+268|It's not often anyone comes here, and even less in winter. Sit down for a moment, the tea is hot.
+269|It's not often anyone rows out here. Sit down for a moment.
+270|Take down the dam, you say? I remember the river before the dam. The rapids roared, and the trout leapt like silver.
+271|Take this old log-driving map. It shows the rocks and the spawning beds.
+272|Take it to the biologist. Papers speak to the council better than an old man's memories.
+273|🗺️ You got the old log-driving map
+274|Take the report to the mayor. The town hall is in the centre of Heinälahti, by the road.
+275|Here's the finished report. Take it to the mayor.
+276|📄 You got the research report and 2 fact cards
+277|I'm studying the river below the dam. There are trout, but they can't get upstream.
+278|If I could find old maps of the original channel, I could finish my research.
+279|Pieleksa has changed its mind! Now the PKV board has to listen. Osinkonen is hanging around the power station.
+280|Three names, all of them local. Splendid!
+281|The council approved it unanimously. Here is the demolition permit.
+282|You still need tools. There is an old storehouse south of Valumo that should have crowbars and a sledgehammer.
+283|📋 You got the demolition permit! · ${addSupport(3)}
+284|There are ${S.names.length}/3 names on the petition. Ask Granny Hilja, Matti at his cottage and Aino the hiker on the small island.
+285|🚌 The tour of the towns begins!
+286|Trout back in Jukovesi? Of course I'll sign!
+287|My father fished the Pattoo rapids before the dam. He would be proud.
+288|Hmm, will my waterline move?
+289|Only a little. And on summer evenings you'll see the trout jump.
+290|Well… since you put it so nicely, Sister. Put my name on the list.
+291|Only a little. I'll bring you some monastery bread when it's all settled.
+292|Monastery bread? Well, at that price. Put my name on the list.
+293|I paddle the Heinälahti route every summer. Free-flowing rapids would be wonderful!
+294|I'll gladly give my name.
+295|*Ville levers the boulder into the forest with a crowbar.*
+296|The machines are already stopped. Let's begin!
+297|The permit is in order, but we need tools. Fetch them from the old storehouse.
+298|🥅 You found the fishing net!
+299|🔨 You found the crowbar and the sledgehammer!
+300|*Hnngh!* Paavali leans on the boulder with all his weight…
+301|The boulder rolls into the forest. The road is clear!
+302|The boulder is far too heavy for me. Perhaps the lumberjack nearby could help?
+303|I have the bottle ready. Talk to Rauno and we'll start the tasting.
+304|*Snores on top of the dynamite crate.*
+305|A crate of dynamite at the foot of the dam, bang, and the rapids are free!
+306|Raju-Rauno means it. Perhaps a whisky tasting would calm him down.
+307|🍾 Offer a tasting of Koskenkuohu, aged 12
+308|Brother Ilarion is waiting with the bottle.
+309|🍾 Let Brother Ilarion start the tasting
+310|This calls for a special bottle. There's a 12-year-old Koskenkuohu in the Valumo cellar. I'll fetch it from the distillery.
+311|This calls for the brothers of Valumo and their special bottle. I'll fetch Brother Ilarion from the Valumo shop.
+312|*Raju-Rauno sits down on the crate of dynamite, sighs contentedly and falls asleep.*
+313|Single malt, Sister. No blend. That's what Brother Paavali always says.
+314|🍾 Explosion averted! · ${addSupport(3)}
+315|I heard what happened. I'll take the dynamite somewhere safe when Rauno wakes up. That may take a while.
+316|This calls for Koskenkuohu. I'll take the special bottle from the cellar and come to the dam.
+317|🍾 Brother Ilarion sets off for the dam with the special bottle
+318|Fetch the 12-year-old Koskenkuohu from the distillery cellar at Valumo
+319|Fetch Brother Ilarion from the Valumo shop to help
+320|Raju-Rauno is going to blow up the dam! Stop him
+321|💥 Someone is walking around the dam with a crate of dynamite!
+322|Valumo Single Malt – Pattoon Kohina
+323|Valumo Single Malt – Koskenkuohu, aged 12
+324|Koskenkuohu, aged 12
+325|special whisky
+326|Fetch from the cellar
+327|Valumo Single Malt – Patokellari
+329|Patokellari
+330|Valumo shop
+331|Tuikkula shop
+332|Hello! You can see the whole lake from this island.
+333|Koskenkuohu, aged 12! This bottle is only opened at important tastings.
+334|Patokellari! A numbered bottle in honour of the dam's removal. This one is not for drinking, it's for looking at.
+335|The previous batch isn't finished yet. You can start the next one in about ${wait} seconds.
+336|sold out
+337|next one in about ${own} s
+338|Fetched
+339|You made
+340|Patokellari, bottles ${(S.f.patoMade-n)+1}–${S.f.patoMade}/${PATOKELLARI_ERA}. Single malt, my brother. No blend.
+341|${st.sellerLine} There is €${S.fund} in the Rapids Fund.
+342|Buy ${d.icon} ${d.name} – €${d.price}
+343|Buy ${PRODUCTS[p].icon} ${PRODUCTS[p].name} – €${PRODUCTS[p].price}
+344|I'd gladly buy some ${orList(c.wants.map(p=>PRODUCTS[p].part))}, if the monastery had any.
+345|${c.greet} What do you have for sale?
+346|Sell ${PRODUCTS[p].icon} ${PRODUCTS[p].name} – €${PRODUCTS[p].price}
+347|🗓️ Season: automatic (${XMAS_ON?'Christmas':WINTER_ON?'winter':'summer'})
+348|❄️ Season: winter
+349|🎅 Season: Christmas
+350|☀️ Season: summer
+351|Frosty day
+352|☀️ A clear, frosty day. The villagers are off ice fishing.
+353|Snow
+354|🌨️ It's snowing. The perch are biting!
+355|Freezing fog
+356|🌫️ Freezing fog. It's easy to lose your way on the ice.
+357|Drifting snow
+358|💨 Drifting snow. The ice fishers turn their backs to the wind.
+359|Blizzard
+360|⛈️ Blizzard and thunder! Rare, but it happens.
+361|Winter evening
+362|🌇 A winter evening. The saunas are warming up, and after the ice fishing comes a dip in the lake.
+363|Kakkarainen made this jig. People come from abroad to queue for them, but I live here, so I was first in line.
+364|The rapids below the dam don't freeze. That's where the trout would be waiting, if they could get up there.
+365|People from three countries came to the ice fishing contest. Kakkarainen's queue reached all the way to the ice.
+366|Merry Christmas! I caught six perch. That's one more than last Christmas.
+367|A trout!
+368|🎅 Santa and his reindeer are flying over Jukovesi!
+369|A perch!
+370|A ruffe!
+371|A roach!
+372|Afternoon, Sister! You'll know me by the green stool.
+373|My partner says that if even Pieleksa comes round, he'll skate to the mainland for joy. Let's hope it doesn't come to that.
+374|Saappo Hullonen, afternoon! Just out for a spin on the snowmobile. No fish, but the petrol goes down nicely.
+375|I drove the snowmobile to the rapids! A trout jumped out of the water, right over it. Or maybe it was me.
+376|We're the Luhuvainens. In winter we dive under the ice. There are plenty of stones on the bottom of the lake, and not many fish.
+377|You can see a long way under the ice. Not a single trout comes from the direction of the dam. The door is shut.
+378|When the ice goes and the dam goes, we'll be the first to dive in the rapids. Until then, the hole in the ice will do.
+379|There was a trout under the ice! It was heading for the rapids as if it were going home.
+380|Jussi Ulappa, pensioner. Winters I chop firewood and go ice fishing. I get firewood, but no fish.
+381|Fished all morning. Caught two ruffe and a rubber boot.
+382|I sharpened my chainsaw and my ice drill on the same day. Both are ready.
+383|A winter trout on the jig! The dam is gone and the trout are back. This one isn't for Christmas dinner, this one's going on the wall.
+384|At Christmas I play Jingle Bells. As rock! The drums pound, the bells jingle, and I sing at the top of my voice.
+385|I play the solo with the guitar behind my neck. You don't need to see it, you need to feel it.
+386|Jingle Bells is the oldest Christmas rock song I know. It has four chords. One extra, as a Christmas present.
+387|🎄 It is December. Jukovesi is frozen, and the villagers are out ice fishing.
+388|❄️ It is winter. Jukovesi is frozen, and the villagers are out ice fishing.
+389|Valumo monastery
+390|Tuikkula convent
+391|Matti's cottage
+392|Pattoo pier
+393|Bus stop
+394|Power station
+395|Below the dam
+396|Western beach
+397|Old storehouse
+398|Hermit's cabin
+399|Market square
+400|No goal in this area
+401|🕯️ You lit a candle: ${p.name}
+402|📍 New place on the map: ${p.name}
+403|🗺️ Fast travel: tap the map button
+404|🕯️ Candlelight
+405|Choose a place you have visited. The monastery bells ring, and there you are.
+406|Choose a place where you have lit a candle. You travel to its light as smoke.
+407|The county bus takes you to the other towns. It runs once a day and is always late.
+408|${AREA.name}: ${n}/${areaPlaces().length} places unlocked
+410|🕯️ Candlelight: ${p.name}
+411|🔧 Hemmo Piirakka repaired the spinner. Now wax is being spun from the stubs.
+412|🕯️ Fresh beeswax has been spun. You can make candles again!
+413|spinner broken · about ${vahaTotal()} s
+414|out of wax · about ${vahaTotal()} s
+415|Oh dear, we're out of candles, and out of beeswax too.
+416|*The spinner whirrs, coughs up smoke and stops.*
+417|The spinner is broken again. Let's call Hemmo Piirakka, the inventor of the machine.
+418|You can make candles again in about ${vahaTotal()} seconds.
+419|📞 Calling Hemmo Piirakka, the inventor of the machine
+420|The spinner will be running again in about ${vahaLeft()} seconds.
+421|SPINNING
+422|🔧 Spinner broken · ${vahaTotal()} s
+423|🕯️ Wax being spun · ${vahaTotal()} s
+424|Sun
+425|☀️ The sun is out. The cottagers head for their piers.
+426|Rain
+427|🌧️ It's raining. The fish are biting!
+428|Fog
+429|🌫️ Fog is rising. It's easy to lose your way on the water.
+430|Wind
+431|💨 It's windy. Rowing is slower.
+432|Thunder
+433|⛈️ Thunder is coming.
+434|Evening sun
+435|🌇 Evening sun. The saunas are warming up.
+436|Supply security? The station went dark in a thunderstorm and nobody noticed
+437|⚡ Lightning struck the power station! The power is out.
+438|The sauna is heating up. A perfectly ordinary evening.
+439|An evening sauna and then a swim. Diving can wait till morning.
+440|I have always been on the side of the rapids.
+441|There was a story about my letter in the paper. It was a general reminder. To private individuals.
+442|What does the Ilottomantsi council think of the letter?
+443|The Ilottomantsi council takes no position on my letters. Nor on whether it will take a position.
+444|I heard that Pieleksa came round. The flock didn't read the letter to the end.
+445|That letter was… confidential. Who has it now?
+446|It's in safe keeping.
+447|Good. Safe keeping is a good place. Safe keeping is better than on the table.
+448| Good afternoon.
+449|What does Ilottomantsi think about selling the power station?
+450|The Ilottomantsi council takes no position. That is our line, and we do not budge from it.
+451|But here in Pieleksa the clover brothers and sisters need a little guidance. I sent them a small letter. Just as a reminder.
+452|What does the letter say?
+453|I can't tell you. It is confidential. But it does say so in the letter.
+454|✉️ You got the MP's letter and a fact card
+455|“You make up your own minds, as long as you decide what it says here.”
+456|This could come in handy if anyone still claims that he is the one being pressured.
+457|CLOVER PARTY
+458|Pattoo · August · Price €3
+459|“You make up your own minds, as long as you decide what it says here,” the letter reads. It is signed “Ylipaimen, Member of Parliament”.
+460|The Ilottomantsi council takes no position on the sale of the station. Its own MP, however, has taken a position on behalf of several other towns.
+461|The letter was also read aloud to the board of Pihi-Karjalan Voima, when CEO Voitto Osinkonen complained that the company was being pressured. “Who was pressuring whom?” asked the chairman. Osinkonen studied the ceiling.
+462|Voitto Osinkonen, CEO of Pihi-Karjalan Voima, complained at the board meeting that the company is being pressured. About the letter he said nothing.
+463|Ylipaimen did not answer our calls. The Ilottomantsi council takes no position on whether it will take a position on the letter.
+464|Whisky tasting averts explosion
+465|A local man, Raju-Rauno, was going to speed up the removal of the dam with dynamite. The brothers of Valumo offered him a 12-year-old Koskenkuohu, and Rauno slept the night on top of the crate. The crate is now somewhere safe.
+466|Kanto-Kustaa, district boss of the Clover Party, says he has never read a single letter. “This is how it has always been done.”
+467|VALUMO SINGLE MALT – no blend.
+468|TUIKKULA CANDLES – bright enough for even the small print.

@@ -3,6 +3,8 @@
 const DECK={x0:23.5,x1:33.2,z0:30.6,z1:37.4,y:12.86};
 const onDeck=(x,z)=>game.stage===3&&x>DECK.x0+.35&&x<DECK.x1+.3&&z>DECK.z0+.35&&z<DECK.z1-.35;
 const festOn=()=>game.stage===3&&game.quest>10&&!ST.epi;
+/* Koskifestivaalit viisi vuotta myöhemmin (folk.js: kf). Talvella lava on tyhjä */
+const rockOn=()=>game.stage===3&&ST.epi===5&&!season.winter&&!!kf.g,partyOn=()=>festOn()||rockOn();
 const fest={g:null,cut:0,letter:null,conf:null,beat:0,fish:0,extra:{},home:new Map(),dancers:new Set()};
 Object.assign(CAST,{
   ylipaimen:{robe:'#33473a',suit:1,pants:'#2c3a31',hairdo:1,hair:'#b5b3ae',brow:1.3,nose:1.15,old:1,ruddy:1.3,belly:1.18,jaw:1.2,eye:'#5d6b52',skin:'#dba786'},
@@ -44,9 +46,9 @@ const blues={on:false,next:0,bar:0,str:{},t0:0,
 function bark(){if(!sound.ctx||!sound.on)return;const c=sound.ctx;[0,.17].forEach(w=>{const t=c.currentTime+w,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(330,t+.09);f.type='bandpass';f.frequency.value=1100;f.Q.value=1.4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(f);f.connect(g);g.connect(sound.out);o.start(t);o.stop(t+.14);});}
 
 /* ---- Rekvisiitta ---- */
-function electricGuitar(){const g=new THREE.Group(),s=new THREE.Shape();s.moveTo(-.20,.02);s.bezierCurveTo(-.22,.15,-.10,.17,-.03,.115);s.bezierCurveTo(.02,.08,.05,.09,.10,.15);s.bezierCurveTo(.15,.17,.15,.10,.115,.045);s.lineTo(.115,-.035);s.bezierCurveTo(.16,-.09,.12,-.13,.08,-.115);s.bezierCurveTo(.03,-.08,.0,-.09,-.05,-.13);s.bezierCurveTo(-.13,-.18,-.21,-.12,-.20,.02);
-  const b=new THREE.ExtrudeGeometry(s,{depth:.035,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:3,curveSegments:18});mesh(g,b,std('#1f7fa8',{roughness:.18,metalness:.25}));box(g,.15,.10,.004,std('#efe9da'),-.03,-.01,.047);
-  box(g,.60,.045,.022,std('#5a3820'),.38,.005,.05);const hd=box(g,.13,.075,.02,std('#1f7fa8',{roughness:.2}),.73,.015,.045);hd.rotation.z=.12;for(const x of[-.07,.0])box(g,.022,.075,.012,std('#17171a'),x,0,.052);box(g,.035,.08,.014,std('#c9c9c6',{metalness:.8,roughness:.25}),-.125,0,.05);
+function electricGuitar(col='#1f7fa8'){const g=new THREE.Group(),s=new THREE.Shape();s.moveTo(-.20,.02);s.bezierCurveTo(-.22,.15,-.10,.17,-.03,.115);s.bezierCurveTo(.02,.08,.05,.09,.10,.15);s.bezierCurveTo(.15,.17,.15,.10,.115,.045);s.lineTo(.115,-.035);s.bezierCurveTo(.16,-.09,.12,-.13,.08,-.115);s.bezierCurveTo(.03,-.08,.0,-.09,-.05,-.13);s.bezierCurveTo(-.13,-.18,-.21,-.12,-.20,.02);
+  const b=new THREE.ExtrudeGeometry(s,{depth:.035,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:3,curveSegments:18});mesh(g,b,std(col,{roughness:.18,metalness:.25}));box(g,.15,.10,.004,std('#efe9da'),-.03,-.01,.047);
+  box(g,.60,.045,.022,std('#5a3820'),.38,.005,.05);const hd=box(g,.13,.075,.02,std(col,{roughness:.2}),.73,.015,.045);hd.rotation.z=.12;for(const x of[-.07,.0])box(g,.022,.075,.012,std('#17171a'),x,0,.052);box(g,.035,.08,.014,std('#c9c9c6',{metalness:.8,roughness:.25}),-.125,0,.05);
   for(let i=0;i<6;i++)box(g,.80,.0016,.0016,std('#e8e6da',{metalness:.6,roughness:.3}),.28,-.016+i*.0075,.066);for(let i=0;i<9;i++)box(g,.003,.043,.003,std('#cfcfc6'),.14+i*.055,.005,.062);return g;}
 function flagMesh(){const c=document.createElement('canvas');c.width=768;c.height=320;const k=c.getContext('2d');k.fillStyle='#f6f1e4';k.fillRect(0,0,768,320);k.fillStyle='#2f6fb5';k.fillRect(0,0,768,34);k.fillRect(0,286,768,34);k.textAlign='center';k.font='700 104px Georgia,serif';k.fillText('VAPAAT',384,146);k.fillText('KOSKET',384,250);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8,22,8),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.8}));m.geometry.translate(.95,0,0);m.castShadow=true;m.base=m.geometry.attributes.position.array.slice();m.material.side=THREE.FrontSide;const t2=t.clone();t2.wrapS=THREE.RepeatWrapping;t2.repeat.x=-1;t2.needsUpdate=true;m.add(new THREE.Mesh(m.geometry,new THREE.MeshStandardMaterial({map:t2,side:THREE.BackSide,roughness:.8})));return m;}
@@ -57,7 +59,7 @@ function spitz(){ // Savolaisen pystykorva
   const b=B.build(m);g.add(b);const h=g.head=new THREE.Group();h.position.set(0,.50,.24);const H=new Bone().add(sp(.088,.085,.095),fz,{p:[0,.05,.03]}).add(new THREE.CylinderGeometry(.026,.052,.115,14),lt,{r:[Math.PI/2,0,0],p:[0,.025,.135]}).add(sp(.019,.015,.014),'#141010',{p:[0,.036,.195]}).add(sp(.115,.10,.09),fz,{p:[0,-.03,-.03]});
   for(const s of[-1,1])H.add(new THREE.ConeGeometry(.036,.095,10),fur,{s:[1,1,.55],r:[-.1,0,-s*.12],p:[s*.052,.148,.01]}).add(sp(.013,.013,.008),'#0f0c0a',{p:[s*.038,.07,.108]});h.add(H.build(m));g.add(h);
   const t=g.tail=new THREE.Group();t.position.set(0,.45,-.24);t.add(new Bone().add(surf(14,16,(u,v)=>{const a=u*6.283,q=v*4.4,R=.095,r=.052*Math.sin(Math.PI*(.12+v*.82));return[Math.cos(a)*r*1.05,R-Math.cos(q)*(R+Math.sin(a)*r),-Math.sin(q)*(R+Math.sin(a)*r)*.9];},true),fz).build(m));m.side=THREE.DoubleSide;g.add(t);return g;}
-function makeFest(scene){
+function makeFest(scene){const k0=SOLID.length;
   const g=fest.g=new THREE.Group();scene.add(g);const wood=std('#fff',{map:boardTex('#a98a63','rgba(28,18,8,.7)')}),post=std('#7a6247'),Y=(x,z)=>meshY(x,z);
   // koskilaituri: kansi, tolpat ja kaiteet
   const D=DECK,w=D.x1-D.x0,l=D.z1-D.z0,mx=(D.x0+D.x1)/2,mz=(D.z0+D.z1)/2;box(g,w,.14,l,wood,mx,D.y-.07,mz).material.map.repeat.set(3,3);for(const z of[D.z0+.4,mz,D.z1-.4]){box(g,w,.2,.16,post,mx,D.y-.23,z);for(const x of[D.x0+.5,D.x0+3.6,D.x0+6.8]){const y=Math.min(Y(x,z),D.y-.4)-.4;box(g,.2,D.y-y,.2,post,x,(D.y+y)/2-.1,z);}}
@@ -92,11 +94,12 @@ function makeFest(scene){
   const c=document.createElement('canvas');c.width=128;c.height=176;const q=c.getContext('2d');q.fillStyle='#f4ecd6';q.fillRect(0,0,128,176);q.fillStyle='#3aa04a';for(const[x,y]of[[58,18],[70,18],[64,28]]){q.beginPath();q.arc(x,y,7,0,7);q.fill();}q.fillStyle='#4a4238';for(let i=0;i<13;i++)q.fillRect(14,46+i*9,i%5===4?54:100,2.6);const lt=new THREE.CanvasTexture(c);lt.colorSpace=THREE.SRGBColorSpace;fest.let=new THREE.Mesh(new THREE.PlaneGeometry(.42,.58,6,8),new THREE.MeshStandardMaterial({map:lt,side:THREE.DoubleSide,roughness:.9}));fest.let.visible=false;fest.let.scale.setScalar(1.35);fest.let.base=fest.let.geometry.attributes.position.array.slice();scene.add(fest.let);
   fest.conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.055,.085),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.7}),260);fest.conf.frustumCulled=false;fest.conf.visible=false;scene.add(fest.conf);fest.cp=[];for(let i=0;i<260;i++){fest.conf.setColorAt(i,rgb(cols[i%5]));fest.cp.push({p:new THREE.Vector3(),v:new THREE.Vector3(),r:Math.random()*9});}
   fest.fishO=makeTrout();fest.fishO.scale.setScalar(1.5);fest.fishO.visible=false;scene.add(fest.fishO);
+  fest.sol=SOLID.splice(k0);
   for(const n in GUESTS){const p=folk(n);fest.home.set(n,[p.position.x,p.position.y,p.position.z,p.home]);}
 }
 const folk=n=>({kaarina,osinkonen,eero,matti,sanna,sergei,marina,ilarion})[n];
 /* Vieraat juhlapaikalle tai takaisin omiin paikkoihinsa */
-function placeGuests(on){if(fest.placed===on)return;fest.placed=on;fest.dancers=new Set(on?[...Object.keys(GUESTS).map(folk),...festPeople()]:[]);for(const n in GUESTS){const p=folk(n);if(on){const[x,z,a]=GUESTS[n];p.position.set(x,meshY(x,z),z);p.home=p.rotation.y=a;}else{const h=fest.home.get(n);p.position.set(h[0],h[1],h[2]);p.home=p.rotation.y=h[3];}}}
+function placeGuests(on,rk){const st=on?1:rk?2:0;if(fest.placed===st)return;fest.placed=st;fest.dancers=new Set(on?[...Object.keys(GUESTS).map(folk),...festPeople()]:[]);for(const n in GUESTS){const p=folk(n),G=on?GUESTS[n]:rk&&KFG[n];if(G){const[x,z,a]=G;p.position.set(x,meshY(x,z),z);p.home=p.rotation.y=a;}else{const h=fest.home.get(n);p.position.set(h[0],h[1],h[2]);p.home=p.rotation.y=h[3];}}}
 
 /* ---- Tapahtumat ---- */
 function talkYlipaimen(){const Y='Kansanedustaja Ylipaimen',h=hn();
@@ -114,11 +117,12 @@ function endTrout(){fest.fish=0;fest.fishO.visible=false;game.quest=13;save();co
 
 /* ---- Joka ruudunpäivityksellä ---- */
 function updateFest(dt,t){
-  const on=festOn();fest.g.visible=on;for(const p of festPeople())p.visible=on&&!(talkCam.hid&&talkCam.hid.includes(p));fest.dog.visible=on;fest.line.visible=on;placeGuests(on);
+  const on=festOn();fest.g.visible=on;for(const p of festPeople())p.visible=on&&!(talkCam.hid&&talkCam.hid.includes(p));fest.dog.visible=on;fest.line.visible=on;if(fest.solOn!==on){fest.solOn=on;for(const s of fest.sol){const i=SOLID.indexOf(s);if(on&&i<0)SOLID.push(s);if(!on&&i>=0)SOLID.splice(i,1);}}const rk=rockOn();placeGuests(on,rk);
   const cd=Math.hypot(camera.position.x-46,camera.position.z-45);
-  if(sound.ctx)blues.tick(on&&sound.on&&game.mode!=='murto'?clamp(1.15-cd/70,0,1)**2*(game.mode==='puhe'?.28:1)*.8:sound.on?mk.vol||0:0);
+  if(sound.ctx)blues.tick(rk?sound.on&&!inPie()?clamp(1.15-Math.hypot(camera.position.x-KFS[0],camera.position.z-KFS[1])/75,0,1)**2*(game.mode==='puhe'?.28:1)*.8:0:on&&sound.on&&game.mode!=='murto'?clamp(1.15-cd/70,0,1)**2*(game.mode==='puhe'?.28:1)*.8:sound.on?mk.vol||0:0);
+  fest.beat=sound.ctx&&blues.on?(sound.ctx.currentTime-blues.t0)/(3*BLU):t/.54;
   if(!on)return;
-  const T=sound.ctx&&blues.on?(sound.ctx.currentTime-blues.t0)/(3*BLU):t/.54;fest.beat=T;const E=fest.extra;
+  const E=fest.extra;
   // nauha
   const half=(DECK.z1-DECK.z0)/2-.1,mz=(DECK.z0+DECK.z1)/2;if(game.quest>11&&!fest.cut)fest.cut=9;if(game.quest<12&&game.mode!=='kirje')fest.cut=0;if(fest.cut)fest.cut=Math.min(9,fest.cut+dt);const fall=clamp(fest.cut*1.3,0,1)**2;fest.bow.visible=!fest.cut;
   for(const r of fest.rib){const a=r.geometry.attributes.position;for(let i=0;i<=20;i++){const u=i/20,d=u*half,sw=Math.sin(t*3+u*5)*.02;for(let j=0;j<2;j++){const k=j*21+i,e=fall*u;r.geometry.attributes.position.setXYZ(k,sw*(1-fall)+Math.sin(u*7)*.1*fall,-Math.sin(u*Math.PI*.5)*.10*(1-fall)-e*d*.33*(1+u)+(j?-.065:.065),r.s*-(half-d*(1-fall*.55)));}}

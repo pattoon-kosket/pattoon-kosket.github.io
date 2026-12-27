@@ -173,6 +173,7 @@ function pose(g,ph,k,dt,o={}){
     else if(o.point&&i===1){x=-1.35;z=.25;e=-.12;}
     else if(o.drink&&i===1){const q=o.sip=sstep(-.2,.45,Math.sin(t*1.5));x=lerp(-.75,-1.176,q);z=lerp(-.05,-.195,q);e=lerp(-1.1,-1.948,q);a.rotation.y=-.577*q;if(o.cup)o.cup.rotation.set(lerp(1.85,1.68,q),.015*q,.358*q);}
     else if(o.serve&&i===1){x=-.95+Math.sin(t*2)*.05;z=.02;e=-.55;}
+    else if(o.drum!=null&&!talk){const M=(a,n)=>((a%n)+n)%n,q=M(o.drum,1),L=i?(q<.667?Math.sin(q/.667*Math.PI)*.8:Math.sin((q-.667)/.333*Math.PI)*.5):Math.sin(M(o.drum-1,2)/2*Math.PI);x=i?-.62-L*.10:-.50-L*.22;z=i?.20:-.16;e=(i?-1.02:-.92)-L*.50;}
     else if(o.play){const bt=o.beat*Math.PI;if(i===0){x=-.10;z=.30;e=-1.27+Math.sin(bt*2)*.13;}else{x=-.42+Math.sin(bt*.25)*.05;z=.06+Math.sin(bt*.25)*.12;e=-1.22+Math.sin(bt*.5)*.05;}}
     else if(o.flag){x=-1.02+(i?-.22:.10);z=d*-.36+Math.sin(t*1.9)*.16;e=-.62;}
     else if(o.paddle!=null){const q=Math.sin(o.paddle)*d;x=-1.08+q*(q<0?.20:.40);z=d*(.20-q*.04);e=-.62-Math.max(0,-q)*.22+Math.max(0,q)*.30;}
@@ -192,6 +193,7 @@ function pose(g,ph,k,dt,o={}){
   // pää: katse, räpäytys ja puhe
   const h=g.head,lx=clamp(o.lookX||0,-1,1),ly=clamp(o.lookY||0,-.4,.4);h.rotation.y+=((lx+Math.sin(t*.37)*.10*(1-talk)-g.body.rotation.y)-h.rotation.y)*Math.min(1,dt*5);h.rotation.x+=((ly+(talk?Math.sin(t*4.1)*.035:0)+Math.sin(t*.6)*.015-(sit?o.lean||0:0))-h.rotation.x)*Math.min(1,dt*6);h.rotation.z=talk*Math.sin(t*2.1)*.03;
   g.blink-=dt;if(g.blink<-.16)g.blink=1.4+Math.random()*3.8;const b=g.blink<0?Math.sin(clamp(-g.blink/.16,0,1)*Math.PI):0;h.lids.forEach(l=>l.rotation.x=lerp(-.02,1.02,Math.max(b,nap,o.tipsy?.45:0)));
+  if(o.drum!=null&&!talk){h.rotation.x=.06+.13*Math.cos(o.drum*Math.PI*2);h.rotation.z=.05*Math.sin(o.drum*Math.PI*.5);g.shin[1].rotation.x=1.46-.10*Math.max(0,Math.cos(o.drum*Math.PI));}
   if(o.play){const bt=o.beat*Math.PI;h.rotation.x=.10+Math.abs(Math.sin(bt))*.22;g.body.rotation.z=Math.sin(bt*.5)*.06;g.body.rotation.x=-.05;g.legs[1].rotation.x=-.12;g.shin[1].rotation.x=.12+Math.max(0,Math.sin(bt))*.12;}
   else if(o.sway&&!o.groove){g.body.rotation.z+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.035;g.body.position.x+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.02;}
   if(nap){h.rotation.set(.27+Math.sin(t*1.1)*.04,.12,.10);g.body.rotation.set(-.10+Math.sin(t*1.1)*.018,0,.05);}else if(o.tipsy){const k=1-(o.sip||0);g.body.rotation.z+=Math.sin(t*1.4)*.05;h.rotation.z+=Math.sin(t*1.4+.6)*.09*k;}if(o.sip){const k=1-o.sip;h.rotation.x*=k;h.rotation.y*=k;h.rotation.z*=k;}

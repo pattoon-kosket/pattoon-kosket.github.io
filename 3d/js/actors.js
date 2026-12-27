@@ -170,6 +170,7 @@ function pose(g,ph,k,dt,o={}){
     else if(o.serve&&i===1){x=-.95+Math.sin(t*2)*.05;z=.02;e=-.55;}
     else if(o.play){const bt=o.beat*Math.PI;if(i===0){x=-.10;z=.30;e=-1.27+Math.sin(bt*2)*.13;}else{x=-.42+Math.sin(bt*.25)*.05;z=.06+Math.sin(bt*.25)*.12;e=-1.22+Math.sin(bt*.5)*.05;}}
     else if(o.flag){x=-1.02+(i?-.22:.10);z=d*-.36+Math.sin(t*1.9)*.16;e=-.62;}
+    else if(o.paddle!=null){const q=Math.sin(o.paddle)*d;x=-1.08+q*(q<0?.20:.40);z=d*(.20-q*.04);e=-.62-Math.max(0,-q)*.22+Math.max(0,q)*.30;}
     else if(o.rod){x=i?-.72:-.62;z=d*-.16;e=i?-.95-(o.pull||0)*.35:-1.15;}
     else if(o.snip&&i===1){x=-.85;z=-.05;e=-.75;}
     else if(o.cheer&&!talk){const k=Math.max(0,Math.sin(o.beat*Math.PI));x=-1.05-k*.10;z=d*(-.20+k*.20);e=-1.35;}

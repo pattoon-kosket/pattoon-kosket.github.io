@@ -98,17 +98,17 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 <div id="vrui"><h1>Pattoon kosket VR</h1><p>Koko tarina Quest-laseille. Voit pelata seisten tai istuen.</p><div id="vrbtn" hidden><button id="vcont" hidden>Jatka</button><button id="vm">Aloita: Veli Paavali</button><button id="vn">Aloita: Sisar Anna</button><button id="vp" class="quiet">Murra pato</button></div><p id="vwarn" hidden>Uusi peli korvaa VR-pelin vanhan tallennuksen. 2D- ja 3D-pelien tallennukset säilyvät.</p><p id="vrmsg" role="status">Ladataan maailmaa…</p><p><a href="../3d/">Pelaa 3D-peliä</a></p></div>
 <script>window.NOLOOP=1;/* VR-peli ei lue eikä muuta 2D- ja 3D-pelien tallennuksia, ja vuodenaika tallentuu erikseen */
 {const g=Storage.prototype.getItem,s=Storage.prototype.setItem,r=Storage.prototype.removeItem,own=k=>String(k).startsWith('pattoon-');Storage.prototype.getItem=function(k){return k==='pattoon-kosket-3d-vuodenaika'?'kesa':own(k)?null:g.call(this,k);};Storage.prototype.setItem=function(k,v){if(!own(k))s.call(this,k,v);};Storage.prototype.removeItem=function(k){if(!own(k))r.call(this,k);};}</script>
-<script src="../3d/js/three.min.js?v=37b04ea2"></script>
-<script src="../3d/js/world.js?v=37b04ea2"></script>
-<script src="../3d/js/water.js?v=37b04ea2"></script>
-<script src="../3d/js/dam.js?v=37b04ea2"></script>
-<script src="../3d/js/sound.js?v=37b04ea2"></script>
-<script src="../3d/js/actors.js?v=37b04ea2"></script>
-<script src="../3d/js/town.js?v=37b04ea2"></script>
-<script src="../3d/js/fest.js?v=37b04ea2"></script>
-<script src="../3d/js/story.js?v=37b04ea2"></script>
-<script src="../3d/js/seasons.js?v=37b04ea2"></script>
-<script src="../3d/js/folk.js?v=37b04ea2"></script>
-<script src="../3d/js/game.js?v=37b04ea2"></script>
+<script src="../3d/js/three.min.js?v=0a20748d"></script>
+<script src="../3d/js/world.js?v=0a20748d"></script>
+<script src="../3d/js/water.js?v=0a20748d"></script>
+<script src="../3d/js/dam.js?v=0a20748d"></script>
+<script src="../3d/js/sound.js?v=0a20748d"></script>
+<script src="../3d/js/actors.js?v=0a20748d"></script>
+<script src="../3d/js/town.js?v=0a20748d"></script>
+<script src="../3d/js/fest.js?v=0a20748d"></script>
+<script src="../3d/js/story.js?v=0a20748d"></script>
+<script src="../3d/js/seasons.js?v=0a20748d"></script>
+<script src="../3d/js/folk.js?v=0a20748d"></script>
+<script src="../3d/js/game.js?v=0a20748d"></script>
 <script src="vr.js?v=78c20651"></script>
 </body></html>

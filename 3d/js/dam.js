@@ -28,21 +28,29 @@ function makeDam(scene){
     for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const a=x=>hash2(Math.round(x*6)+7+s*17,Math.round(v.y*6)*31+Math.round(v.z*6)*7+Math.round(v.x*6)*113+400);
       p.setXYZ(i,v.x+(a(v.x)-.5)*.2,v.y+(a(v.y+9)-.5)*.2,v.z+(a(v.z+20)-.5)*.2);}
     const n=q.toNonIndexed();n.computeVertexNormals();return n;});
-  dam.inst=CGEO.map(q=>{const m=new THREE.InstancedMesh(q,DMAT,60);m.count=0;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);return m;});
+  dam.inst=CGEO.map(q=>{const m=new THREE.InstancedMesh(q,DMAT,110);m.count=0;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);return m;});
   dam.jet=[];
 }
 function resetDam(){
-  dam.state='ehjä';dam.t=0;dam.chunks.length=0;dam.plan.length=0;dam.leaks.length=0;U.crack.value=0;dam.blocks.forEach(b=>{b.m.visible=true;b.gone=false;b.m.position.set(0,0,0);});dam.rails.forEach(r=>r.visible=true);dam.winch.visible=dam.sign.visible=true;
+  dam.state='ehjä';dam.t=0;dam.chunks.length=0;dam.plan.length=0;dam.fly=[];for(const s of dam.solid||[]){const i=SOLID.indexOf(s);if(i>=0)SOLID.splice(i,1);}dam.solid=[];dam.leaks.length=0;U.crack.value=0;dam.blocks.forEach(b=>{b.m.visible=true;b.gone=false;b.m.position.set(0,0,0);});dam.rails.forEach(r=>r.visible=true);dam.winch.visible=dam.sign.visible=true;
   damTop.fill(DY+ROWS*ROWH);dam.inst.forEach(m=>m.count=0);resetWater();
 }
 function startBreach(){
-  dam.state='murtuu';dam.t=0;const r=rng(5);
+  dam.state='murtuu';dam.t=0;dam.solid=dam.solid||[];const r=rng(5);
   // Murtuma alkaa keskeltä ylhäältä ja levenee sivuille. Aika sekunteina.
   for(let c=FIRST;c<=LAST;c++){const o=Math.abs(c-6)+(c===5?-.2:0);
-    for(let w=ROWS-1;w>=0;w--)dam.plan.push({c,r:w,t:4.0+o*1.15+(ROWS-1-w)*(.42+o*.10)+r()*.25});}
+    for(let w=ROWS-1;w>=0;w--)dam.plan.push({c,r:w,t:4.0+o*.82+(ROWS-1-w)*(.27+o*.08)+r()*.2});}
   dam.plan.sort((a,b)=>a.t-b.t);
+  dam.fly=[];for(let i=0;i<46;i++)dam.fly.push({t:4.05+Math.pow(r(),1.5)*6.2});dam.fly.push({t:5.6,hat:true});dam.fly.sort((a,b)=>a.t-b.t);dam.burst=false;
   dam.leaks=[[-3,8.2,1.0],[2.5,6.2,1.6],[5.5,9.4,2.2],[-6,5.4,2.7],[.5,10,3.1]].map(([x,y,t])=>({x,y,t}));
 }
+/* Paine heittää lohkareita rannalle asti. Isot lohkareet kaartavat katsojan ohi tai yli, eivät koskaan päin */
+function hurl(f){const R=Math.random,e=camera.position,hat=f.hat,s=hat?.13:.3+R()*R()*1.5,p=new THREE.Vector3((R()-.5)*14,8+R()*3.5,2.5);
+  for(let n=0;n<24;n++){let x,y,z,T;if(hat){const h=dam.hat?dam.hat():e;x=h.x;y=h.y+.12;z=h.z;T=2.3;}else{const a=R()*6.283,d=2.2+s+R()*9;x=e.x+Math.cos(a)*d;z=e.z+Math.sin(a)*d;if(z<5)z=5+R()*20;y=groundY(x,z);T=1.45+R()*.95;}
+    const v=new THREE.Vector3((x-p.x)/T,(y-p.y)/T+4.905*T,(z-p.z)/T);if(!hat){let ok=true;const sk=.55;for(let t=.1;t<T+sk&&ok;t+=.03){const u=Math.min(t,T),X=p.x+v.x*t,Z=p.z+v.z*t,Y=p.y+v.y*u-4.905*u*u;if(Math.hypot(X-e.x,Z-e.z)<1.25+s*.6&&Y<e.y+1+s*.6)ok=false;}if(!ok)continue;}
+    dam.chunks.push({p,s:new THREE.Vector3(s*(1+R()*.5),s*(.7+R()*.4),s),v,q:new THREE.Quaternion(),w:new THREE.Vector3((R()-.5)*9,(R()-.5)*6,(R()-.5)*9),k:dam.chunks.length%4,rest:0,rad:s*.36,fl:true,fly:!hat,hat:hat?T:0,at:0});break;}}
+/* Talkooväki siirtää lohkareet juhlapaikalta. Vuosien päästä rannat on siivottu kokonaan */
+dam.tidy=all=>{const near=(x,z)=>all||Math.hypot(x-FEST[0],z-FEST[1])<25||Math.hypot(x-24.5,z-26)<8||Math.hypot(x-27.5,z+7)<6;dam.chunks=dam.chunks.filter(c=>!(c.fl&&near(c.p.x,c.p.z)));dam.solid=(dam.solid||[]).filter(s=>{if(!near(s[0],s[1]))return true;const i=SOLID.indexOf(s);if(i>=0)SOLID.splice(i,1);return false;});};
 function releaseBlock(c,r){
   const b=dam.blocks.find(b=>b.c===c&&b.r===r);if(b.gone)return;b.gone=true;b.m.visible=false;
   const y=DY+(r+.5)*ROWH,d=thick(y),x=colX(c),R=Math.random;
@@ -50,7 +58,7 @@ function releaseBlock(c,r){
   damTop[c]=r?DY+r*ROWH:-20;damToBottom();
   const nx=2,nz=d>4.5?2:1;
   for(let i=0;i<nx;i++)for(let k=0;k<nz;k++){const s=new THREE.Vector3(4/nx,ROWH,d/nz);
-    dam.chunks.push({p:new THREE.Vector3(x-2+(i+.5)*4/nx,y,-1.7+(k+.5)*d/nz),s,v:new THREE.Vector3((R()-.5)*6,R()*2.5,2+R()*7),q:new THREE.Quaternion(),w:new THREE.Vector3(R()*3,(R()-.5)*2,(R()-.5)*3),k:(dam.chunks.length)%4,rest:0,rad:Math.min(s.x,s.y,s.z)*.42});}
+    dam.chunks.push({p:new THREE.Vector3(x-2+(i+.5)*4/nx,y,-1.7+(k+.5)*d/nz),s,v:new THREE.Vector3((R()-.5)*(6+r),R()*(2.5+r*.8),3+R()*(7+r*1.3)),q:new THREE.Quaternion(),w:new THREE.Vector3(R()*3,(R()-.5)*2,(R()-.5)*3),k:(dam.chunks.length)%4,rest:0,rad:Math.min(s.x,s.y,s.z)*.42});}
   for(let i=0;i<9;i++)puff(x+(R()-.5)*4,y+(R()-.5)*2,d-1.7+R(),(R()-.5)*4,1+R()*3,3+R()*5,1.6+R()*2,1.2+R()*1.3,.30,2);
   for(let i=0;i<10;i++)puff(x+(R()-.5)*4,y+R(),d-1.7+R(),(R()-.5)*5,2+R()*4,4+R()*6,.15+R()*.35,1.4,.9,1);
   sound.crack(.5+R()*.5);game.shake=Math.min(1,game.shake+.28);
@@ -64,11 +72,15 @@ function updateDam(dt){
       for(let i=0;i<5;i++)puff(l.x+(Math.random()-.5)*.3,l.y+(Math.random()-.5)*.3,z,(Math.random()-.5)*1.4,.6+Math.random(),7+Math.random()*3.5,.18+Math.random()*.3,.9+Math.random()*.6,.85,1);
       if(Math.random()<.5)puff(l.x,l.y,z+.6,0,.5,5,.7,1.1,.28,0);}
     if(t>3)for(const b of dam.blocks)if(!b.gone&&b.c>4&&b.c<8&&b.r>1){b.m.position.z=sstep(3,4.4,t)*.5*(b.r-1)/3;}
+    if(t>4&&!dam.burst){dam.burst=true;sound.boom(.95);game.shake=1;const R=Math.random;for(let i=0;i<70;i++)puff((R()-.5)*16,4+R()*8,2+R()*2,(R()-.5)*11,2+R()*9,6+R()*13,2.4+R()*3.8,1.9+R()*1.6,.55,2);for(let i=0;i<110;i++)puff((R()-.5)*14,4+R()*8,2+R()*2,(R()-.5)*12,3+R()*11,8+R()*15,.22+R()*.6,1.9,.95,1);}
+    while(dam.fly.length&&dam.fly[0].t<=t)hurl(dam.fly.shift());
     while(dam.plan.length&&dam.plan[0].t<=t){const p=dam.plan.shift();releaseBlock(p.c,p.r);}
     if(!dam.plan.length&&t>16)dam.state='auki';
   }
   const cnt=[0,0,0,0];
   for(const c of dam.chunks){
+    if(c.hat){c.at+=dt;if(c.at>=c.hat){c.hat=0;c.v.set(1.5,2.6,1.2);sound.clonk();toast('Kops! Onneksi on kypärä.');game.shake=Math.max(game.shake,.5);game.clonk=(game.clonk||0)+1;}}
+    if(c.fly&&dam.t>2&&c.v.length()<.5&&c.p.y<groundY(c.p.x,c.p.z)+c.rad+.05){c.fly=false;if(c.s.z>.55&&waterAt(c.p.x,c.p.z).d<.05&&Math.hypot(c.p.x-pl.p.x,c.p.z-pl.p.z)>c.s.z*.6+.6&&Math.hypot(c.p.x-27.5,c.p.z+7)>2.5){const s=[c.p.x,c.p.z,c.s.z*.55];SOLID.push(s);dam.solid.push(s);}}
     if(c.rest<1.2){const w=waterAt(c.p.x,c.p.z),sub=clamp((w.y-(c.p.y-c.s.y/2))/c.s.y,0,1)*(w.d>.1?1:0);
       c.v.y-=9.81*dt*(1-.42*sub);const dr=sub*dt*1.5;c.v.x+=(w.u-c.v.x)*dr*.8;c.v.z+=(w.w-c.v.z)*dr*.8;c.v.y-=c.v.y*dr*.9;
       c.p.addScaledVector(c.v,dt);
@@ -77,6 +89,6 @@ function updateDam(dt){
         if(hit>4){sound.crack(.3);for(let i=0;i<5;i++)puff(c.p.x,c.p.y,c.p.z,(Math.random()-.5)*5,2+Math.random()*4,(Math.random()-.5)*5,.8,1.2,.3,w.d>.1?0:2);}
         if(c.v.length()<.35&&dam.state==='auki')c.rest+=dt;else c.rest=0;}
       _e.copy(c.w).multiplyScalar(dt);const a=_e.length();if(a>1e-5)c.q.premultiply(_q.setFromAxisAngle(_e.divideScalar(a),a));}
-    if(cnt[c.k]<60)dam.inst[c.k].setMatrixAt(cnt[c.k]++,_m.compose(c.p,c.q,c.s));}
+    if(cnt[c.k]<110)dam.inst[c.k].setMatrixAt(cnt[c.k]++,_m.compose(c.p,c.q,c.s));}
   dam.inst.forEach((m,i)=>{m.count=cnt[i];m.instanceMatrix.needsUpdate=true;});
 }

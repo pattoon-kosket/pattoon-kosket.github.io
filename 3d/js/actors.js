@@ -166,7 +166,7 @@ function pose(g,ph,k,dt,o={}){
     else if(o.hold&&i===0){x=-.50;z=-.30;e=-1.15;}else if(g.staff&&i===0){x=-.42;z=-.42;e=-.75;}
     else if(o.panic){x=-2.5+Math.sin(t*9+i)*.12;z=d*.32;e=-.9+Math.sin(t*7+i*2)*.25;}
     else if(o.point&&i===1){x=-1.35;z=.25;e=-.12;}
-    else if(o.drink&&i===1){const q=sstep(-.3,.5,Math.sin(t*2.2));x=lerp(-.75,-.98,q);z=lerp(-.05,-.62,q);e=lerp(-1.1,-1.98,q);}
+    else if(o.drink&&i===1){const q=o.sip=sstep(-.2,.45,Math.sin(t*1.5));x=lerp(-.75,-1.176,q);z=lerp(-.05,-.195,q);e=lerp(-1.1,-1.948,q);a.rotation.y=-.577*q;if(o.cup)o.cup.rotation.set(lerp(1.85,1.68,q),.015*q,.358*q);}
     else if(o.serve&&i===1){x=-.95+Math.sin(t*2)*.05;z=.02;e=-.55;}
     else if(o.play){const bt=o.beat*Math.PI;if(i===0){x=-.10;z=.30;e=-1.27+Math.sin(bt*2)*.13;}else{x=-.42+Math.sin(bt*.25)*.05;z=.06+Math.sin(bt*.25)*.12;e=-1.22+Math.sin(bt*.5)*.05;}}
     else if(o.flag){x=-1.02+(i?-.22:.10);z=d*-.36+Math.sin(t*1.9)*.16;e=-.62;}
@@ -174,16 +174,18 @@ function pose(g,ph,k,dt,o={}){
     else if(o.snip&&i===1){x=-.85;z=-.05;e=-.75;}
     else if(o.cheer&&!talk){const k=Math.max(0,Math.sin(o.beat*Math.PI));x=-1.05-k*.10;z=d*(-.20+k*.20);e=-1.35;}
     else if(talk&&i===1){x-=.45*ge;e-=1.0*ge;z+=.10*ge;}
-    a.rotation.set(x,0,z);g.fore[i].rotation.set(e,0,0);});
+    a.rotation.set(x,o.drink&&i===1?a.rotation.y:0,z);g.fore[i].rotation.set(e,0,0);});
   // pää: katse, räpäytys ja puhe
   const h=g.head,lx=clamp(o.lookX||0,-1,1),ly=clamp(o.lookY||0,-.4,.4);h.rotation.y+=((lx+Math.sin(t*.37)*.10*(1-talk)-g.body.rotation.y)-h.rotation.y)*Math.min(1,dt*5);h.rotation.x+=((ly+(talk?Math.sin(t*4.1)*.035:0)+Math.sin(t*.6)*.015-(sit?o.lean||0:0))-h.rotation.x)*Math.min(1,dt*6);h.rotation.z=talk*Math.sin(t*2.1)*.03;
   g.blink-=dt;if(g.blink<-.16)g.blink=1.4+Math.random()*3.8;const b=g.blink<0?Math.sin(clamp(-g.blink/.16,0,1)*Math.PI):0;h.lids.forEach(l=>l.rotation.x=lerp(-.02,1.02,Math.max(b,nap,o.tipsy?.45:0)));
   if(o.play){const bt=o.beat*Math.PI;h.rotation.x=.10+Math.abs(Math.sin(bt))*.22;g.body.rotation.z=Math.sin(bt*.5)*.06;g.body.rotation.x=-.05;g.legs[1].rotation.x=-.12;g.shin[1].rotation.x=.12+Math.max(0,Math.sin(bt))*.12;}
   else if(o.sway){g.body.rotation.z+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.035;g.body.position.x+=Math.sin(o.beat*Math.PI*.5+(o.seed||0))*.02;}
-  if(nap){h.rotation.set(.27+Math.sin(t*1.1)*.04,.12,.10);g.body.rotation.set(-.10+Math.sin(t*1.1)*.018,0,.05);}else if(o.tipsy){g.body.rotation.z+=Math.sin(t*1.4)*.05;h.rotation.z+=Math.sin(t*1.4+.6)*.09;}
+  if(nap){h.rotation.set(.27+Math.sin(t*1.1)*.04,.12,.10);g.body.rotation.set(-.10+Math.sin(t*1.1)*.018,0,.05);}else if(o.tipsy){const k=1-(o.sip||0);g.body.rotation.z+=Math.sin(t*1.4)*.05;h.rotation.z+=Math.sin(t*1.4+.6)*.09*k;}if(o.sip){const k=1-o.sip;h.rotation.x*=k;h.rotation.y*=k;h.rotation.z*=k;}
   h.eyes.forEach(e=>{e.rotation.y=Math.sin(Math.floor(t*.7)*12.9)*.13;e.rotation.x=0;});h.brows.position.y=talk*.004*Math.max(0,Math.sin(t*3.1))+(o.panic?.007:0);
-  const m=talk?Math.max(0,Math.sin(t*13)*.6+Math.sin(t*19.7)*.5):o.panic?.9:0;h.mouth.visible=m>.05;h.mouth.scale.set(1.75-m*.5,.10+m*.50,.35);
+  const m=talk&&!(o.sip>.3)?Math.max(0,Math.sin(t*13)*.6+Math.sin(t*19.7)*.5):o.panic?.9:0;h.mouth.visible=m>.05;h.mouth.scale.set(1.75-m*.5,.10+m*.50,.35);
 }
+/* suojakypärä pelaajan päähineen päälle */
+function hardHat(hat){const g=new THREE.Group(),m=std('#f0bd28',{roughness:.35,side:THREE.DoubleSide});mesh(g,surf(40,14,(u,v)=>{const a=u*6.283,t=v*1.62;return[Math.sin(t)*Math.sin(a)*.122,.045+Math.cos(t)*.108+(Math.abs(Math.sin(a))<.16?.006:0),Math.sin(t)*Math.cos(a)*.138-.008];},true),m);mesh(g,surf(40,3,(u,v)=>{const a=u*6.283,r=1+v*(.10+.22*Math.max(0,Math.cos(a)));return[Math.sin(a)*.122*r,.042-v*.010,Math.cos(a)*.138*r-.008];},true),m);if(hat==='klobuk'){g.scale.setScalar(1.1);g.position.y=.066;}else{g.scale.setScalar(1.14);g.position.y=.004;}return g;}
 const HEROES={munkki:{name:'Veli Paavali',o:{robe:'#41414e',long:1,hat:'klobuk',beard:'#5d4029',beardLen:.17,hair:'#4a3222',brow:1.25,nose:1.12,eye:'#6d5a3c'}},
   nunna:{name:'Sisar Anna',o:{robe:'#41414e',long:1,hat:'veil',skin:'#e6b99b',lip:'#b9645a',hair:'#5a3c28',brow:.7,nose:.78,jaw:.85,eye:'#4f7f8e',size:.95}}};
 const CAST={

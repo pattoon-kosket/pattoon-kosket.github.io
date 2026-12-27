@@ -9,6 +9,9 @@ const sound={ctx:null,on:true,
     const loop=(type,f,q)=>{const s=c.createBufferSource();s.buffer=n;s.loop=true;const l=c.createBiquadFilter();l.type=type;l.frequency.value=f;l.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(l);l.connect(g);g.connect(this.out);s.start(0,Math.random()*2);return g;};
     this.low=loop('lowpass',130,.8);this.mid=loop('lowpass',720,.3);this.hi=loop('bandpass',2600,.4);this.rn=loop('highpass',1700,.3);this.hs=loop('bandpass',4600,.55);this.bo=loop('bandpass',310,2.4);},
   set(l,m,h){if(!this.ctx)return;const t=this.ctx.currentTime;this.low.gain.setTargetAtTime(l,t,.15);this.mid.gain.setTargetAtTime(m,t,.2);this.hi.gain.setTargetAtTime(h,t,.25);},
+  /* matala jysäys, kun pato antaa periksi */
+  boom(v){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(26,t+1.3);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.7);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+1.8);for(let i=0;i<3;i++)this.crack(v);},
+  clonk(){this.pluck(587,0,.5);this.pluck(880,0,.3);this.pluck(1244,.01,.18);this.crack(.18);},
   crack(v){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;s.playbackRate.value=.35+Math.random()*.7;f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(90,t+.7);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*1.5,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.1);s.connect(f);f.connect(g);g.connect(this.out);s.start(t,Math.random()*2,1.2);},
   /* v: tislaimen voimakkuus kuulijan kohdalla. Suhina värähtelee kuin höyry venttiilissä */

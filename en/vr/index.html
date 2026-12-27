@@ -73,6 +73,7 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 #skip{position:fixed;right:16px;bottom:calc(9vh + env(safe-area-inset-bottom,0px))}
 #paper,#finale,#news,#epi,#legacy{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(20,14,10,.45);overflow:auto}
 #paper article,#finale article,#news article,#epi article,#legacy article{width:min(480px,100%);background:var(--paper);color:var(--dark);padding:22px 24px 24px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+@keyframes lento{0%{transform:scale(.02) rotate(-1080deg);opacity:0}12%{opacity:1}86%{transform:scale(1.07) rotate(8deg)}100%{transform:scale(1) rotate(0deg)}}@keyframes isku{0%{transform:scale(2.6);opacity:0}100%{transform:none;opacity:1}}.jn{display:block;background:#c0281a;color:#fff;text-align:center;font:800 23px/1.2 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;animation:isku .28s .95s cubic-bezier(.2,.9,.3,1.2) both}.jn{margin:-22px -24px 14px}#paper article,#finale article,#news article{transform-origin:50% min(50%,42vh);animation:lento 1s cubic-bezier(.22,.7,.3,1) both}#paper,#finale,#news{overflow-x:hidden}
 #paper h2,#finale h2,#news h2,#epi h2,#legacy h2{margin:0;padding-bottom:8px;border-bottom:3px double var(--dark);font:600 38px/1 "Grenze Gotisch",Georgia,serif;text-align:center}
 #paper h3,#finale h3,#news h3,#epi h3,#legacy h3{margin:14px 0 8px;font:700 30px/1.08 Georgia,serif}#paper p,#finale p,#news p,#epi p,#legacy p{margin:0 0 16px;font-size:17px}#paper div,#finale div{display:flex;flex-wrap:wrap;gap:10px}#paper button,#finale button,#news button,#epi button,#legacy button{background:var(--dark);color:var(--paper)}#paper #replay{background:var(--ember);color:#1a0d05}
 </style>
@@ -83,33 +84,33 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 <div id="bars"></div><button id="skip" class="quiet" hidden>Skip</button>
 <button id="talk" hidden><span id="who"></span><span id="line"></span><small>Tap to continue</small></button>
 <div id="map" hidden><div class="mm"><canvas id="mapc" aria-label="Map of Jukovesi: monasteries, village, island, dam and roads"></canvas><div id="mapl"></div></div><section><p id="todo"></p><h2 id="mn"></h2><b id="mw"></b><p id="md"></p><p id="mh"></p><div><button id="mgo"></button><button id="mapx" class="quiet">Close map</button></div></section></div>
-<div id="finale" hidden><article><h2>Karjalan Kaiku</h2><h3>The whole village celebrated by the rapids</h3><p>Jussi Ulappa caught a trout for the first time in decades and let it go. Ylipaimen MP said he had always been on the side of the rapids. His letter was last seen heading downstream.</p><div><button id="stay">Stay at the festival</button><button id="restart">Start over</button></div></article></div>
+<div id="finale" hidden><article><b class="jn">Breaking news</b><h2>Karjalan Kaiku</h2><h3>The whole village celebrated by the rapids</h3><p>Jussi Ulappa caught a trout for the first time in decades and let it go. Ylipaimen MP said he had always been on the side of the rapids. His letter was last seen heading downstream.</p><div><button id="stay">Stay at the festival</button><button id="restart">Start over</button></div></article></div>
 <div id="ask" hidden><span id="askwho"></span><p id="askline"></p><div id="askopts"></div></div>
 <div id="intro" hidden><h2 id="it"></h2><p id="ix"></p><div><button id="ib" class="quiet">Back</button><button id="in">Next</button><button id="is" class="quiet">Skip intro</button></div></div>
 <div id="mt" hidden><div class="top"><b id="mtt"></b><span id="mts"></span></div><b id="mtw"></b><p id="mtq"></p><p id="mtr" hidden></p><button id="mtn" hidden>Next</button><small id="mth"></small><div id="mto"></div><button id="mtx" class="link">Skip the meeting</button></div>
 <div id="pond" hidden><div class="ox"><span id="ptr"></span><span>Oxygen</span><div><i id="pox"></i></div></div><p id="pmsg" role="status"></p><div id="pr" hidden><p id="prt"></p><button id="prb"></button></div><button id="pskip" class="quiet">Skip</button></div>
 <div id="prov" hidden><section><div class="pm"><canvas id="pcv"></canvas><div id="ptowns"></div></div><div class="pi"><h2 id="pn"></h2><span id="ps"></span><p id="pd"></p><button id="pgo"></button><button id="px" class="quiet">Close</button></div></section></div>
-<div id="news" hidden><article><h2>Karjalan Kaiku</h2><b id="nk"></b><h3 id="nh"></h3><p id="nl"></p><div id="nb"></div><button id="nx">Close paper</button></article></div>
+<div id="news" hidden><article><b class="jn">Breaking news</b><h2>Karjalan Kaiku</h2><b id="nk"></b><h3 id="nh"></h3><p id="nl"></p><div id="nb"></div><button id="nx">Close paper</button></article></div>
 <div id="epi" hidden><article><h3 id="et"></h3><ul id="el"></ul><b>Earned by the province: <span id="es"></span></b><p id="ep"></p><canvas id="ec" aria-label="Tourism income grows year by year and overtakes the power station dividend, which never changes. Millions of euros a year."></canvas><small>Millions of euros a year</small><p id="en"></p><button id="eb" hidden>Continue</button></article></div>
 <div id="legacy" hidden><article><h2>Legacy</h2><p id="lt"></p><div id="lr"></div><p id="lf"></p><button id="lx2">Go on in the village</button> <button id="lr2">Start over</button></article></div>
 <div id="letter" hidden><article><p>Dear clover brothers and sisters,</p><p>You make up your own minds, as long as you decide what it says here.</p><p>Ylipaimen, Member of Parliament</p><svg viewBox="-40 -40 80 80" width="88" aria-hidden="true"><g fill="none" stroke="#2f7a36" stroke-width="3"><circle r="36"/></g><g fill="#2f7a36"><circle cy="-10" r="10"/><circle cx="-11" cy="7" r="10"/><circle cx="11" cy="7" r="10"/><path d="M-2 6h4l3 20h-6z"/></g></svg><button id="lx">Keep the letter</button></article></div>
 <div id="glow"></div>
-<div id="paper" hidden><article><h2>Karjalan Kaiku</h2><h3>The dam is down – trout return to Jukovesi</h3><p>The Pattoo rapids were set free this evening with a bang. According to CEO Osinkonen, the water flowed “entirely without the permission of the board”.</p><p><b>A whisky tasting prevented an illegal explosion.</b> The dynamite was used with a permit, and Raju-Rauno slept right through the bang.</p><div><button id="walk">Go to the festival</button><button id="replay">Watch again</button></div></article></div>
+<div id="paper" hidden><article><b class="jn">Breaking news</b><h2>Karjalan Kaiku</h2><h3>The dam is down – trout return to Jukovesi</h3><p>The Pattoo rapids were set free this evening with a bang. According to CEO Osinkonen, the water flowed “entirely without the permission of the board”.</p><p><b>A whisky tasting prevented an illegal explosion.</b> The dynamite was used with a permit, and Raju-Rauno slept right through the bang.</p><div><button id="walk">Go to the festival</button><button id="replay">Watch again</button></div></article></div>
 </div>
 <div id="vrui"><h1>Pattoon kosket VR</h1><nav class="kieli" aria-label="Kieli – Language"><a href="../../vr/" lang="fi" hreflang="fi" onclick="try{localStorage.setItem('kieli','fi')}catch(e){}">Suomi</a><b lang="en">English</b></nav><p>The whole story for Quest headsets. Play standing or sitting.</p><div id="vrbtn" hidden><button id="vcont" hidden>Continue</button><button id="vm">Start: Brother Paavali</button><button id="vn">Start: Sister Anna</button><button id="vp" class="quiet">Break the dam</button><button id="vl" class="quiet">Try Mutalampi</button></div><p id="vwarn" hidden>A new game replaces your saved VR game. Your 2D and 3D games are kept.</p><p id="vrmsg" role="status">Loading the world…</p><p><a href="../3d/">Play the 3D game</a></p></div>
 <script>window.NOLOOP=1;/* VR-peli ei lue eikä muuta 2D- ja 3D-pelien tallennuksia, ja vuodenaika tallentuu erikseen */
 {const g=Storage.prototype.getItem,s=Storage.prototype.setItem,r=Storage.prototype.removeItem,own=k=>String(k).startsWith('pattoon-');Storage.prototype.getItem=function(k){return k==='pattoon-kosket-3d-vuodenaika'?'kesa':own(k)?null:g.call(this,k);};Storage.prototype.setItem=function(k,v){if(!own(k))s.call(this,k,v);};Storage.prototype.removeItem=function(k){if(!own(k))r.call(this,k);};}</script>
-<script src="../../3d/js/three.min.js?v=7fc5f702"></script>
-<script src="../3d/js/world.js?v=8f192ceb"></script>
-<script src="../3d/js/water.js?v=8f192ceb"></script>
-<script src="../3d/js/dam.js?v=8f192ceb"></script>
-<script src="../3d/js/sound.js?v=8f192ceb"></script>
-<script src="../3d/js/actors.js?v=8f192ceb"></script>
-<script src="../3d/js/town.js?v=8f192ceb"></script>
-<script src="../3d/js/fest.js?v=8f192ceb"></script>
-<script src="../3d/js/story.js?v=8f192ceb"></script>
-<script src="../3d/js/seasons.js?v=8f192ceb"></script>
-<script src="../3d/js/folk.js?v=8f192ceb"></script>
-<script src="../3d/js/game.js?v=8f192ceb"></script>
-<script src="vr.js?v=b8452a10"></script>
+<script src="../../3d/js/three.min.js?v=b07f9e35"></script>
+<script src="../3d/js/world.js?v=e95302c9"></script>
+<script src="../3d/js/water.js?v=e95302c9"></script>
+<script src="../3d/js/dam.js?v=e95302c9"></script>
+<script src="../3d/js/sound.js?v=e95302c9"></script>
+<script src="../3d/js/actors.js?v=e95302c9"></script>
+<script src="../3d/js/town.js?v=e95302c9"></script>
+<script src="../3d/js/fest.js?v=e95302c9"></script>
+<script src="../3d/js/story.js?v=e95302c9"></script>
+<script src="../3d/js/seasons.js?v=e95302c9"></script>
+<script src="../3d/js/folk.js?v=e95302c9"></script>
+<script src="../3d/js/game.js?v=e95302c9"></script>
+<script src="vr.js?v=834e7454"></script>
 </body></html>

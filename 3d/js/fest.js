@@ -113,7 +113,7 @@ function talkJussi(){const J='Jussi Ulappa',h=hn(),j=fest.extra.jussi;
   if(game.quest>12)return say([[J,'Se kävi näyttäytymässä. Ens vuonna se tuo kaverinsakin.']],null,j);
   say([[J,'Päevee! Taimenta en oo uistimeen saanu vuosikymmeniin.'],[h,'Nyt pato on poissa. Vieläkö kokeilet?'],[J,'Hiljaa… Siima nyki.']],()=>{game.mode='taimen';fest.fish=.001;bark();},j);}
 function endTrout(){fest.fish=0;fest.fishO.visible=false;game.quest=13;save();const J='Jussi Ulappa',j=fest.extra.jussi;sound.win();
-  say([[J,'TAIMEN! Ensimmäinen vuosikymmeniin!'],[hn(),'Mihin se meni?'],[J,'Takasin koskeen. Sitä vartenhan myö tää tehtiin.']],()=>{setTimeout(()=>{if(game.mode==='peli')$('finale').hidden=false;sound.bell();},1500);},j);}
+  say([[J,'TAIMEN! Ensimmäinen vuosikymmeniin!'],[hn(),'Mihin se meni?'],[J,'Takasin koskeen. Sitä vartenhan myö tää tehtiin.']],()=>{setTimeout(()=>{if(game.mode==='peli'){$('finale').hidden=false;sound.whoosh();}sound.bell();},1500);},j);}
 
 /* ---- Joka ruudunpäivityksellä ---- */
 function updateFest(dt,t){

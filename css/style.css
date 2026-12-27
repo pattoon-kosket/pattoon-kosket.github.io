@@ -18,6 +18,9 @@ canvas#game{display:block;position:fixed;inset:0;width:100vw;height:100vh;height
 /* Karjalan Kaiku -etusivu */
 #paper{display:none;background:rgba(5,12,18,.92);align-items:flex-start;padding:18px 0;touch-action:pan-y;-webkit-user-select:text;user-select:text}
 .paper{background:#f3eddc;color:#1d1b17;width:calc(100% - 24px);max-width:680px;margin:auto;padding:16px 20px 20px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;box-shadow:0 10px 30px rgba(0,0,0,.55);transform:rotate(-.5deg)}
+@keyframes lento{0%{transform:scale(.02) rotate(-1080deg);opacity:0}12%{opacity:1}86%{transform:scale(1.07) rotate(8deg)}100%{transform:scale(1) rotate(-.5deg)}}@keyframes isku{0%{transform:scale(2.6);opacity:0}100%{transform:none;opacity:1}}.jn{display:block;background:#c0281a;color:#fff;text-align:center;font:800 23px/1.2 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;animation:isku .28s .95s cubic-bezier(.2,.9,.3,1.2) both}
+.jn{margin:-16px -20px 12px}.paper{transform-origin:50% min(50%,42vh);animation:lento 1s cubic-bezier(.22,.7,.3,1) both}#paper{overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){.paper,.jn{animation:none}}
 .masthead{font-family:"Old English Text MT","UnifrakturMaguntia",Georgia,serif;font-size:46px;font-weight:700;text-align:center;line-height:1.05;border-bottom:4px double #1d1b17;padding-bottom:4px}
 .dateline{font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border-bottom:1px solid #1d1b17;padding:4px 0;margin-bottom:10px}
 .kicker{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a2b1e}

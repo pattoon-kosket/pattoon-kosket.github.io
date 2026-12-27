@@ -113,7 +113,7 @@ function talkJussi(){const J='Jussi Ulappa',h=hn(),j=fest.extra.jussi;
   if(game.quest>12)return say([[J,"It came up to show itself. Next year it'll bring a friend."]],null,j);
   say([[J,"Afternoon! Haven't had a trout on me lure in decades."],[h,"The dam is gone now. Care to try again?"],[J,"Shh… The line twitched."]],()=>{game.mode='taimen';fest.fish=.001;bark();},j);}
 function endTrout(){fest.fish=0;fest.fishO.visible=false;game.quest=13;save();const J='Jussi Ulappa',j=fest.extra.jussi;sound.win();
-  say([[J,"A TROUT! First one in decades!"],[hn(),"Where did it go?"],[J,"Back in the rapids. That's what we did all this for."]],()=>{setTimeout(()=>{if(game.mode==='peli')$('finale').hidden=false;sound.bell();},1500);},j);}
+  say([[J,"A TROUT! First one in decades!"],[hn(),"Where did it go?"],[J,"Back in the rapids. That's what we did all this for."]],()=>{setTimeout(()=>{if(game.mode==='peli'){$('finale').hidden=false;sound.whoosh();}sound.bell();},1500);},j);}
 
 /* ---- Joka ruudunpäivityksellä ---- */
 function updateFest(dt,t){

@@ -12,7 +12,7 @@ function ask(who,text,opts,person){
   $('toast').hidden=true;game.mode='puhe';pl.v=0;talkWith=person||talkWith;talkWho=who===hn()?player:person;$('talk').hidden=true;$('askwho').textContent=who;$('askline').textContent=text;const b=$('askopts');b.innerHTML='';
   opts.forEach(o=>{const e=document.createElement('button');e.textContent=o.t;if(o.note){const s=document.createElement('small');s.textContent=o.note;e.append(s);}e.disabled=!!o.off;e.onclick=()=>{$('ask').hidden=true;game.mode='peli';talkWho=null;camera.position.y+=1e4;if(o.f)o.f();};b.append(e);});$('ask').hidden=false;$('ask').scrollTop=0;}
 /* ---- Karjalan Kaiku ---- */
-function news(p,cb){sound.bell();$('nk').textContent=p.kicker||'';$('nh').textContent=p.head;$('nl').textContent=p.lead;const b=$('nb');b.innerHTML='';for(const t of p.body||[]){const e=document.createElement('p');e.textContent=t;b.append(e);}
+function news(p,cb){sound.bell();sound.whoosh();$('nk').textContent=p.kicker||'';$('nh').textContent=p.head;$('nl').textContent=p.lead;const b=$('nb');b.innerHTML='';for(const t of p.body||[]){const e=document.createElement('p');e.textContent=t;b.append(e);}
   if(p.side){const h=document.createElement('h4'),e=document.createElement('p');h.textContent=p.side[0];e.textContent=p.side[1];b.append(h,e);}
   $('news').hidden=false;$('news').scrollTop=0;game.mode='lehti';$('nx').onclick=()=>{$('news').hidden=true;game.mode='peli';save();if(cb)cb();};}
 const PAPER={

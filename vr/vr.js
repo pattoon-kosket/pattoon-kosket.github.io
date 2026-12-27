@@ -51,7 +51,7 @@ function makeBoard(){board=new THREE.Group();const c=board.cv=document.createEle
 function placeBoard(){const a=Math.atan2(-SPOT[0],-SPOT[1]),b=a-.86,x=SPOT[0]+Math.sin(b)*BOARD[1]*.8,z=SPOT[1]+Math.cos(b)*BOARD[1]*.8;board.position.set(x,meshY(x,z),z);board.rotation.y=b+Math.PI;}
 
 /* ---- Paikka ja kääntyminen pään ympäri ---- */
-const row={x:0,y:0,fast:false,w:0,drop:0},SEAT=-1.0;
+const row={ph:[0,0],x:0,y:0,fast:false,w:0,drop:0},SEAT=-1.0;
 const base=()=>game.boatOn?{x:bt.p.x+Math.sin(bt.yaw)*SEAT,y:bt.p.y+.085-row.drop,z:bt.p.z+Math.cos(bt.yaw)*SEAT}:pl.p;
 function setRig(){const b=base();rig.rotation.y=rigYaw;v.copy(off).applyAxisAngle(UP,rigYaw);rig.position.set(b.x-v.x,b.y,b.z-v.z);rig.updateMatrixWorld(true);}
 function readHead(frame){const p=ref&&frame.getViewerPose(ref);if(!p)return null;hm.fromArray(p.transform.matrix);const l=new THREE.Vector3().setFromMatrixPosition(hm);hm.premultiply(rig.matrixWorld);hm.decompose(head,hq,v);hf.set(0,0,-1).applyQuaternion(hq);return l;}
@@ -99,7 +99,9 @@ const move0=movePlayer;
 movePlayer=dt=>{if(!on||!game.boatOn)return move0(dt);const go=canMove(),x=go?row.x:0,y=go?row.y:0,k=rowK();
   bt.v+=((y>0?y*(row.fast?7:4.8)*k:y*1.8)-bt.v)*Math.min(1,dt*.7);row.w+=(-x*.36*(y<-.2?-1:1)-row.w)*Math.min(1,dt*2);const a=row.w*dt;bt.yaw+=a;rigYaw+=a;
   const S=Math.sin(bt.yaw),C=Math.cos(bt.yaw),d=Math.sign(bt.v)||1,nx=bt.p.x+S*bt.v*dt,nz=bt.p.z+C*bt.v*dt;if(nz<-43&&waterAt(nx,nz).d>.5&&waterAt(nx+S*2.4*d,nz+C*2.4*d).d>.3){bt.p.x=nx;bt.p.z=nz;}else bt.v*=Math.max(0,1-dt*5);
-  bt.ph+=dt*(Math.abs(bt.v)*.42+Math.abs(row.w)*2.2);if(Math.abs(bt.v)>1&&Math.random()<dt*7){const s=Math.random()<.5?-1:1;puff(bt.p.x+C*s*2.6,water.level+.1,bt.p.z-S*s*2.6,0,1.2,0,.09,.5,.8,1);}
+  /* huopaaminen: lapa kulkee vedessä perää kohti ja kädensija työntyy keulaan. Käännöksessä ulkokaarteen airo tekee työn */
+  const K=[-1,1].map(q=>bt.v*.84-q*row.w*4.5);for(let i=0;i<2;i++){const a=row.ph[i],b=row.ph[i]=a-K[i]*dt;if(Math.cos(a)>-.35&&Math.cos(b)<=-.35&&Math.abs(K[i])>.5)for(let n=0;n<4;n++){const q=i?1:-1,z=-.15-2.3*Math.sin(.55*Math.sin(b));puff(bt.p.x+C*q*2.9+S*z,water.level+.06,bt.p.z-S*q*2.9+C*z,(Math.random()-.5)*.6,.9+Math.random()*.5,(Math.random()-.5)*.6,.08,.45,.7,1);}}
+  if(Math.abs(row.w)<.06){const e=Math.atan2(Math.sin(row.ph[0]-row.ph[1]),Math.cos(row.ph[0]-row.ph[1]));row.ph[1]+=e*Math.min(1,dt*1.2);}
   pl.p.set(bt.p.x,bt.p.y,bt.p.z);pl.yaw=bt.yaw;pl.v=0;};
 /* keula valmiiksi avoveteen, mieluiten kohti seuraavaa kohdetta */
 function boardBoat(f){jump(()=>{f();const T=goal()[1],w=T?Math.atan2(T.x-bt.p.x,T.z-bt.p.z):bt.yaw;let best=bt.yaw;for(const a of[0,.3,-.3,.6,-.6,.9,-.9,1.3,-1.3,1.7,-1.7,2.2,-2.2,2.7,-2.7,3.1]){let ok=true;for(let q=2;q<16;q+=1.5){const x=bt.p.x+Math.sin(w+a)*q,z=bt.p.z+Math.cos(w+a)*q;if(z>-43||waterAt(x,z).d<.6){ok=false;break;}}if(ok){best=w+a;break;}}
@@ -126,7 +128,7 @@ function makeUI(){uiBig=ui=panel(1.12,.84,1000);uiSay=panel(1.06,.46,1000);wrist
   const s=new THREE.Shape();s.moveTo(0,.2);s.lineTo(.17,-.12);s.lineTo(0,-.03);s.lineTo(-.17,-.12);s.closePath();const g=new THREE.ShapeGeometry(s).rotateX(Math.PI/2);for(let i=0;i<3;i++){const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#ff8a3c',side:THREE.DoubleSide,toneMapped:false,transparent:true,opacity:.95-.2*i}));m.visible=false;scene.add(m);steps3.push(m);}
   const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));laser=new THREE.Line(lg,new THREE.LineBasicMaterial({color:'#ffd9b8',toneMapped:false}));laser.frustumCulled=false;laser.visible=false;dot=new THREE.Mesh(new THREE.SphereGeometry(.009,10,8),new THREE.MeshBasicMaterial({color:'#e8641c',toneMapped:false}));dot.visible=false;dot.renderOrder=21;scene.add(laser,dot);}
 let spot=null,own=null;   // oma ilmoitus, esimerkiksi osan loppu
-function endPanel(){if(endShown||!on)return;endShown=true;own={who:'Osa 2 on valmis',text:'Sait Sannalta tutkimusraportin. Kunnanjohtaja ja Pieleksa tehdään seuraavassa osassa.\n\nTallennus säilyy, joten jatkat tästä myöhemmin.',btns:[{t:'Jää rannoille',f:()=>own=null},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};}
+function endPanel(){if(endShown||!on)return;endShown=true;own={who:'Osa 2 on valmis',text:'Sait Sannalta tutkimusraportin. Kunnanjohtaja ja Pieleksa tehdään seuraavassa osassa. Tallennus säilyy.'+(fps.avg?`\n\nSujuvuus ${Math.round(fps.avg)}, hitain ${Math.round(fps.worst)}${fps.boat?', veneessä '+Math.round(fps.boat):''}, laskenta ${(fps.js||0).toFixed(1).replace('.',',')} ms.`:''),btns:[{t:'Jää rannoille',f:()=>own=null},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};}
 /* Mitä isossa taulussa pitää näkyä juuri nyt */
 function want(){
   if(own)return{...own,kind:'oma'};
@@ -193,13 +195,13 @@ function frame(t,fr){
   if(!on||!fr){if(document.hidden)return;tick(dt);draw();return;}
   const js0=performance.now();frameNo++;ref=renderer.xr.getReferenceSpace();setRig();const l=readHead(fr);
   if(l){lastL=l;if(goSpot.first){goSpot.first=false;if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
-  tick(dt);player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;}setRig();if(l)readHead(fr);
+  tick(dt);player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;boat.oars.forEach((o,i)=>{const q=i?1:-1,f=row.ph[i];o.rotation.y=q*Math.sin(f)*.55;o.rotation.z=q*(-.24+Math.cos(f)*.16);});}setRig();if(l)readHead(fr);
   if(after){fade=Math.min(1,fade+dt/.13);if(fade>=1){const f=after;f();after=null;fadeTo=0;if(l)readHead(fr);culling(true);}}else fade=Math.max(0,fade-dt/.2);
   veil.material.uniforms.f.value=fade;veil.material.uniforms.v.value=moving*.92;veil.visible=fade>0||moving>.02;
   if(l)runUI(l);if(!story)damState();if(dam.state==='murtuu'&&frameNo%8===0)buzz(Math.min(.7,game.shake),60);
   culling();resting(false);const busy=dam.state==='murtuu';renderer.shadowMap.needsUpdate=frameNo%(busy?20:60)===0||fade===1;
   WU.uHasR.value=0;const bl=renderer.xr.getSession()?.renderState,cam=renderer.xr.getCamera().cameras[0];if(cam&&cam.viewport)mist.mesh.material.uniforms.uH.value=cam.viewport.w*cam.projectionMatrix.elements[5]*.5;
-  if(story||dam.state!=='ehjä'){fps.t+=ms;fps.n++;if(fps.t>1000){const f=fps.n*1000/fps.t;fps.avg=fps.avg?fps.avg*.9+f*.1:f;fps.worst=fps.worst?Math.min(fps.worst,f):f;fps.t=fps.n=0;}}
+  if(story||dam.state!=='ehjä'){fps.t+=ms;fps.n++;if(fps.t>1000){const f=fps.n*1000/fps.t;if(game.boatOn)fps.boat=fps.boat?fps.boat*.9+f*.1:f;fps.avg=fps.avg?fps.avg*.9+f*.1:f;fps.worst=fps.worst?Math.min(fps.worst,f):f;fps.t=fps.n=0;}}
   renderer.render(scene,xrCam);if(story||dam.state!=='ehjä')fps.js=(fps.js||0)*.97+(performance.now()-js0)*.03;}
 
 function setup(){

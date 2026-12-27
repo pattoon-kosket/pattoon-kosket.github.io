@@ -66,7 +66,11 @@ function placeBoard(){const a=Math.atan2(-SPOT[0],-SPOT[1]),b=a-.86,x=SPOT[0]+Ma
 /* ---- Paikka ja kääntyminen pään ympäri ---- */
 const row={ph:[0,0],x:0,y:0,fast:false,w:0,drop:0},SEAT=-1.0;
 const base=()=>pond.on?{x:POND[0],y:POND[1],z:POND[2]}:mt.on?{x:0,y:ROOMY,z:-58.75}:game.boatOn?{x:bt.p.x+Math.sin(bt.yaw)*SEAT,y:bt.p.y+.085-row.drop,z:bt.p.z+Math.cos(bt.yaw)*SEAT}:pl.p;
-function setRig(){const b=base();rig.rotation.y=rigYaw;v.copy(off).applyAxisAngle(UP,rigYaw);rig.position.set(b.x-v.x,b.y,b.z-v.z);rig.updateMatrixWorld(true);}
+/* Istuen pelattaessa katse nostetaan seisovan ihmisen silmien tasolle. Veneessä ja Mutalammella istutaan muutenkin, joten siellä korkeus on oma.
+   Uusi korkeus otetaan käyttöön vasta, kun pelaaja on noussut tai istuutunut kolmeksi sekunniksi, joten kumartua ja kurkistaa voi vapaasti */
+const EYE=1.62,sit={ref:0,t:0,lift:0};
+function seat(y,dt){if(!sit.ref){sit.ref=y;sit.lift=y<1.45?EYE-y:0;return;}if(Math.abs(y-sit.ref)>.2){sit.t+=dt;if(sit.t>3){sit.ref=y;sit.t=0;}}else{sit.t=0;sit.ref+=(y-sit.ref)*Math.min(1,dt*.05);}const w=sit.ref<1.45?EYE-sit.ref:0;sit.lift+=(w-sit.lift)*Math.min(1,dt*2);}
+function setRig(){const b=base();rig.rotation.y=rigYaw;v.copy(off).applyAxisAngle(UP,rigYaw);rig.position.set(b.x-v.x,b.y+(pond.on||game.boatOn?0:sit.lift),b.z-v.z);rig.updateMatrixWorld(true);}
 function readHead(frame){const p=ref&&frame.getViewerPose(ref);if(!p)return null;hm.fromArray(p.transform.matrix);const l=new THREE.Vector3().setFromMatrixPosition(hm);hm.premultiply(rig.matrixWorld);hm.decompose(head,hq,v);hf.set(0,0,-1).applyQuaternion(hq);return l;}
 function turnBy(a,l){rigYaw+=a;const b=base(),w=new THREE.Vector3(head.x-b.x,0,head.z-b.z).applyAxisAngle(UP,-rigYaw);off.set(l.x-w.x,0,l.z-w.z);setRig();}
 /* start-näkymässä katse käännetään kohti patoa, seisoi pelaaja huoneessaan miten päin tahansa */
@@ -290,7 +294,7 @@ function frame(t,fr){
   const ms=frame.last?Math.min(100,t-frame.last):14;frame.last=t;const dt=ms/1000;if(!game.ready)return;
   if(!on||!fr){if(document.hidden)return;tick(dt);draw();return;}
   const js0=performance.now();frameNo++;ref=renderer.xr.getReferenceSpace();setRig();const l=readHead(fr);
-  if(l){lastL=l;if(goSpot.first){goSpot.first=false;if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
+  if(l){lastL=l;seat(l.y,dt);if(goSpot.first){goSpot.first=false;setRig();readHead(fr);if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
   tick(dt);waveGrass();handBottle();helmet();festTurn();player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;boat.oars.forEach((o,i)=>{const q=i?1:-1,f=row.ph[i];o.rotation.y=q*Math.sin(f)*.55;o.rotation.z=q*(-.24+Math.cos(f)*.16);});}setRig();if(l)readHead(fr);
   if(after){fade=Math.min(1,fade+dt/.13);if(fade>=1){const f=after;f();after=null;fadeTo=0;if(l)readHead(fr);culling(true);}}else fade=Math.max(0,fade-dt/.2);
   veil.material.uniforms.f.value=fade;veil.material.uniforms.v.value=moving*.92;veil.visible=fade>0||moving>.02;
@@ -312,7 +316,7 @@ function setup(){
 /* Mutalampi suoraan aloitussivulta. Kokeilu ei koske tarinan tallennukseen */
 function trialPond(){startPond(res=>{own={who:'Mutalampi',text:res==='fail'?'Taimen ei päässyt Mutalammen läpi. Tarinassa tämäkin riittää todisteeksi kalatien toimimattomuudesta.':'Taimenen matka Mutalammessa päättyi. Kerro Claudelle, näkyikö taimen ja totteliko se tikkua.',btns:[{t:'Ui uudestaan',f:()=>{own=null;trialPond();}},{t:'Lopeta VR',f:()=>{own=null;renderer.xr.getSession()?.end();}}]};});}
 async function enter(kind,hero){sound.init();const B=[...document.querySelectorAll('#vrbtn button')];B.forEach(b=>b.disabled=true);let s;try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});}catch(e){B.forEach(b=>b.disabled=false);el('vrmsg').textContent='VR ei käynnistynyt. Salli VR, kun selain kysyy, ja yritä uudestaan. ('+(e.name||e)+')';return;}
-  story=kind!=='pato';trial=kind==='lampi';own=null;endShown=false;fps={n:0,t:0,worst:0,avg:0,js:0};introPage.k=undefined;goSpot.first=true;rigYaw=0;off.set(0,0,0);lastL=null;facing=null;epiPage=0;game.vr=true;vrSeason(kind==='pato'||trial?'kesa':vrSeasonGet());resetDam();
+  story=kind!=='pato';trial=kind==='lampi';own=null;endShown=false;fps={n:0,t:0,worst:0,avg:0,js:0};introPage.k=undefined;goSpot.first=true;sit.ref=sit.t=sit.lift=0;rigYaw=0;off.set(0,0,0);lastL=null;facing=null;epiPage=0;game.vr=true;vrSeason(kind==='pato'||trial?'kesa':vrSeasonGet());resetDam();
   if(kind==='pato'){resume({hero:'munkki',quest:10,stage:1,fl:['vaittely','rock','tyokalut']});game.helm=true;placeBoard();boardTex(HELP,'A-nappi: murra pato');pl.p.set(SPOT[0],footY(SPOT[0],SPOT[1]),SPOT[1]);}
   else if(trial){resume({hero:'munkki',quest:10,stage:1,been:['pato','pattoo'],fl:['vaittely','rock','tyokalut']});facing=game.yaw;}
   else if(kind==='jatka'){resume(vload());facing=game.yaw;}

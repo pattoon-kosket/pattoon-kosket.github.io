@@ -117,8 +117,8 @@ const gm=new THREE.Matrix4();
 function waveGrass(){if(!pond.on||!pondG)return;FILL.position.set(POND[0]+.5,POND[1]+eyeH+.75,POND[2]-.35);FILL.intensity=6.5;if(frameNo%2)return;for(const{I,L}of grass){L.forEach((o,i)=>{o.updateMatrix();I.setMatrixAt(i,gm.makeScale(1,o.geometry.parameters.height,1).premultiply(o.matrix));});I.instanceMatrix.needsUpdate=true;}}
 /* Padon murtuminen nähdään rannalta omin silmin ilman kamera-ajoa */
 /* Kypärän lippa näkyy näkökentän yläreunassa, ja pikkukivi kopsahtaa siihen */
-let hat=null,clonks=0;const hat3=dam.hat;dam.hat=()=>on?{x:head.x,y:head.y+.14,z:head.z}:hat3();
-function helmet(){const show=!!game.helm&&game.stage<3;if(show&&!hat){hat=hardHat('');hat.rotation.y=Math.PI;hat.position.set(0,.105,.01);hat.scale.setScalar(1.12);hat.traverse(o=>{o.castShadow=false;});xrCam.add(hat);}if(hat)hat.visible=show;if((game.clonk||0)!==clonks){clonks=game.clonk||0;buzz(1,170);}}
+let hat=null,clonks=0,bangs=0;const hat3=dam.hat;dam.hat=()=>on?{x:head.x,y:head.y+.14,z:head.z}:hat3();
+function helmet(){const show=!!game.helm&&game.stage<3;if(show&&!hat){hat=hardHat('');hat.rotation.y=Math.PI;hat.position.set(0,.105,.01);hat.scale.setScalar(1.12);hat.traverse(o=>{o.castShadow=false;});xrCam.add(hat);}if(hat)hat.visible=show;if((game.bang||0)!==bangs){bangs=game.bang||0;buzz(1,420);}if((game.clonk||0)!==clonks){clonks=game.clonk||0;buzz(1,170);}}
 /* Osa 5: juhlat, vuodet ja perintö. Taimen nousee koskessa, ja katse kääntyy sinne ja takaisin Jussiin */
 const fest0=festCam,trout0=endTrout,news0=news;let sawFish=false;
 festCam=dt=>on?headCam():fest0(dt);

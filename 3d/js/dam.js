@@ -31,12 +31,12 @@ function makeDam(scene){
   dam.inst=CGEO.map(q=>{const m=new THREE.InstancedMesh(q,DMAT,110);m.count=0;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);return m;});
   dam.jet=[];
 }
-function resetDam(){
+function resetDam(){renderer.toneMappingExposure=EXPO;if(dam.charge)dam.charge.visible=dam.fire.visible=false;
   dam.state='ehjä';dam.t=0;dam.chunks.length=0;dam.plan.length=0;dam.fly=[];for(const s of dam.solid||[]){const i=SOLID.indexOf(s);if(i>=0)SOLID.splice(i,1);}dam.solid=[];dam.leaks.length=0;U.crack.value=0;dam.blocks.forEach(b=>{b.m.visible=true;b.gone=false;b.m.position.set(0,0,0);});dam.rails.forEach(r=>r.visible=true);dam.winch.visible=dam.sign.visible=true;
   damTop.fill(DY+ROWS*ROWH);dam.inst.forEach(m=>m.count=0);resetWater();
 }
 function startBreach(){
-  dam.state='murtuu';dam.t=0;dam.solid=dam.solid||[];const r=rng(5);
+  dam.state='murtuu';dam.t=0;dam.real=performance.now();dam.solid=dam.solid||[];const r=rng(5);
   // Murtuma alkaa keskeltä ylhäältä ja levenee sivuille. Aika sekunteina.
   for(let c=FIRST;c<=LAST;c++){const o=Math.abs(c-6)+(c===5?-.2:0);
     for(let w=ROWS-1;w>=0;w--)dam.plan.push({c,r:w,t:4.0+o*.82+(ROWS-1-w)*(.27+o*.08)+r()*.2});}
@@ -64,15 +64,28 @@ function releaseBlock(c,r){
   sound.crack(.5+R()*.5);game.shake=Math.min(1,game.shake+.28);
 }
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Vector3();
+/* Dynamiitti padon saumassa: viisi nippua, sytytyslanka ja liekki. Välähdys on yksi ja lyhyt */
+const CHG=[-9,-4.5,0,4.5,9],CY=4.6,EXPO=1.12;
+function makeCharge(){const G=dam.charge=new THREE.Group(),red=std('#b3261c'),bk=std('#1c1a18'),z=y=>-1.7+thick(y);for(const x of CHG){const g=new THREE.Group();for(let i=0;i<7;i++){const a=i*1.047,r=i<6?.15:0;mesh(g,new THREE.CylinderGeometry(.07,.07,.9,10),red,Math.cos(a)*r,0,Math.sin(a)*r+.16);}mesh(g,new THREE.CylinderGeometry(.235,.235,.09,16),bk,0,0,.16);g.position.set(x,CY,z(CY)+.05);G.add(g);}
+  const F=[[15,CY+2.6],[11,CY+1.2]];for(const x of[...CHG].reverse())F.push([x,CY+.5],[x-2.2,CY+.25]);F.pop();dam.wire=new THREE.CatmullRomCurve3(F.map(([x,y])=>new THREE.Vector3(x,y,z(Math.max(.5,y))+.2)));mesh(G,new THREE.TubeGeometry(dam.wire,90,.022,5),bk);
+  const glow=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});dam.spark=new THREE.Mesh(new THREE.SphereGeometry(.17,12,8),glow('#ffb648',1));G.add(dam.spark);scene.add(G);
+  /* liekki: pehmeä, repaleinen kuvio, jota kasvatetaan ja käännetään */
+  const flame=sd=>{const c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d'),r=rng(sd);k.globalCompositeOperation='lighter';for(let n=0;n<70;n++){const a=r()*6.283,d=Math.sqrt(r())*78,R=16+r()*34,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d,h=1-d/88,q=k.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,`rgba(255,${95+h*140|0},${20+h*110|0},${.22+h*.2})`);q.addColorStop(.6,`rgba(200,${50+h*70|0},10,.10)`);q.addColorStop(1,'rgba(90,20,0,0)');k.fillStyle=q;k.fillRect(0,0,256,256);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;},T=[flame(3),flame(8)];
+  dam.fire=new THREE.Group();const R=rng(21),add=(x,y,zz,r0,o,map,c,late)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map,color:c,transparent:true,opacity:o,rotation:R()*6.283,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false,toneMapped:false}));m.position.set(x,y,zz);m.o0=o;m.r0=r0;m.late=late;m.frustumCulled=false;dam.fire.add(m);};
+  for(const x of CHG)for(let n=0;n<4;n++)add(x+(R()-.5)*3.4,CY+(R()-.35)*3.6,2.4+R()*2,4.6+R()*3.4,1,T[n%2],'#ffffff',n*.045);add(0,CY+.8,4.6,24,1,T[0],'#fff1d6',0);scene.add(dam.fire);}
+function chargeTick(t,dt){if(!dam.charge)makeCharge();const lit=t<4;dam.charge.visible=lit;
+  if(lit){const k=clamp(t/3.9,0,1),p=dam.wire.getPoint(k);dam.spark.position.copy(p);dam.spark.scale.setScalar(.7+Math.random()*.8);if(Math.random()<dt*26)puff(p.x,p.y,p.z+.1,(Math.random()-.5)*1.6,.8+Math.random()*1.6,1+Math.random()*1.4,.06+Math.random()*.05,.45,1,1);if(Math.random()<dt*7)puff(p.x,p.y,p.z+.2,0,.7,.4,.3,1.1,.3,0);if((dam.fz=(dam.fz||0)-dt)<0){dam.fz=.1;sound.fizz();}}
+  const q=t-4,on=q>=0&&q<1.1;if(lit)dam.y0=false;else if(!dam.y0){dam.y0=true;for(const m of dam.fire.children){m.h0??=m.position.y;m.position.y=m.h0;}}dam.fire.visible=on;if(on)for(const m of dam.fire.children){const u=q-m.late,k=clamp(u/.95,0,1);m.visible=u>=0;m.scale.setScalar(m.r0*(.5+1.0*(1-Math.exp(-u*8))));m.material.rotation+=dt*.5;m.position.y+=dt*1.6;m.material.opacity=m.o0*(1-k)**1.5;}
+  dam.flash=q>=0&&q<.9?Math.exp(-q*5.5):0;renderer.toneMappingExposure=EXPO*(1+2.5*dam.flash);}
 function updateDam(dt){
   if(dam.state==='murtuu'){
-    dam.t+=dt;const t=dam.t;U.crack.value=sstep(0,4,t);
+    dam.t+=dt;const t=dam.t;chargeTick(t,dt);U.crack.value=sstep(0,4,t);
     if(t<4){game.shake=Math.max(game.shake,.12+t*.06);if(Math.random()<dt*2.2)sound.crack(.25);}
     for(const l of dam.leaks){if(t<l.t||t>9)continue;const c=Math.round(l.x/COLW+6);if(damTop[c]<l.y)continue;const z=-1.7+thick(l.y);
       for(let i=0;i<5;i++)puff(l.x+(Math.random()-.5)*.3,l.y+(Math.random()-.5)*.3,z,(Math.random()-.5)*1.4,.6+Math.random(),7+Math.random()*3.5,.18+Math.random()*.3,.9+Math.random()*.6,.85,1);
       if(Math.random()<.5)puff(l.x,l.y,z+.6,0,.5,5,.7,1.1,.28,0);}
     if(t>3)for(const b of dam.blocks)if(!b.gone&&b.c>4&&b.c<8&&b.r>1){b.m.position.z=sstep(3,4.4,t)*.5*(b.r-1)/3;}
-    if(t>4&&!dam.burst){dam.burst=true;sound.boom(.95);game.shake=1;const R=Math.random;for(let i=0;i<70;i++)puff((R()-.5)*16,4+R()*8,2+R()*2,(R()-.5)*11,2+R()*9,6+R()*13,2.4+R()*3.8,1.9+R()*1.6,.55,2);for(let i=0;i<110;i++)puff((R()-.5)*14,4+R()*8,2+R()*2,(R()-.5)*12,3+R()*11,8+R()*15,.22+R()*.6,1.9,.95,1);}
+    if(t>4&&!dam.burst){dam.burst=true;if(performance.now()-dam.real>1500)sound.bang();game.bang=(game.bang||0)+1;game.shake=1;const R=Math.random;for(let i=0;i<70;i++)puff((R()-.5)*16,4+R()*8,2+R()*2,(R()-.5)*11,2+R()*9,6+R()*13,2.4+R()*3.8,1.9+R()*1.6,.55,2);for(let i=0;i<110;i++)puff((R()-.5)*14,4+R()*8,2+R()*2,(R()-.5)*12,3+R()*11,8+R()*15,.22+R()*.6,1.9,.95,1);}
     while(dam.fly.length&&dam.fly[0].t<=t)hurl(dam.fly.shift());
     while(dam.plan.length&&dam.plan[0].t<=t){const p=dam.plan.shift();releaseBlock(p.c,p.r);}
     if(!dam.plan.length&&t>16)dam.state='auki';

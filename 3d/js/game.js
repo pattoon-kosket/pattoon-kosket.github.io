@@ -222,8 +222,8 @@ function endCine(){if(!game.vr)dam.tidy(!!ST.epi);game.mode='peli';game.stage=3;
 function replay(){$('paper').hidden=true;resetDam();for(let i=0;i<mist.max;i++){mist.l[i*2]=0;mist.a[i*4+1]=0;}bt.p.y=LAKE0;breach();}
 
 /* ---- Purun kamera-ajot: [alku, loppu, paikka A, paikka B, katse A, katse B, kuvakulma] ---- */
-const SHOTS=[[0,4.2,[15,5.2,46],[11,5.0,38],[0,7.5,0],[0,7.8,0],44],[4.2,7.0,[12,8,42],[13.5,10.5,45.5],[0,6,0],[.6,5,4],50],[7.0,10.6,[27.6,18.6,31.4],[26.6,18.0,29.9],[10,12.6,8],[9,12.2,8],54],[10.6,13.5,[15,13,50],[17,17,54],[1.4,3,9],[2,2,14],50],[13.5,20,[-5,25,60],[1,19,84],[1,2,10],[4,-3,40],52],[20,27.5,[5,18,-23],[3,15.5,-15],[1,3,16],[3,-1,34],56],[27.5,36,[22,3,92],[19,4.5,74],[2,-1,56],[1,3,20],50]];
-const CINE=36;
+const SHOTS=[[0,5.8,[15,5.2,46],[11,5.0,39],[0,7.0,0],[0,7.4,0],46],[5.8,8.6,[12,8,42],[13.5,10.5,45.5],[0,6,0],[.6,5,4],50],[8.6,12.2,[27.6,18.6,31.4],[26.6,18.0,29.9],[10,12.6,8],[9,12.2,8],54],[12.2,15.1,[15,13,50],[17,17,54],[1.4,3,9],[2,2,14],50],[15.1,21.6,[-5,25,60],[1,19,84],[1,2,10],[4,-3,40],52],[21.6,29.1,[5,18,-23],[3,15.5,-15],[1,3,16],[3,-1,34],56],[29.1,37.6,[22,3,92],[19,4.5,74],[2,-1,56],[1,3,20],50]];
+const CINE=37.6;
 function cineCam(t){const s=SHOTS.find(s=>t<s[1])||SHOTS[SHOTS.length-1],k=clamp((t-s[0])/(s[1]-s[0]),0,1),e=k*k*(3-2*k)*.6+k*.4;
   const L=(a,b)=>V3(lerp(a[0],b[0],e),lerp(a[1],b[1],e),lerp(a[2],b[2],e)),p=L(s[2],s[3]),l=L(s[4],s[5]);p.y=Math.max(p.y,groundY(p.x,p.z)+1.4,waterAt(p.x,p.z).d>.1?waterAt(p.x,p.z).y+1.6:-99);camera.position.copy(p);
   const f=camera.aspect<1?s[6]*1.36:s[6];if(Math.abs(camera.fov-f)>.01){camera.fov=f;camera.updateProjectionMatrix();}camera.lookAt(l);}
@@ -297,11 +297,11 @@ function followCam(dt){
 let acc=0;
 function tick(real){
   real=Math.min(real,.1);let dt=real;
-  if(game.mode==='murto'){game.cine+=real;game.slow=game.cine>3.9&&game.cine<9?.62:1;dt=real*game.slow;}
+  if(game.mode==='murto'){game.cine+=real;game.slow=game.cine>5.3&&game.cine<10.8?.62:1;dt=real*game.slow;}
   game.time+=dt;U.t.value=game.time;sky.material.uniforms.uT.value=game.time;
   if(dam.state!=='ehjä'){
-    water.turb=dam.state==='murtuu'?Math.min(1,water.turb+dt*(dam.t>4?.5:0)):Math.max(0,water.turb-dt*.028);
-    if(dam.t>4.5)water.level=Math.max(LAKE1,water.level-dt*.062);
+    water.turb=dam.state==='murtuu'?Math.min(1,water.turb+dt*(dam.t>5.4?.5:0)):Math.max(0,water.turb-dt*.028);
+    if(dam.t>5.9)water.level=Math.max(LAKE1,water.level-dt*.062);
   }
   WU.uTurb.value=water.turb;updateDam(dt);
   acc+=dt;let n=0;while(acc>=1/60&&n<5){stepWater(1/60);acc-=1/60;n++;}if(n===5)acc=0;if(n)updateWaterMesh();
@@ -312,7 +312,7 @@ function tick(real){
   else if(game.mode==='kirje'||game.mode==='taimen')festCam(real);else if(game.mode==='intro')introCam(real);else if(game.mode==='kokous')meetCam(real,game.time);else if(game.mode==='lohi')slapCam();else if(game.mode==='puhe')talkCam(real);else followCam(real);
   game.shake=Math.max(0,game.shake-real*.55);if(game.shake>0&&!calm){const s=game.shake*.22,t=game.time*31;camera.position.x+=Math.sin(t*1.1)*s;camera.position.y+=Math.sin(t*1.7+1)*s;camera.rotation.z+=Math.sin(t*.9)*s*.05;}
   sky.position.copy(camera.position);{const R=game.mode==='kokous';sun.intensity=R?0:WX.sun||3.5;if(town.room)town.room.visible=R;if(R){FILL.position.set(mt.who.position.x*.6,ROOMY+2.6,-58.8);FILL.intensity=9;}}if(game.mode==='lampi')pondTick(real,game.time);
-  const f=game.mode==='murto'?V3(0,4,game.cine>27?38:12):game.mode==='alku'?V3(0,10,-20):pl.p;sun.target.position.set(Math.round(f.x/2)*2,f.y,Math.round(f.z/2)*2);sun.position.copy(sun.target.position).addScaledVector(SUN,150);
+  const f=game.mode==='murto'?V3(0,4,game.cine>28.6?38:12):game.mode==='alku'?V3(0,10,-20):pl.p;sun.target.position.set(Math.round(f.x/2)*2,f.y,Math.round(f.z/2)*2);sun.position.copy(sun.target.position).addScaledVector(SUN,150);
   const dd=Math.max(0,Math.hypot(camera.position.x,camera.position.z-clamp(camera.position.z,0,90))-12),v=1/(1+dd*.022),w=clamp(water.speed/13,0,1)*(dam.state==='ehjä'?.12:1);
   sound.set(v*w*1.1+game.shake*.7,v*w*.85+.03,v*w*.16);
 }

@@ -31,7 +31,7 @@ function makeDam(scene){
   dam.inst=CGEO.map(q=>{const m=new THREE.InstancedMesh(q,DMAT,110);m.count=0;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);return m;});
   dam.jet=[];
 }
-function resetDam(){renderer.toneMappingExposure=EXPO;if(dam.charge)dam.charge.visible=dam.fire.visible=false;
+function resetDam(){sound.hush(1);renderer.toneMappingExposure=EXPO;if(dam.charge)dam.charge.visible=dam.fire.visible=false;
   dam.state='ehjä';dam.t=0;dam.chunks.length=0;dam.plan.length=0;dam.fly=[];for(const s of dam.solid||[]){const i=SOLID.indexOf(s);if(i>=0)SOLID.splice(i,1);}dam.solid=[];dam.leaks.length=0;U.crack.value=0;dam.blocks.forEach(b=>{b.m.visible=true;b.gone=false;b.m.position.set(0,0,0);});dam.rails.forEach(r=>r.visible=true);dam.winch.visible=dam.sign.visible=true;
   damTop.fill(DY+ROWS*ROWH);dam.inst.forEach(m=>m.count=0);resetWater();
 }
@@ -39,10 +39,10 @@ function startBreach(){
   dam.state='murtuu';dam.t=0;dam.real=performance.now();dam.solid=dam.solid||[];const r=rng(5);
   // Murtuma alkaa keskeltä ylhäältä ja levenee sivuille. Aika sekunteina.
   for(let c=FIRST;c<=LAST;c++){const o=Math.abs(c-6)+(c===5?-.2:0);
-    for(let w=ROWS-1;w>=0;w--)dam.plan.push({c,r:w,t:4.0+o*.82+(ROWS-1-w)*(.27+o*.08)+r()*.2});}
+    for(let w=ROWS-1;w>=0;w--)dam.plan.push({c,r:w,t:5.45+o*.82+(ROWS-1-w)*(.27+o*.08)+r()*.2});}
   dam.plan.sort((a,b)=>a.t-b.t);
-  dam.fly=[];for(let i=0;i<46;i++)dam.fly.push({t:4.05+Math.pow(r(),1.5)*6.2});dam.fly.push({t:5.6,hat:true});dam.fly.sort((a,b)=>a.t-b.t);dam.burst=false;
-  dam.leaks=[[-3,8.2,1.0],[2.5,6.2,1.6],[5.5,9.4,2.2],[-6,5.4,2.7],[.5,10,3.1]].map(([x,y,t])=>({x,y,t}));
+  dam.fly=[];for(let i=0;i<46;i++)dam.fly.push({t:5.4+Math.pow(r(),1.5)*6.2});for(let i=0;i<9;i++)dam.fly.push({t:4.02+r()*.12});dam.fly.push({t:5.2,hat:true});dam.fly.sort((a,b)=>a.t-b.t);dam.burst=dam.open=false;
+  dam.leaks=[[-3,8.2,4.75],[2.5,6.2,4.6],[5.5,9.4,5.0],[-6,5.4,4.9],[.5,10,5.15]].map(([x,y,t])=>({x,y,t}));
 }
 /* Paine heittää lohkareita rannalle asti. Isot lohkareet kaartavat katsojan ohi tai yli, eivät koskaan päin */
 function hurl(f){const R=Math.random,e=camera.position,hat=f.hat,s=hat?.13:.3+R()*R()*1.5,p=new THREE.Vector3((R()-.5)*14,8+R()*3.5,2.5);
@@ -75,20 +75,23 @@ function makeCharge(){const G=dam.charge=new THREE.Group(),red=std('#b3261c'),bk
   for(const x of CHG)for(let n=0;n<4;n++)add(x+(R()-.5)*3.4,CY+(R()-.35)*3.6,2.4+R()*2,4.6+R()*3.4,1,T[n%2],'#ffffff',n*.045);add(0,CY+.8,4.6,24,1,T[0],'#fff1d6',0);scene.add(dam.fire);}
 function chargeTick(t,dt){if(!dam.charge)makeCharge();const lit=t<4;dam.charge.visible=lit;
   if(lit){const k=clamp(t/3.9,0,1),p=dam.wire.getPoint(k);dam.spark.position.copy(p);dam.spark.scale.setScalar(.7+Math.random()*.8);if(Math.random()<dt*26)puff(p.x,p.y,p.z+.1,(Math.random()-.5)*1.6,.8+Math.random()*1.6,1+Math.random()*1.4,.06+Math.random()*.05,.45,1,1);if(Math.random()<dt*7)puff(p.x,p.y,p.z+.2,0,.7,.4,.3,1.1,.3,0);if((dam.fz=(dam.fz||0)-dt)<0){dam.fz=.1;sound.fizz();}}
-  const q=t-4,on=q>=0&&q<1.1;if(lit)dam.y0=false;else if(!dam.y0){dam.y0=true;for(const m of dam.fire.children){m.h0??=m.position.y;m.position.y=m.h0;}}dam.fire.visible=on;if(on)for(const m of dam.fire.children){const u=q-m.late,k=clamp(u/.95,0,1);m.visible=u>=0;m.scale.setScalar(m.r0*(.5+1.0*(1-Math.exp(-u*8))));m.material.rotation+=dt*.5;m.position.y+=dt*1.6;m.material.opacity=m.o0*(1-k)**1.5;}
-  dam.flash=q>=0&&q<.9?Math.exp(-q*5.5):0;renderer.toneMappingExposure=EXPO*(1+2.5*dam.flash);}
+  const q=t-4,on=q>=0&&q<1.5;if(lit)dam.y0=false;else if(!dam.y0){dam.y0=true;for(const m of dam.fire.children){m.h0??=m.position.y;m.position.y=m.h0;}}dam.fire.visible=on;if(on)for(const m of dam.fire.children){const u=q-m.late,k=clamp(u/1.3,0,1);m.visible=u>=0;m.scale.setScalar(m.r0*(.6+1.7*(1-Math.exp(-u*7))));m.material.rotation+=dt*.5;m.position.y+=dt*1.6;m.material.opacity=m.o0*(1-k)**1.5;}
+  dam.flash=q>=0&&q<.9?Math.exp(-q*4.6):0;renderer.toneMappingExposure=EXPO*(1+3.4*dam.flash);}
 function updateDam(dt){
   if(dam.state==='murtuu'){
-    dam.t+=dt;const t=dam.t;chargeTick(t,dt);U.crack.value=sstep(0,4,t);
-    if(t<4){game.shake=Math.max(game.shake,.12+t*.06);if(Math.random()<dt*2.2)sound.crack(.25);}
-    for(const l of dam.leaks){if(t<l.t||t>9)continue;const c=Math.round(l.x/COLW+6);if(damTop[c]<l.y)continue;const z=-1.7+thick(l.y);
+    dam.t+=dt;const t=dam.t;chargeTick(t,dt);U.crack.value=sstep(4.05,5.4,t);   // ehjä räjähdykseen asti, sitten halkeamat juoksevat
+    if(t>3.1&&t<4)sound.hush(.25);
+    if(t>4.3&&t<5.5){game.shake=Math.max(game.shake,.45);if(Math.random()<dt*7)sound.crack(.45);}
+    for(const l of dam.leaks){if(t<l.t||t>10.4)continue;const c=Math.round(l.x/COLW+6);if(damTop[c]<l.y)continue;const z=-1.7+thick(l.y);
       for(let i=0;i<5;i++)puff(l.x+(Math.random()-.5)*.3,l.y+(Math.random()-.5)*.3,z,(Math.random()-.5)*1.4,.6+Math.random(),7+Math.random()*3.5,.18+Math.random()*.3,.9+Math.random()*.6,.85,1);
       if(Math.random()<.5)puff(l.x,l.y,z+.6,0,.5,5,.7,1.1,.28,0);}
-    if(t>3)for(const b of dam.blocks)if(!b.gone&&b.c>4&&b.c<8&&b.r>1){b.m.position.z=sstep(3,4.4,t)*.5*(b.r-1)/3;}
-    if(t>4&&!dam.burst){dam.burst=true;if(performance.now()-dam.real>1500)sound.bang();game.bang=(game.bang||0)+1;game.shake=1;const R=Math.random;for(let i=0;i<70;i++)puff((R()-.5)*16,4+R()*8,2+R()*2,(R()-.5)*11,2+R()*9,6+R()*13,2.4+R()*3.8,1.9+R()*1.6,.55,2);for(let i=0;i<110;i++)puff((R()-.5)*14,4+R()*8,2+R()*2,(R()-.5)*12,3+R()*11,8+R()*15,.22+R()*.6,1.9,.95,1);}
+    if(t>4.5)for(const b of dam.blocks)if(!b.gone&&b.c>4&&b.c<8&&b.r>1){b.m.position.z=sstep(4.5,5.6,t)*.5*(b.r-1)/3;}
+    if(t>4&&!dam.burst){dam.burst=true;if(performance.now()-dam.real>1500)sound.bang();game.bang=(game.bang||0)+1;game.shake=1.7;const R=Math.random;for(let i=0;i<90;i++)puff((R()-.5)*20,3+R()*6,2+R()*3,(R()-.5)*15,3+R()*13,5+R()*15,2.8+R()*4.6,2.2+R()*2,.6,2);for(let i=0;i<70;i++){const a=R()*3.14,v=13+R()*9;puff(Math.cos(a)*5,1.2+R(),3,Math.cos(a)*v,.6+R()*1.5,Math.sin(a)*v,1.6+R()*2,1.3+R()*.7,.45,2);}}
+    /* räjähdyksen heikentämä pato antaa periksi, ja vesi purkautuu */
+    if(t>5.45&&!dam.open){dam.open=true;if(performance.now()-dam.real>1500)sound.boom(.95);game.shake=Math.max(game.shake,1);const R=Math.random;for(let i=0;i<60;i++)puff((R()-.5)*16,4+R()*8,2+R()*2,(R()-.5)*11,2+R()*9,6+R()*13,2.4+R()*3.8,1.9+R()*1.6,.5,2);for(let i=0;i<110;i++)puff((R()-.5)*14,4+R()*8,2+R()*2,(R()-.5)*12,3+R()*11,8+R()*15,.22+R()*.6,1.9,.95,1);}
     while(dam.fly.length&&dam.fly[0].t<=t)hurl(dam.fly.shift());
     while(dam.plan.length&&dam.plan[0].t<=t){const p=dam.plan.shift();releaseBlock(p.c,p.r);}
-    if(!dam.plan.length&&t>16)dam.state='auki';
+    if(!dam.plan.length&&t>17.4)dam.state='auki';
   }
   const cnt=[0,0,0,0];
   for(const c of dam.chunks){

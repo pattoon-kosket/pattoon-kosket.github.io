@@ -56,7 +56,7 @@ function action(){
   {const q=epiAction();if(q)return q;}{const q=mkAction();if(q)return q;}
   if(festOn()){const E=fest.extra;if(near(E.ylipaimen.position,3))return{t:'Puhu Ylipaimenelle',f:talkYlipaimen};if(near(E.jussi.position,3.2))return{t:'Puhu Jussille',f:talkJussi};
     for(const n in FEST_TALK){const p=E[n]||folk(n);if(p.visible&&near(p.position,n==='joutsen'?4.6:2.7)){const q=FEST_TALK[n];return{t:({joutsen:'Puhu Joutsenelle',marski:'Puhu Marskille',savolainen:'Puhu Savolaiselle',outilainen:'Puhu Outilaiselle',kaarina:'Puhu Kaarinalle',osinkonen:'Puhu Osinkoselle',eero:'Puhu Eerolle',matti:'Puhu Matille',sanna:'Puhu Sannalle',ilarion:'Puhu Ilarionille'})[n],f:()=>say([q],null,p)};}}}
-  const ab=abbot();const wk=game.hero==='munkki'?STILL:HERBS;if(near(ab.position,3.2)&&!festOn()&&!(game.quest>0&&game.quest!==8&&Math.hypot(pl.p.x-wk[0],pl.p.z-wk[1])<Math.hypot(pl.p.x-ab.position.x,pl.p.z-ab.position.z)))return{t:game.hero==='munkki'?'Puhu Sergeille':'Puhu Marinalle',f:talkAbbot};
+  const ab=abbot();const wk=game.hero==='munkki'?STILL:HERBS;if(near(ab.position,3.2)&&!festOn()&&!(needGoods()&&near({x:wk[0],z:wk[1]},4.2))&&!(game.quest>0&&game.quest!==8&&Math.hypot(pl.p.x-wk[0],pl.p.z-wk[1])<Math.hypot(pl.p.x-ab.position.x,pl.p.z-ab.position.z)))return{t:game.hero==='munkki'?'Puhu Sergeille':'Puhu Marinalle',f:talkAbbot};
   if(near(matti.position,3)&&canSell('matti')&&game.quest!==2)return{t:'Myy Matille',f:()=>sellTalk('matti',matti)};
   {const q=storyAction();if(q)return q;}
   if(game.quest===2&&near({x:BEACH[0],z:BEACH[1]},4))return{t:'Nosta verkko',f:takeNet};
@@ -176,6 +176,7 @@ function openMap(){
   $('todo').textContent=goal()[0];show(near?near[0]:SPOTS.filter(s=>PLACES[s[0]]&&(s[0]!=='juhlat'||festOn())).sort((a,b)=>Math.hypot(a[1]-pl.p.x,a[2]-pl.p.z)-Math.hypot(b[1]-pl.p.x,b[2]-pl.p.z))[0][0]);
   game.mapT=performance.now();$('map').hidden=false;$('map').scrollTop=0;game.mode='kartta';}
 const mapTarget=()=>{const q=game.quest,p=o=>[o.position.x,o.position.z],A=[...p(abbot()),abbotName().split(' ').pop()];if(q===0)return A;if(q===1||q===3)return[...p(eero),'Eero'];if(q===2)return[...BEACH,'Verkko'];if(q===4)return[...p(suni),'Suni'];if(q===5)return[...p(sanna),'Sanna'];
+  if(q===6&&needGoods())return game.hero==='munkki'?[...STILL,'Tislaamo']:[...HERBS,'Yrttitarha'];
   if(q===6)return ST.f.kierros?[-112.6,-12.4,'Bussi']:[...p(town.p.lehtonen),'Kunnanjohtaja'];if(q===7||q===9)return[...p(rauno),'Rauno'];if(q===8)return[...p(ilarion),'Ilarion'];
   if(q===10&&game.stage<2)return!ST.f.vaittely?[...p(osinkonen),'Osinkonen']:!ST.f.tyokalut?[...STORE,'Työkalut']:[...p(kaarina),'Kaarina'];if(q===11)return[...p(fest.extra.ylipaimen),'Ylipaimen'];if(q===12)return[...p(fest.extra.jussi),'Jussi'];if(ST.f.epiDone)return null;return A;};
 function closeMap(e){if(e&&performance.now()-game.mapT<700)return;$('map').hidden=true;if(game.mode==='kartta')game.mode='peli';}
@@ -243,7 +244,7 @@ function movePlayer(dt){
     bt.v+=((iy>0?iy*8.4*rowK():iy*2.6)-bt.v)*Math.min(1,dt*.9);bt.yaw+=fogDrift()*dt*clamp(bt.v/4,0,1);bt.yaw-=ix*dt*(1.05)*(iy<-.2?-1:1);
     const nx=bt.p.x+Math.sin(bt.yaw)*bt.v*dt,nz=bt.p.z+Math.cos(bt.yaw)*bt.v*dt;
     if(nz<-43&&waterAt(nx,nz).d>.5&&waterAt(nx+Math.sin(bt.yaw)*2*Math.sign(bt.v),nz+Math.cos(bt.yaw)*2*Math.sign(bt.v)).d>.3){bt.p.x=nx;bt.p.z=nz;}else{bt.v*=.86;const ok=a=>{const q=bt.yaw+a,x=bt.p.x+Math.sin(q)*3.2,z=bt.p.z+Math.cos(q)*3.2;return z<-43&&waterAt(x,z).d>.5;};for(const a of[.35,-.35,.7,-.7,1.1,-1.1,1.6,-1.6,2.4,-2.4])if(ok(a)){bt.yaw+=Math.sign(a)*dt*1.5;break;}}   // rannan osuessa vene kääntyy vapaaseen suuntaan
-    bt.ph+=dt*(Math.abs(bt.v)*.42+Math.abs(ix)*1.2);game.yaw=turn(game.yaw,bt.yaw,Math.min(1,dt*(drag.id===null?1.3:0)));
+    bt.ph-=dt*(bt.v*.42+Math.abs(ix)*1.2*(bt.v<-.1?-1:1));game.yaw=turn(game.yaw,bt.yaw,Math.min(1,dt*(drag.id===null?1.3:0)));
     if(Math.abs(bt.v)>1&&Math.random()<dt*7){const s=Math.random()<.5?-1:1,c=Math.cos(bt.yaw),n=Math.sin(bt.yaw);puff(bt.p.x+c*s*2.6,water.level+.1,bt.p.z-n*s*2.6,0,1.2,0,.09,.5,.8,1);}
     pl.p.set(bt.p.x,bt.p.y,bt.p.z);pl.yaw=bt.yaw;
   }else{

@@ -7,10 +7,12 @@ const sound={ctx:null,on:true,
     this.out=c.createGain();this.out.gain.value=this.on?1:0;this.out.connect(cmp);
     const n=this.noise=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.96*b+.04*w;d[i]=w*.35+b*2.2;}
     const loop=(type,f,q)=>{const s=c.createBufferSource();s.buffer=n;s.loop=true;const l=c.createBiquadFilter();l.type=type;l.frequency.value=f;l.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(l);l.connect(g);g.connect(this.out);s.start(0,Math.random()*2);return g;};
-    this.low=loop('lowpass',130,.8);this.mid=loop('lowpass',720,.3);this.hi=loop('bandpass',2600,.4);this.rn=loop('highpass',1700,.3);},
+    this.low=loop('lowpass',130,.8);this.mid=loop('lowpass',720,.3);this.hi=loop('bandpass',2600,.4);this.rn=loop('highpass',1700,.3);this.hs=loop('bandpass',4600,.55);this.bo=loop('bandpass',310,2.4);},
   set(l,m,h){if(!this.ctx)return;const t=this.ctx.currentTime;this.low.gain.setTargetAtTime(l,t,.15);this.mid.gain.setTargetAtTime(m,t,.2);this.hi.gain.setTargetAtTime(h,t,.25);},
   crack(v){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;s.playbackRate.value=.35+Math.random()*.7;f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(90,t+.7);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*1.5,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.1);s.connect(f);f.connect(g);g.connect(this.out);s.start(t,Math.random()*2,1.2);},
+  /* v: tislaimen voimakkuus kuulijan kohdalla. Suhina värähtelee kuin höyry venttiilissä */
+  hiss(v){if(!this.ctx||v===0&&!this.hv)return;this.hv=v;const t=this.ctx.currentTime,w=.72+.28*Math.sin(t*9.3)*Math.sin(t*3.7+1)+(Math.random()-.5)*.24;this.hs.gain.setTargetAtTime(v*w*.55,t,v?.05:.35);this.bo.gain.setTargetAtTime(v*(.5+.5*Math.abs(Math.sin(t*5.1)*Math.sin(t*7.9)))*.5,t,v?.04:.35);},
   rain(v){if(this.ctx)this.rn.gain.setTargetAtTime(v,this.ctx.currentTime,.6);},
   thunder(){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+.5+Math.random(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;s.playbackRate.value=.5;f.type='lowpass';f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(70,t+3);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.05);g.gain.linearRampToValueAtTime(.35,t+.6);g.gain.linearRampToValueAtTime(.6,t+.9);g.gain.exponentialRampToValueAtTime(.001,t+4);s.connect(f);f.connect(g);g.connect(this.out);s.start(t,Math.random(),4.2);},
   jingle(){for(let i=0;i<10;i++){this.pluck(2637+(i%3)*190,i*.14,.05);}},

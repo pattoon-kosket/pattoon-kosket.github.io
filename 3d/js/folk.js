@@ -51,6 +51,7 @@ function makeFolk(scene){
   const curve=a=>{const c=new THREE.CatmullRomCurve3(a.map(([x,z])=>V3(x,0,z)),true);c.L=c.getLength();return c;};
   const sb=kitBoat('#d6503a');motor(sb);scene.add(sb);const jb=kitBoat('#7a5a3a');motor(jb);scene.add(jb);
   const kl=new THREE.Group(),red=std('#d6503a',{roughness:.35});{const hood=mesh(kl,new THREE.SphereGeometry(.5,18,12),red,0,.52,.75);hood.scale.set(.85,.62,1.25);box(kl,.42,.24,1.35,dark,0,.62,-.35);box(kl,.5,.34,1.9,dark,0,.26,-.35);box(kl,.5,.34,.03,std('#8fb4c6',{transparent:true,opacity:.5}),0,.95,.72).rotation.x=-.5;box(kl,.72,.04,.04,steel,0,.98,.42);for(const s of[-.42,.42]){box(kl,.13,.05,1.25,dark,s,.06,.95);box(kl,.05,.3,.05,steel,s,.2,.9);}}scene.add(kl);
+  mk.p.saappo.far=mk.p.jussi.far=400;
   mk.boats={saappo:{c:curve([[-88,-178],[-66,-212],[-10,-226],[22,-170],[16,-118],[-30,-104],[-78,-118]]),s:.1,v:0,V:7.6,o:sb,w:kl,mode:'lake',t:0,lake:90,home:40},jussi:{c:curve([[30,-72],[72,-92],[82,-128],[30,-128],[4,-88]]),s:0,v:0,V:1.7,o:jb,mode:'lake',t:0,lake:80,home:60,line:line()}};
   // Huiskan vihreä vene ja verkkoteline
   {const b=kitBoat('#2f8a4a');b.position.set(-141.6,Y(-141.6,-116.5)+.08,-116.5);b.rotation.set(0,1.1,.12);scene.add(b);SOLID.push([-141.6,-116.5,1.5]);const g=at(-148.5,-107.8,1.2);for(const s of[-1.5,1.5])box(g,.08,1.7,.08,post,s,.85,0);box(g,3.2,.07,.07,post,0,1.65,0);const n=new THREE.Mesh(new THREE.PlaneGeometry(2.9,1.2,12,5),new THREE.MeshStandardMaterial({color:'#7f9a8c',wireframe:true}));n.position.y=1.05;g.add(n);SOLID.push([-148.5,-107.8,1.2]);}

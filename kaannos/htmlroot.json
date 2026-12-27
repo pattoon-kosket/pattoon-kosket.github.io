@@ -4,20 +4,8 @@
 "<html lang=\"en\""
 ],
 [
-"Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli ja vapauta Pattoon kosket.",
-"A satirical adventure on lake Jukovesi. Choose the 3D or the 2D game and set the Pattoo rapids free."
-],
-[
-"Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli.",
-"A satirical adventure on lake Jukovesi. Choose the 3D or the 2D game."
-],
-[
 "url(kuvat/",
 "url(../kuvat/"
-],
-[
-"Sama tarina, kaksi peliä. Kumpaa pelaat?",
-"The Pattoo rapids are dammed. One story, two games. Which will you play?"
 ],
 [
 "<h2>3D-peli",
@@ -54,5 +42,33 @@
 [
 "Pelit tallentuvat erikseen. Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.",
 "The games are saved separately. All people, companies, parties and places are fictional."
+],
+[
+"Satiirinen seikkailu Jukovedellä. Valitse 3D-, 2D- tai VR-peli ja vapauta Pattoon kosket.",
+"A satirical adventure on lake Jukovesi. Choose the 3D, 2D or VR game and set the Pattoo rapids free."
+],
+[
+"Satiirinen seikkailu Jukovedellä. Valitse 3D-, 2D- tai VR-peli.",
+"A satirical adventure on lake Jukovesi. Choose the 3D, 2D or VR game."
+],
+[
+"Sama tarina, kolme tapaa pelata. Minkä valitset?",
+"The Pattoo rapids are dammed. One story, three ways to play. Which will you choose?"
+],
+[
+"<h2>VR-peli",
+"<h2>VR game"
+],
+[
+"Astu itse Jukoveden rannalle. Tarvitset Quest-lasit: avaa tämä sivu lasien selaimella.",
+"Step onto the shore of lake Jukovesi yourself. You need a Quest headset: open this page in its browser."
+],
+[
+"Pelaa VR-peliä",
+"Play the VR game"
+],
+[
+"Jatka VR-peliä",
+"Continue the VR game"
 ]
 ]

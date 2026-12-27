@@ -6,9 +6,9 @@
 <link rel="alternate" hreflang="en" href="https://pattoon-kosket.github.io/en/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pattoon kosket</title>
-<meta name="description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli ja vapauta Pattoon kosket.">
+<meta name="description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-, 2D- tai VR-peli ja vapauta Pattoon kosket.">
 <meta property="og:title" content="Pattoon kosket">
-<meta property="og:description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-peli tai 2D-peli.">
+<meta property="og:description" content="Satiirinen seikkailu Jukovedellä. Valitse 3D-, 2D- tai VR-peli.">
 <meta property="og:image" content="https://pattoon-kosket.github.io/kuvat/3d.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
@@ -18,11 +18,12 @@ body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:va
 header{padding:calc(18px + env(safe-area-inset-top,0px)) 20px 16px;text-align:center}
 h1{margin:0;font:600 clamp(42px,8vw,72px)/1 "Grenze Gotisch",Georgia,serif}
 header p{margin:6px 0 0}
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:420px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;min-height:420px}
 a.peli{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,3vw,40px);color:inherit;text-decoration:none;background-size:cover;background-position:center;overflow:hidden}
 a.peli::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 12%,rgba(20,13,9,.78) 50%,rgba(20,13,9,.94))}
 a.peli>*{position:relative}
-#p3{background-image:url(kuvat/3d.jpg)}#p2{background-image:url(kuvat/2d.jpg)}
+#p3{background-image:url(kuvat/3d.jpg)}#p2{background-image:url(kuvat/2d.jpg)}#pv{background-image:url(kuvat/vr.jpg);background-position:50% 12%}
+.quest #pv{order:-1}.quest #pv .nappi{background:var(--ember);color:#1a0d05}.quest #p3 .nappi{background:var(--paper);color:var(--dark)}
 h2{margin:0;font:600 clamp(34px,5vw,52px)/1 "Grenze Gotisch",Georgia,serif}
 .peli p{margin:8px 0 14px;max-width:36ch}
 .nappi{display:inline-block;padding:13px 24px;min-height:48px;border-radius:6px;background:var(--paper);color:var(--dark);font-weight:700}
@@ -30,20 +31,22 @@ h2{margin:0;font:600 clamp(34px,5vw,52px)/1 "Grenze Gotisch",Georgia,serif}
 a.peli:hover .nappi{filter:brightness(1.1)}
 a.peli:focus-visible{outline:4px solid var(--ember);outline-offset:-4px}
 footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px}
-@media (max-width:640px),(orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:540px}}
+@media (max-width:640px),(orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(250px,1fr)}}
 @media (max-height:480px) and (min-width:641px){header{padding:10px 20px}h1{font-size:38px}header p{margin:0}main{min-height:230px}a.peli{padding:14px 20px}h2{font-size:32px}.peli p{margin:4px 0 10px;font-size:16px;line-height:1.3}footer{padding:8px 20px}}
 .kieli{display:flex;gap:8px;margin:0 0 14px;align-items:center}.kieli a,.kieli b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:92px;padding:8px 16px;border-radius:6px;border:2px solid #f0e6d0;font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;color:#fff6e6;background:rgba(26,21,18,.7)}.kieli b{background:#f0e6d0;color:#1a1512}.kieli{justify-content:center;margin:12px 0 0!important}
 </style>
 </head>
 <body>
-<header><h1>Pattoon kosket</h1><p>Sama tarina, kaksi peliä. Kumpaa pelaat?</p><nav class="kieli" aria-label="Kieli – Language"><b lang="fi">Suomi</b><a href="en/" lang="en" hreflang="en" onclick="try{localStorage.setItem('kieli','en')}catch(e){}">English</a></nav></header>
+<header><h1>Pattoon kosket</h1><p>Sama tarina, kolme tapaa pelata. Minkä valitset?</p><nav class="kieli" aria-label="Kieli – Language"><b lang="fi">Suomi</b><a href="en/" lang="en" hreflang="en" onclick="try{localStorage.setItem('kieli','en')}catch(e){}">English</a></nav></header>
 <main>
   <a class="peli" id="p3" href="3d/"><h2>3D-peli</h2><p>Kulje Jukoveden rannoilla ja katso läheltä, kun pato murtuu. Toimii parhaiten uudehkolla laitteella.</p><span class="nappi" data-uusi="Pelaa 3D-peliä" data-jatka="Jatka 3D-peliä">Pelaa 3D-peliä</span></a>
   <a class="peli" id="p2" href="2d.html"><h2>2D-peli</h2><p>Alkuperäinen seikkailu ylhäältä kuvattuna. Latautuu nopeasti ja toimii vanhemmillakin laitteilla.</p><span class="nappi" data-uusi="Pelaa 2D-peliä" data-jatka="Jatka 2D-peliä">Pelaa 2D-peliä</span></a>
+  <a class="peli" id="pv" href="vr/"><h2>VR-peli</h2><p>Astu itse Jukoveden rannalle. Tarvitset Quest-lasit: avaa tämä sivu lasien selaimella.</p><span class="nappi" data-uusi="Pelaa VR-peliä" data-jatka="Jatka VR-peliä">Pelaa VR-peliä</span></a>
 </main>
 <footer>Pelit tallentuvat erikseen. Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.</footer>
 <script>
-try{for(const [id,key] of [['p3','pattoon-kosket-3d-v1'],['p2','pattoon-kosket-v1']])if(localStorage.getItem(key)){const n=document.querySelector('#'+id+' .nappi');n.textContent=n.dataset.jatka;}}catch(e){}
+if(/OculusBrowser|Quest/.test(navigator.userAgent))document.body.classList.add('quest');
+try{for(const [id,key] of [['p3','pattoon-kosket-3d-v1'],['p2','pattoon-kosket-v1'],['pv','vr-pattoon-tarina']])if(localStorage.getItem(key)){const n=document.querySelector('#'+id+' .nappi');n.textContent=n.dataset.jatka;}}catch(e){}
 </script>
 </body>
 </html>

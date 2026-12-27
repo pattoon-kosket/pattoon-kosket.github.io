@@ -176,7 +176,22 @@ cineCam=t=>on?headCam():cine0(t);
 endCine=()=>{const p=pl.p.clone(),y=pl.yaw,seen=game.seen;endCine0();if(!on)return dam.tidy(!!ST.epi);pl.p.copy(p);pl.yaw=y;if(seen)paperDone=true;};
 let hb=null;
 /* munkin juhlapullo on pelaajan omassa kädessä */
-function handBottle(){const show=story&&game.hero==='munkki'&&(game.quest===9||game.dram>0),H=hands.find(h=>h.side==='right');if(show&&!hb)hb=whiskyBottle();if(hb){hb.visible=show;if(show&&H&&hb.parent!==H.g){H.g.add(hb);hb.position.set(0,-.05,-.03);hb.rotation.set(-.25,0,0);}}}
+/* Pelaajan kädet: ohjaimen ote (grip) on nyrkin keskellä. Sormet seuraavat liipaisinta, sivunappia ja peukaloa */
+const HM={look:'',cu:[[],[]]};
+function makeHands(){const look=game.hero;HM.look=look;const O=HEROES[look].o,skin=O.skin||'#d8a583',mt=HM.skin=HM.skin||new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide}),cm=HM.cloth=HM.cloth||new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93,side:THREE.DoubleSide});
+  for(const h of hands){if(h.m){h.g.remove(h.m);h.m.traverse(o=>o.geometry&&o.geometry.dispose());}h.m=null;if(!h.side)continue;const L=h.side==='left',m=h.m=new THREE.Group(),G=handGeo(skin,.52);h.geo=G;h.cu=[.3,.3,.3,.3,.3];h.put=c=>{G.set(c);};
+    const k=look==='nunna'?.92:1,hm=new THREE.Mesh(G,mt);hm.frustumCulled=false;m.add(hm);
+    /* hiha: leveä kaavun suu, laskokset ja tumma sisäpuoli */
+    const B=new Bone(),ax=[0,Math.cos(.52),Math.sin(.52)],W=[.034,.066,.002],robe=rgb(O.robe),pt=(d,b,r)=>{const cx=Math.cos(b)*r,cz=Math.sin(b)*r*1.12;return[W[0]+cx,W[1]+ax[1]*d-ax[2]*cz,W[2]+ax[2]*d+ax[1]*cz];},c=new THREE.Color();
+    B.add(surf(48,26,(u,v)=>{const b=u*6.283,w=v<.2?0:(v-.2)/.8,d=v<.2?.085-.054*(v/.2):.031+w*.25,r=(v<.2?lerp(.040,.0515,v/.2):lerp(.0535,.047,w))*(1+(.075-.05*w)*Math.sin(b*5+Math.sin(b*2)*1.3+w*2))*(w>.86?Math.sqrt(Math.max(0,1-((w-.86)/.14)**2)):1);return pt(d,b,Math.max(r,.0005));},true),(x,y,z,i)=>{const v=(i/49|0)/26;return c.copy(robe).multiplyScalar((v<.17?.38:v<.24?1.18:1)*(.92+.16*Math.random()));});
+    /* rukousnauha vasemmassa ranteessa */
+    if(L){for(let i=0;i<30;i++){const b=i/30*6.283,p=[W[0]+Math.cos(b)*.0212,W[1]+.004-.10*Math.sin(b)*.03,W[2]+.001+Math.sin(b)*.0295];B.add(new THREE.SphereGeometry(.0036,7,6),i%10===5?'#8e2a26':'#1a171c',{p});}const p=[W[0]-.0225,W[1]+.002,W[2]+.006];B.add(new THREE.BoxGeometry(.0025,.020,.0045),'#1a171c',{p:[p[0]-.002,p[1]-.010,p[2]]}).add(new THREE.BoxGeometry(.0025,.0045,.013),'#1a171c',{p:[p[0]-.002,p[1]-.008,p[2]]});}
+    const sl=B.build(cm);sl.castShadow=false;m.add(sl);if(L){flipHand(G,0);const S=sl.geometry;flipHand(S,0);const set=G.set;h.put=c=>{const X=G.index;set(c);const P=G.attributes.position,N=G.attributes.normal;for(let i=h.palm;i<P.count;i++){P.setX(i,-P.getX(i));N.setX(i,-N.getX(i));}};h.palm=41*35;}
+    m.scale.setScalar(k);h.g.add(m);}}
+function moveHands(dt){if(HM.look!==game.hero||hands.some(h=>!!h.side!==!!h.m||h.m&&h.mside!==h.side)){makeHands();hands.forEach(h=>h.mside=h.side);}
+  for(const h of hands){if(!h.m)continue;const p=pads[h.side],b=p&&p.buttons||[],V=i=>b[i]?Math.max(b[i].value||0,b[i].pressed?1:0):0,tr=V(0),gr=V(1),to=b.some((q,i)=>i>2&&q&&(q.touched||q.pressed)),pt=!!cur&&h.side==='right',bo=hb&&hb.visible&&h.side==='right',row=game.boatOn;
+    const f=row?.92:bo?.74:Math.max(pt?.78:.30,.30+.66*gr),w=[row?.75:bo?.62:to?.62:.22+.45*gr,row?.90:bo?.70:pt?.04+.34*tr:.20+.62*tr,f,f+.02,f+.05],k=1-Math.exp(-dt*16);let ch=!h.init;h.init=true;for(let i=0;i<5;i++){const n=h.cu[i]+(w[i]-h.cu[i])*k;if(Math.abs(n-h.cu[i])>.0008)ch=true;h.cu[i]=n;}if(ch)h.put(h.cu);}}
+function handBottle(){const show=story&&game.hero==='munkki'&&(game.quest===9||game.dram>0),H=hands.find(h=>h.side==='right');if(show&&!hb)hb=whiskyBottle();if(hb){hb.visible=show;if(show&&H&&hb.parent!==H.g){H.g.add(hb);hb.position.set(-.020,-.004,.10);hb.rotation.set(-Math.PI/2,0,0);}}}
 goArea=a=>{area0(a);if(on)orient(game.yaw);};
 freeRide=()=>{if(!on)return ride0();closeProv();jump(()=>{ride0();const D=town.p.kuljettaja.position,x=D.x+.55,z=D.z+1.75;pl.p.set(x,footY(x,z),z);orient(Math.atan2(D.x-x,D.z-z));});};
 slapCam=()=>{if(!on)return slap0();headCam();const D=town.p.kuljettaja.position;FILL.position.set(lerpN(D.x,head.x,.6),D.y+2.3,lerpN(D.z,head.z,.6));FILL.intensity=4;if(slap.hit&&!slap.vr){slap.vr=true;buzz(1,200);fade=.8;}if(!slap.hit)slap.vr=false;};
@@ -312,7 +327,7 @@ function frame(t,fr){
   if(!on||!fr){if(document.hidden)return;tick(dt);draw();return;}
   const js0=performance.now();frameNo++;ref=renderer.xr.getReferenceSpace();setRig();const l=readHead(fr);
   if(l){lastL=l;seat(l.y,dt);if(goSpot.first){goSpot.first=false;setRig();readHead(fr);if(story){orient(facing??game.yaw);facing=null;}else goSpot(l,true);readHead(fr);culling(true);}controls_(dt,l);roomWalk(l);}
-  tick(dt);waveGrass();handBottle();helmet();festTurn();player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;boat.oars.forEach((o,i)=>{const q=i?1:-1,f=row.ph[i];o.rotation.y=q*Math.sin(f)*.55;o.rotation.z=q*(-.24+Math.cos(f)*.16);});}setRig();if(l)readHead(fr);
+  tick(dt);waveGrass();handBottle();moveHands(dt);helmet();festTurn();player.visible=false;if(game.boatOn){boat.rotation.x*=.3;boat.rotation.z*=.3;boat.position.y=bt.p.y-.13;boat.oars.forEach((o,i)=>{const q=i?1:-1,f=row.ph[i];o.rotation.y=q*Math.sin(f)*.55;o.rotation.z=q*(-.24+Math.cos(f)*.16);});}setRig();if(l)readHead(fr);
   if(after){fade=Math.min(1,fade+dt/.13);if(fade>=1){const f=after;f();after=null;fadeTo=0;if(l)readHead(fr);culling(true);}}else fade=Math.max(0,fade-dt/.2);
   veil.material.uniforms.f.value=fade;veil.material.uniforms.v.value=moving*.92;veil.visible=fade>0||moving>.02;
   if(l)runUI(l,dt);if(!story)damState();if(dam.state==='murtuu'&&frameNo%8===0)buzz(Math.min(.7,game.shake),60);
@@ -326,8 +341,8 @@ function setup(){
   // kivi ja betoni käyttävät samaa koodipohjaa: erilliset avaimet, ettei kiviin tule betonin halkeamia
   {const rock=stoneMat(0);rock.customProgramCacheKey=()=>'kivi';DMAT.customProgramCacheKey=()=>'betoni';dam.inst.forEach(m=>m.material=rock);}
   rig=new THREE.Group();xrCam=new THREE.PerspectiveCamera(80,1,.12,1100);rig.add(xrCam);scene.add(rig);renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');renderer.xr.setFramebufferScaleFactor(SCALE);
-  makeVeil();makeBoard();makeArc();makeUI();if(!mapCv)drawMap();const skin=std('#d9a07c'),cloth=std('#2b2a2e');
-  for(let i=0;i<2;i++){const c=renderer.xr.getController(i),g=renderer.xr.getControllerGrip(i),h={c,g,side:''};hands.push(h);const m=new THREE.Group();const a=new THREE.Mesh(new THREE.SphereGeometry(.043,14,10),skin);a.scale.set(.8,.75,1.25);const s=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.16,14),cloth);s.rotation.x=Math.PI/2;s.position.z=.12;m.add(a,s);g.add(m);rig.add(c,g);
+  makeVeil();makeBoard();makeArc();makeUI();if(!mapCv)drawMap();
+  for(let i=0;i<2;i++){const c=renderer.xr.getController(i),g=renderer.xr.getControllerGrip(i),h={c,g,side:''};hands.push(h);rig.add(c,g);
     c.addEventListener('connected',e=>{h.side=e.data.handedness;if(h.side in pads)pads[h.side]=e.data.gamepad||null;});c.addEventListener('disconnected',()=>{if(h.side in pads)pads[h.side]=null;h.side='';});
     c.addEventListener('selectstart',()=>{if(uiPress())return;if(onWrist(c))return pressB();if(!story&&onBoard(c))breakDam();else if(!aiming&&canMove()&&!game.boatOn)aiming=c;});c.addEventListener('selectend',()=>{if(aiming===c&&!aim)endArc();});}
   resize();renderer.setAnimationLoop((t,f)=>{try{frame(t,f);}catch(e){console.error(e);window.vrErr=String(e&&e.stack||e);if(on){after=null;fadeTo=0;if(!errN++)own={who:'Peli kompastui',text:'Kerro tämä Claudelle: '+String(e.message||e).slice(0,160)+' (tila '+game.mode+', tehtävä '+game.quest+').',btns:[{t:'Jatka',f:()=>{own=null;}}]};try{renderer.render(scene,xrCam);}catch(q){}}}});}

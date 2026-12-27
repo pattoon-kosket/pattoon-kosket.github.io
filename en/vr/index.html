@@ -100,17 +100,17 @@ h1{margin:0;font:600 clamp(52px,12vw,104px)/.88 "Grenze Gotisch",Georgia,serif}
 <div id="vrui"><h1>Pattoon kosket VR</h1><nav class="kieli" aria-label="Kieli – Language"><a href="../../vr/" lang="fi" hreflang="fi" onclick="try{localStorage.setItem('kieli','fi')}catch(e){}">Suomi</a><b lang="en">English</b></nav><p>The whole story for Quest headsets. Play standing or sitting.</p><div id="vrbtn" hidden><button id="vcont" hidden>Continue</button><button id="vm">Start: Brother Paavali</button><button id="vn">Start: Sister Anna</button><button id="vp" class="quiet">Break the dam</button><button id="vl" class="quiet">Try Mutalampi</button></div><p id="vwarn" hidden>A new game replaces your saved VR game. Your 2D and 3D games are kept.</p><p id="vrmsg" role="status">Loading the world…</p><p><a href="../3d/">Play the 3D game</a></p></div>
 <script>window.NOLOOP=1;/* VR-peli ei lue eikä muuta 2D- ja 3D-pelien tallennuksia, ja vuodenaika tallentuu erikseen */
 {const g=Storage.prototype.getItem,s=Storage.prototype.setItem,r=Storage.prototype.removeItem,own=k=>String(k).startsWith('pattoon-');Storage.prototype.getItem=function(k){return k==='pattoon-kosket-3d-vuodenaika'?'kesa':own(k)?null:g.call(this,k);};Storage.prototype.setItem=function(k,v){if(!own(k))s.call(this,k,v);};Storage.prototype.removeItem=function(k){if(!own(k))r.call(this,k);};}</script>
-<script src="../../3d/js/three.min.js?v=04f7ae53"></script>
-<script src="../3d/js/world.js?v=c9860426"></script>
-<script src="../3d/js/water.js?v=c9860426"></script>
-<script src="../3d/js/dam.js?v=c9860426"></script>
-<script src="../3d/js/sound.js?v=c9860426"></script>
-<script src="../3d/js/actors.js?v=c9860426"></script>
-<script src="../3d/js/town.js?v=c9860426"></script>
-<script src="../3d/js/fest.js?v=c9860426"></script>
-<script src="../3d/js/story.js?v=c9860426"></script>
-<script src="../3d/js/seasons.js?v=c9860426"></script>
-<script src="../3d/js/folk.js?v=c9860426"></script>
-<script src="../3d/js/game.js?v=c9860426"></script>
-<script src="vr.js?v=82fd5ce0"></script>
+<script src="../../3d/js/three.min.js?v=2007f3ff"></script>
+<script src="../3d/js/world.js?v=4ca4ecf2"></script>
+<script src="../3d/js/water.js?v=4ca4ecf2"></script>
+<script src="../3d/js/dam.js?v=4ca4ecf2"></script>
+<script src="../3d/js/sound.js?v=4ca4ecf2"></script>
+<script src="../3d/js/actors.js?v=4ca4ecf2"></script>
+<script src="../3d/js/town.js?v=4ca4ecf2"></script>
+<script src="../3d/js/fest.js?v=4ca4ecf2"></script>
+<script src="../3d/js/story.js?v=4ca4ecf2"></script>
+<script src="../3d/js/seasons.js?v=4ca4ecf2"></script>
+<script src="../3d/js/folk.js?v=4ca4ecf2"></script>
+<script src="../3d/js/game.js?v=4ca4ecf2"></script>
+<script src="vr.js?v=2a4d113a"></script>
 </body></html>

@@ -109,7 +109,37 @@ function buildHead(o,mat){
 }
 const EYEM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.12});
 EYEM.onBeforeCompile=s=>{s.vertexShader=s.vertexShader;};
-function buildHand(B,s,y,skin){B.add(new THREE.SphereGeometry(.034,12,10),skin,{s:[.52,1.15,.95],p:[0,y-.035,0]});
+/* Pelaajan käsi: yhtenäinen kämmen ja viisi taipuvaa sormea kynsineen. Oikea käsi, sormet -Y, peukalo -Z, kämmenpuoli -X, ja nyrkin keskikohta on nollassa.
+   set([peukalo, etusormi, keskisormi, nimetön, pikkurilli]) taivuttaa sormia: 0 = suora, 1 = nyrkissä */
+const FINGERS=[{b:[.0245,.031,-.0300],L:[.040,.031,.026],r:[.0138,.0094],m:[[.05,.55],[.08,.75],[.05,.8]],t:1},{b:[.0338,-.0215,-.0300],L:[.049,.026,.021],r:[.0102,.0075],m:[[-.03,1.28],[.10,1.62],[.06,.95]],k:-.10},{b:[.0338,-.0245,-.0105],L:[.054,.030,.022],r:[.0105,.0077],m:[[-.03,1.30],[.10,1.62],[.06,.95]],k:-.02},{b:[.0338,-.0220,.0093],L:[.051,.028,.022],r:[.0100,.0074],m:[[-.02,1.32],[.12,1.62],[.06,.95]],k:.05},{b:[.0332,-.0160,.0275],L:[.041,.021,.019],r:[.0089,.0066],m:[[0,1.32],[.14,1.60],[.08,.95]],k:.13}];
+function handGeo(skin,bend=0){
+  const P=[],N=[],C=[],I=[],base=rgb(skin),c=new THREE.Color(),col=(red,k)=>{c.copy(base);C.push(c.r*k*(1+red*.06),c.g*k*(1-red*.16),c.b*k*(1-red*.14));};
+  // kämmen
+  const ga=(x,s)=>Math.exp(-x*x/(s*s)),se=(q,n)=>Math.sign(q)*Math.pow(Math.abs(q),2/n),KZ=[-.0305,-.0105,.0095,.028];
+  const pal=surf(40,34,(U,vv)=>{const a=U*6.283,v=(vv-.24)/.76,n2=v<0?2.1:2.5,cx=se(Math.cos(a),n2),sz=se(Math.sin(a),n2);
+    if(v<0){/* ranne ja kyynärvarren alku kaartuvat hihaan */const D=-v/.3158*.082;let y=.066,zc=0,f=0;for(let d=0;d<D;d+=.002){f=bend*Math.min(1,d/.034);y+=Math.cos(f)*.002;zc+=Math.sin(f)*.002;}const hx=lerp(.0178,.0225,sstep(0,.06,D)),hz=lerp(.0262,.0275,sstep(0,.06,D))*(1-.03*ga(D-.012,.012));return[.034+cx*hx+(cx>0&&sz>0?.0022*ga(D-.012,.008)*sz*cx:0),y-Math.sin(f)*sz*hz,zc+Math.cos(f)*sz*hz];}
+    const y=lerp(.066,-.0395,v),q=v>.80?Math.sqrt(Math.max(0,1-((v-.80)/.20)**2)):1,hz=lerp(.0262,.0408,sstep(.02,.70,v))*(.74+.26*q),hx=lerp(.0178,.0128,sstep(.0,.8,v))*(.18+.82*q)*(v>.995?.02:1);let x=.034+cx*hx,z=sz*hz*(v>.995?.6:1);
+    if(cx<0){const w=-cx;x-=w*(.0135*ga(z+.024,.018)*ga(y-.022,.026)+.0075*ga(z-.025,.015)*ga(y-.018,.030));x+=w*.0035*ga(z,.014)*ga(y+.004,.022);}else for(const k of KZ)x+=cx*.0032*ga(z-k,.0068)*ga(y+.026,.011);{const w=ga(y-.020,.020)*sstep(.35,1,-sz);z-=.0075*w;x-=.004*w;}return[x,y,z];},true);
+  {const p=pal.attributes.position,n=pal.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);P.push(x,y,z);N.push(n.getX(i),n.getY(i),n.getZ(i));let red=0,k=1;if(x>.034)for(const q of KZ)red+=.35*ga(z-q,.007)*ga(y+.024,.010);else{red=.45;k=1.03-.13*ga(y-.004-.10*Math.abs(z),.0022)-.10*ga(y+.014+.12*z,.0020)-.12*ga(Math.hypot(z+.040,y-.030)-.034,.0022);}col(red,k);}for(const i of pal.index.array)I.push(i);}
+  // sormet: renkaat taipuvat nivelten kohdalta pehmeästi
+  const NS=12,F=FINGERS.map(f=>{const T=f.L[0]+f.L[1]+f.L[2],J=[0,f.L[0],f.L[0]+f.L[1]],S=f.t?[-.0135,-.0125,-.0105,-.007]:[-.016,-.0152,-.0125,-.008];for(let i=0;i<=30;i++)S.push(T*(i/30)*.90);for(const q of[.93,.955,.975,.99,.998,1])S.push(T*q);const o={f,T,J,S,at:P.length/3,nail:0};
+    const rad=s=>{const r=lerp(f.r[0],f.r[1],clamp(s/T,0,1))*(1+.075*ga(s-J[1],.0055)+.07*ga(s-J[2],.0045)+(f.t?.10*ga(s-J[2]-.012,.009):.16*ga(s-.004,.0085))),e=(s-(T-f.r[1]))/f.r[1];const g=(-s-(f.t?.001:.001))/(f.t?.0125:.0150);return e>0?r*Math.sqrt(Math.max(.0004,1-e*e)):g>0?r*Math.sqrt(Math.max(.0004,1-g*g)):r;};o.rad=rad;
+    S.forEach((s,j)=>{for(let i=0;i<NS;i++){const a=i/NS*6.283,bk=Math.cos(a);P.push(0,0,0);N.push(0,0,1);let red=.35*sstep(T*.72,T,s),k=1;for(const q of[J[1],J[2]]){red+=.55*Math.max(0,bk)*ga(s-q,.006);k-=.13*Math.max(0,bk)*(ga(s-q-.0016,.0011)+ga(s-q+.0016,.0011))+.16*Math.max(0,-bk)*ga(s-q,.0014);}if(bk<0)red+=.25;col(red,k);if(j<S.length-1){const A=o.at+j*NS+i,B=o.at+j*NS+(i+1)%NS;I.push(A,A+NS,B,B,A+NS,B+NS);}}});
+    // kynsi
+    o.nail=P.length/3;for(let j=0;j<=6;j++)for(let i=0;i<=6;i++){P.push(0,0,0);N.push(1,0,0);const e=j===6?1.10:j===0?1.04:1;C.push(Math.min(1,base.r*1.22*e),Math.min(1,base.g*1.16*e*(j===6?1.2:1)),Math.min(1,base.b*1.22*e*(j===6?1.3:1)));if(j<6&&i<6){const A=o.nail+j*7+i;I.push(A,A+7,A+1,A+1,A+7,A+8);}}
+    if(f.t){const d=new THREE.Vector3(-.16,-.66,-.73).normalize(),pad=new THREE.Vector3(-.82,-.18,.30);pad.addScaledVector(d,-pad.dot(d)).normalize();o.X=pad.clone().negate();o.Y=d.clone().negate();o.Z=o.X.clone().cross(o.Y);}else{const k=f.k;o.X=new THREE.Vector3(1,0,0);o.Y=new THREE.Vector3(0,Math.cos(k),-Math.sin(k));o.Z=o.X.clone().cross(o.Y);}return o;});
+  const G=new THREE.BufferGeometry(),pa=new THREE.Float32BufferAttribute(P,3),na=new THREE.Float32BufferAttribute(N,3);G.setAttribute('position',pa);G.setAttribute('normal',na);G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.setIndex(I);
+  const put=(o,i,x,y,z,nx,ny,nz)=>{const X=o.X,Y=o.Y,Z=o.Z,b=o.f.b;pa.setXYZ(i,b[0]+X.x*x+Y.x*y+Z.x*z,b[1]+X.y*x+Y.y*y+Z.y*z,b[2]+X.z*x+Y.z*y+Z.z*z);na.setXYZ(i,X.x*nx+Y.x*ny+Z.x*nz,X.y*nx+Y.y*ny+Z.y*nz,X.z*nx+Y.z*ny+Z.z*nz);};
+  G.set=cu=>{F.forEach((o,n)=>{const k=cu[n],m=o.f.m.map(([a,b])=>a+b*k),W=.0085,th=s=>m[0]*sstep(-W,W,s)+m[1]*sstep(-W,W,s-o.J[1])+m[2]*sstep(-W,W,s-o.J[2]);let x=.0,y=.012,s0=o.S[0];y=-o.S[0];const CX=[],CY=[],step=(s)=>{while(s0<s-1e-6){const h=Math.min(.0016,s-s0),t=th(s0+h/2);x-=Math.sin(t)*h;y-=Math.cos(t)*h;s0+=h;}};
+      o.S.forEach((s,j)=>{step(s);CX.push(x);CY.push(y);const t=th(s),cs=Math.cos(t),sn=Math.sin(t),r=o.rad(s),e=clamp((s-(o.T-o.f.r[1]))/o.f.r[1],0,1),q=Math.sqrt(1-e*e);for(let i=0;i<NS;i++){const a=i/NS*6.283,ca=Math.cos(a),sa=Math.sin(a),R=r*(ca<0?.93:.97);put(o,o.at+j*NS+i,x+cs*ca*R,y-sn*ca*R,sa*r,cs*ca*q-sn*e,-sn*ca*q-cs*e,sa*q);}});
+      const s1=o.T-(o.f.t?.0165:.0135),s2=o.T-.0006,mid=s=>{let j=1;while(j<o.S.length-1&&o.S[j]<s)j++;const u=clamp((s-o.S[j-1])/(o.S[j]-o.S[j-1]),0,1);return[lerp(CX[j-1],CX[j],u),lerp(CY[j-1],CY[j],u)];};
+      for(let j=0;j<=6;j++){const s=lerp(s1,s2,j/6),t=th(s),cs=Math.cos(t),sn=Math.sin(t),[mx,my]=mid(s),r=lerp(o.f.r[1]*1.02,o.f.r[1]*.78,(j/6)**2)+.0004;for(let i=0;i<=6;i++){const a=(i/3-1)*(.95-.25*(j===0?1:0)),ca=Math.cos(a),sa=Math.sin(a);put(o,o.nail+j*7+i,mx+cs*ca*r,my-sn*ca*r,sa*r*.98,cs*ca,-sn*ca,sa);}}});pa.needsUpdate=na.needsUpdate=true;return G;};
+  return G.set([.3,.3,.3,.3,.3]);}
+/* peilaa käden toiseksi kädeksi */
+function flipHand(G,ax){for(const k of['position','normal']){const a=G.attributes[k];for(let i=0;i<a.count;i++)a.setComponent(i,ax,-a.getComponent(i,ax));}const x=G.index;for(let i=0;i<x.count;i+=3){const t=x.getX(i+1);x.setX(i+1,x.getX(i+2));x.setX(i+2,t);}return G;}
+function buildHand(B,s,y,skin,fine){
+  if(fine){const G=handGeo(skin).set([.22,.22,.28,.34,.40]),q=G.attributes.color.array.slice();if(s>0)flipHand(G,2);const c=new THREE.Color();B.add(G,(a,b,d,i)=>c.setRGB(q[i*3],q[i*3+1],q[i*3+2]),{s:[.92,.92,.92],r:[0,s>0?0:Math.PI,0],p:[s*-.031,y-.052,0]});return;}
+  B.add(new THREE.SphereGeometry(.034,12,10),skin,{s:[.52,1.15,.95],p:[0,y-.035,0]});
   for(let i=0;i<4;i++)B.add(new THREE.CapsuleGeometry(.0085,.036,3,8),skin,{r:[-.10,0,0],p:[-s*.002,y-.088+Math.abs(i-1.4)*.006,.024-i*.0165]});
   B.add(new THREE.CapsuleGeometry(.0095,.030,3,8),skin,{r:[-.75,0,0],p:[-s*.006,y-.045,.040]});}
 function person(o){
@@ -143,7 +173,7 @@ function person(o){
     A.add(surf(22,14,(U,v)=>{const b=U*6.283,r=(o.long?lerp(.058,.066,v):lerp(.054,.046,v))*Math.min(1,.45+v*5),k=1+.05*Math.sin(b*3+v*16)*v;return[Math.sin(b)*r*k,.035-v*.32,Math.cos(b)*r*k*1.1];},true),cf);a.add(A.build(mat));
     const f=new THREE.Group();f.position.y=-.275;const F=new Bone();
     F.add(surf(26,12,(U,v)=>{const b=U*6.283,r=o.long?lerp(.064,.098,v*v):lerp(.047,.036,v),k=1+(o.long?.08*v:.04)*Math.sin(b*4+v*9);return[Math.sin(b)*r*k*.85,.02-v*.235,Math.cos(b)*r*k];},true),cf,{w:(x,y)=>[0,o.long?sstep(-.05,-.22,y)*.5:0]});
-    F.add(new THREE.CylinderGeometry(.027,.023,.09,12),o.suit?'#eceae4':skin,{p:[0,-.215,0]});buildHand(F,s,-.245,skin);f.add(F.build(mat));a.add(f);body.add(a);g.arms.push(a);g.fore.push(f);}
+    F.add(new THREE.CylinderGeometry(.027,.023,.09,12),o.suit?'#eceae4':skin,{p:[0,-.215,0]});buildHand(F,s,-.245,skin,o.hands);f.add(F.build(mat));a.add(f);body.add(a);g.arms.push(a);g.fore.push(f);}
   // jalat
   g.legs=[];g.shin=[];
   for(const s of[-1,1]){const l=new THREE.Group();l.position.set(s*.088,.885,0);const pc=o.long?'#1a1a1f':(o.pants||'#2c3138'),bt=o.boots||'#1b1512',A=new Bone().add(surf(20,10,(U,v)=>{const b=U*6.283,r=lerp(.088,.062,v);return[Math.sin(b)*r,.02-v*.44,Math.cos(b)*r*1.08];},true),pc);l.add(A.build(mat));
@@ -202,8 +232,8 @@ function pose(g,ph,k,dt,o={}){
 }
 /* suojakypärä pelaajan päähineen päälle */
 function hardHat(hat){const g=new THREE.Group(),m=std('#f0bd28',{roughness:.35,side:THREE.DoubleSide});mesh(g,surf(40,14,(u,v)=>{const a=u*6.283,t=v*1.62;return[Math.sin(t)*Math.sin(a)*.122,.045+Math.cos(t)*.108+(Math.abs(Math.sin(a))<.16?.006:0),Math.sin(t)*Math.cos(a)*.138-.008];},true),m);mesh(g,surf(40,3,(u,v)=>{const a=u*6.283,r=1+v*(.10+.22*Math.max(0,Math.cos(a)));return[Math.sin(a)*.122*r,.042-v*.010,Math.cos(a)*.138*r-.008];},true),m);if(hat==='klobuk'){g.scale.setScalar(1.1);g.position.y=.066;}else{g.scale.setScalar(1.14);g.position.y=.004;}return g;}
-const HEROES={munkki:{name:'Veli Paavali',o:{robe:'#41414e',long:1,hat:'klobuk',beard:'#5d4029',beardLen:.17,hair:'#4a3222',brow:1.25,nose:1.12,eye:'#6d5a3c'}},
-  nunna:{name:'Sisar Anna',o:{robe:'#41414e',long:1,hat:'veil',skin:'#e6b99b',lip:'#b9645a',hair:'#5a3c28',brow:.7,nose:.78,jaw:.85,eye:'#4f7f8e',size:.95}}};
+const HEROES={munkki:{name:'Veli Paavali',o:{hands:1,robe:'#41414e',long:1,hat:'klobuk',beard:'#5d4029',beardLen:.17,hair:'#4a3222',brow:1.25,nose:1.12,eye:'#6d5a3c'}},
+  nunna:{name:'Sisar Anna',o:{hands:1,robe:'#41414e',long:1,hat:'veil',skin:'#e6b99b',lip:'#b9645a',hair:'#5a3c28',brow:.7,nose:.78,jaw:.85,eye:'#4f7f8e',size:.95}}};
 const CAST={
   sergei:{robe:'#3a3a46',long:1,hat:'klobuk',white:1,beard:'#b9b2a6',beardLen:.24,hair:'#a8a196',brow:1.6,nose:1.15,old:1,cross:1,staff:1,eye:'#6b8593',skin:'#d3a285',size:1.02},
   marina:{robe:'#3a3a46',long:1,hat:'veil',hair:'#8a827a',brow:.8,nose:.92,old:1,cross:1,staff:1,eye:'#5c6f58',skin:'#deb092',size:.95},

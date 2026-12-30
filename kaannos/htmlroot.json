@@ -60,15 +60,39 @@
 "<h2>VR game"
 ],
 [
-"Astu itse Jukoveden rannalle. Tarvitset Quest-lasit: avaa tämä sivu lasien selaimella.",
-"Step onto the shore of lake Jukovesi yourself. You need a Quest headset: open this page in its browser."
-],
-[
 "Pelaa VR-peliä",
 "Play the VR game"
 ],
 [
 "Jatka VR-peliä",
 "Continue the VR game"
+],
+[
+"Näin saat VR-pelin laseihin",
+"How to open the VR game on your headset"
+],
+[
+"pattoon-kosket.github.io/vr</code>",
+"pattoon-kosket.github.io/en/vr</code>"
+],
+[
+"data-ok=\"Kopioitu\">Kopioi osoite",
+"data-ok=\"Copied\">Copy address"
+],
+[
+"Lähetä kopioitu osoite itsellesi esimerkiksi sähköpostilla, tai kirjoita se suoraan lasien selaimeen.",
+"Send the copied address to yourself, for example by email, or type it straight into the headset's browser."
+],
+[
+"Avaa osoite Quest-lasien selaimella.",
+"Open the address in the browser of your Quest headset."
+],
+[
+"Valitse sankari ja salli VR, kun selain kysyy.",
+"Choose a hero and allow VR when the browser asks."
+],
+[
+"Astu itse Jukoveden rannalle. Tarvitset Quest-lasit. Osoite laseihin on sivun alareunassa.",
+"Step onto the shore of lake Jukovesi yourself. You need a Quest headset. The address for it is at the bottom of this page."
 ]
 ]

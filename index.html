@@ -34,6 +34,7 @@ footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align
 @media (max-width:640px),(orientation:portrait) and (max-width:900px){main{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(250px,1fr)}}
 @media (max-height:480px) and (min-width:641px){header{padding:10px 20px}h1{font-size:38px}header p{margin:0}main{min-height:230px}a.peli{padding:14px 20px}h2{font-size:32px}.peli p{margin:4px 0 10px;font-size:16px;line-height:1.3}footer{padding:8px 20px}}
 .kieli{display:flex;gap:8px;margin:0 0 14px;align-items:center}.kieli a,.kieli b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:92px;padding:8px 16px;border-radius:6px;border:2px solid #f0e6d0;font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;color:#fff6e6;background:rgba(26,21,18,.7)}.kieli b{background:#f0e6d0;color:#1a1512}.kieli{justify-content:center;margin:12px 0 0!important}
+.laseihin{background:#2a1f18;border:2px solid #e8641c;border-radius:8px;padding:18px 20px;max-width:640px;color:#fff6e6}.laseihin h2{margin:0 0 10px;font:700 22px/1.2 "Alegreya Sans",system-ui,sans-serif}.osoite{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.osoite code{flex:1 1 300px;display:flex;align-items:center;background:#fff6e6;color:#1a1512;border-radius:6px;padding:10px 14px;font:700 clamp(12px,3.65vw,21px)/1.25 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;-webkit-user-select:all;user-select:all}.osoite button{flex:0 0 auto;min-height:52px;min-width:150px;padding:10px 20px;border:0;border-radius:6px;background:#e8641c;color:#1a0d05;font:700 18px/1.1 "Alegreya Sans",system-ui,sans-serif;cursor:pointer}.osoite button:focus-visible{outline:3px solid #fff6e6;outline-offset:2px}.laseihin ol{margin:12px 0 0;padding-left:1.3em}.laseihin li{margin:4px 0}.laseihin{margin:20px auto 4px;width:calc(100% - 32px)}.quest .laseihin{display:none}
 </style>
 </head>
 <body>
@@ -41,11 +42,14 @@ footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align
 <main>
   <a class="peli" id="p3" href="3d/"><h2>3D-peli</h2><p>Kulje Jukoveden rannoilla ja katso läheltä, kun pato murtuu. Toimii parhaiten uudehkolla laitteella.</p><span class="nappi" data-uusi="Pelaa 3D-peliä" data-jatka="Jatka 3D-peliä">Pelaa 3D-peliä</span></a>
   <a class="peli" id="p2" href="2d.html"><h2>2D-peli</h2><p>Alkuperäinen seikkailu ylhäältä kuvattuna. Latautuu nopeasti ja toimii vanhemmillakin laitteilla.</p><span class="nappi" data-uusi="Pelaa 2D-peliä" data-jatka="Jatka 2D-peliä">Pelaa 2D-peliä</span></a>
-  <a class="peli" id="pv" href="vr/"><h2>VR-peli</h2><p>Astu itse Jukoveden rannalle. Tarvitset Quest-lasit: avaa tämä sivu lasien selaimella.</p><span class="nappi" data-uusi="Pelaa VR-peliä" data-jatka="Jatka VR-peliä">Pelaa VR-peliä</span></a>
+  <a class="peli" id="pv" href="vr/"><h2>VR-peli</h2><p>Astu itse Jukoveden rannalle. Tarvitset Quest-lasit. Osoite laseihin on sivun alareunassa.</p><span class="nappi" data-uusi="Pelaa VR-peliä" data-jatka="Jatka VR-peliä">Pelaa VR-peliä</span></a>
 </main>
+<section class="laseihin" id="laseihin"><h2>Näin saat VR-pelin laseihin</h2><div class="osoite"><code id="vrosoite">pattoon-kosket.github.io/vr</code><button type="button" id="vrkopio" data-ok="Kopioitu">Kopioi osoite</button></div><ol><li>Lähetä kopioitu osoite itsellesi esimerkiksi sähköpostilla, tai kirjoita se suoraan lasien selaimeen.</li><li>Avaa osoite Quest-lasien selaimella.</li><li>Valitse sankari ja salli VR, kun selain kysyy.</li></ol></section>
 <footer>Pelit tallentuvat erikseen. Kaikki henkilöt, yhtiöt, puolueet ja paikat ovat kuvitteellisia.</footer>
 <script>
 if(/OculusBrowser|Quest/.test(navigator.userAgent))document.body.classList.add('quest');
+document.getElementById('vrkopio').onclick=async e=>{const b=e.currentTarget,c=document.getElementById('vrosoite'),t='https://'+c.textContent+'/';b.dataset.t=b.dataset.t||b.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(_){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(_){}a.remove();}
+if(ok){b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=b.dataset.t,2500);}else getSelection().selectAllChildren(c);};
 try{for(const [id,key] of [['p3','pattoon-kosket-3d-v1'],['p2','pattoon-kosket-v1'],['pv','vr-pattoon-tarina']])if(localStorage.getItem(key)){const n=document.querySelector('#'+id+' .nappi');n.textContent=n.dataset.jatka;}}catch(e){}
 </script>
 </body>
